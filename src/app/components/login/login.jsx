@@ -89,7 +89,7 @@ const LoginPage = () => {
                   className={` rounded-[16px] w-[26rem] h-[3.375rem] ${
                     isFormValid
                       ? "bg-[#36BC69]  text-white"
-                      : "bg-gray-300 text-[#656767]"
+                      : "bg-[#B6B8B8] text-[#656767]"
                   }`}
                   // disabled={!isFormValid}
                 >
