@@ -25,3 +25,40 @@ body {
     text-wrap: balance;
   }
 }
+
+/* Completely remove all right borders from table headers and cells */
+.ant-table-thead > tr > th,
+.ant-table-tbody > tr > td {
+  border-right: none !important;
+}
+
+/* Also remove after pseudo-elements that might render as lines */
+.ant-table-thead > tr > th::before,
+.ant-table-tbody > tr > td::before {
+  display: none !important;
+}
+
+/* Table header style */
+.ant-table-thead > tr > th {
+  background-color: #000 !important;
+  color: #fff !important;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e0e0e0 !important;
+}
+
+/* Table body cells */
+.ant-table-tbody > tr > td {
+  color: #1f2937 !important; /* Tailwind's text-gray-800 */
+  font-size: 14px;
+  border-right: none !important;
+  font-weight: 500;
+  padding: 10px 16px;
+  border-bottom: 1px solid #e5e7eb !important; /* Tailwind's border-gray-200 */
+}
+
+/* Hover effect */
+.ant-table-tbody > tr:hover > td {
+  background-color: #dddddd !important; /* Tailwind's bg-gray-50 */
+}
