@@ -87,8 +87,8 @@ const TransactionTablePanel = () => {
     <div className="space-y-4">
       <Title level={4}>Restaurant Summary</Title>
 
-      <div className="flex gap-[1rem] h-[6.25rem]">
-        <div className="flex flex-col items-start p-3 px-[1rem] justify-start bg-[#eaf4e7] w-[18rem] rounded-[1rem] shadow-sm border-">
+      <div className="flex gap-[2rem] h-[6.25rem]">
+        <div className="flex flex-col items-start p- px-[1rem] justify-start bg-[#eaf4e7] w-[20rem] rounded-[1rem] shadow-sm border-">
           <div className="w-full flex items-start justify-between ">
             <Text className="text-gray-600 font-medium text-[1rem]">
               Total orders
@@ -106,7 +106,7 @@ const TransactionTablePanel = () => {
             $979.<span className="text-[#73A485] font-bold">32</span>
           </div>
         </div>
-        <div className="flex flex-col items-start p-3 px-[1rem] bg-[#f3f3f3] w-[18rem] rounded-[1rem] shadow-sm ">
+        <div className="flex flex-col items-start p-3 px-[1rem] bg-[#f3f3f3] w-[20rem] rounded-[1rem] shadow-sm ">
           <div className=" w-full flex justify-between items-start">
             <Text className="text-gray-600 font-medium text-[1rem]">
               Avg Order Value
@@ -124,7 +124,7 @@ const TransactionTablePanel = () => {
         </div>
 
         {/* Offers Redeemed */}
-        <div className="flex flex-col items-start p-3 px-[1rem] bg-[#E8EFF4] w-[18rem] rounded-[1rem] shadow-sm ">
+        <div className="flex flex-col items-start p-3 px-[1rem] bg-[#E8EFF4] w-[20rem] rounded-[1rem] shadow-sm ">
           <div className=" w-full flex justify-between items-start">
             <Text className="text-gray-600 font-medium text-[1rem]">
               Offers Redeemed

@@ -80,7 +80,7 @@ const OngoingOffers = () => {
             {visibleOffers.map((offer) => (
               <Card
                 key={offer.id}
-                className="w-[19.81rem] h-[7.81rem] rounded-[12px] shadow-sm border border-gray-200"
+                className="w-[20.7rem] h-[7.81rem] rounded-[12px] shadow-sm border border-gray-200"
                 bodyStyle={{ padding: "16px" }}
               >
                 <div className="flex justify-between mb-2">
