@@ -10,8 +10,11 @@
   },
   "dependencies": {
     "antd": "^5.25.1",
+    "axios": "^1.9.0",
     "framer-motion": "^12.11.0",
     "iconsax-reactjs": "^0.0.8",
+    "cookies-next": "^4.1.1",
+    "js-cookie": "^2.2.1",
     "next": "14.2.27",
     "react": "^18",
     "react-dom": "^18"

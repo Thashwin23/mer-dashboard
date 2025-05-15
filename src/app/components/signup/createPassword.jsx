@@ -1,11 +1,16 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Form, Input, Button } from "antd";
+import { Form, Input, Button, message } from "antd";
+import apiClient from "@/app/helpers/interceptor";
+import Cookies from "js-cookie"; // to get token from cookie
+import { useRouter } from "next/navigation";
 
 const CreatePasswordPage = () => {
   const [form] = Form.useForm();
   const [isValid, setIsValid] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const router = useRouter();
 
   // Password validation rules
   const validatePassword = (password) => {
@@ -22,6 +27,35 @@ const CreatePasswordPage = () => {
       validatePassword(password) && password === confirm && confirm.length > 0
     );
   }, [form]);
+
+  const onFinish = async (values) => {
+    const { password } = values;
+    const token = Cookies.get("token"); // get token from cookie
+    console.log(password, token);
+    if (!token) {
+      message.error("Authentication token missing. Please login again.");
+      router.push("/login");
+      return;
+    }
+
+    try {
+      setLoading(true);
+      await apiClient.post("/merchant/set-password", {
+        password,
+        token,
+      });
+      message.success("Password set successfully!");
+      // Redirect to dashboard or wherever needed
+      router.push("/dashboard/home");
+    } catch (error) {
+      message.error(
+        error?.response?.data?.message ||
+          "Failed to set password. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="flex min-h-screen">
@@ -53,6 +87,7 @@ const CreatePasswordPage = () => {
                   confirm.length > 0
               );
             }}
+            onFinish={onFinish}
           >
             <Form.Item
               label="Create Password"
@@ -108,6 +143,8 @@ const CreatePasswordPage = () => {
                       ? "bg-[#36BC69] text-white"
                       : "bg-[#B6B8B8] text-[#6B6E70]"
                   }`}
+                  disabled={!isValid || loading}
+                  loading={loading}
                 >
                   Sign-In
                 </Button>

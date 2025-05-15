@@ -51,7 +51,7 @@ const Header = () => {
             <Link
               key={link.label}
               href={link.href}
-              className={`transition-all ease-in-out px-3 py-1 rounded-full ${
+              className={`transition-all ease-in-out px-3 py-1 rounded-lg ${
                 selected === link.value
                   ? "text-[#151515] bg-white"
                   : "text-white hover:text-white/80"

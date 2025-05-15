@@ -2,17 +2,49 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Form, Input, Button } from "antd";
+import { Form, Input, Button, message } from "antd";
+import { useGeneralContext } from "@/app/context/GeneralContextProvider";
+import apiClient from "@/app/helpers/interceptor";
+import { useRouter } from "next/navigation";
 
 const OTPPage = () => {
+  const { sessionId } = useGeneralContext();
   const [form] = Form.useForm();
   const [otp, setOtp] = useState("");
   const [isFormValid, setIsFormValid] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const router = useRouter();
 
   // Check if OTP is fully filled
   useEffect(() => {
     setIsFormValid(otp.length === 6); // Assuming 6-digit OTP
   }, [otp]);
+
+  const onFinish = async () => {
+    if (!sessionId) {
+      message.error("Session expired, please login again.");
+      router.push("/login");
+      return;
+    }
+
+    try {
+      setLoading(true);
+      const response = await apiClient.post("/merchant/verifyOTP", {
+        sessionID: sessionId,
+        otp,
+      });
+
+      message.success("Verification successful!");
+      // After verification, redirect wherever appropriate, e.g., dashboard
+      router.push("/signup/createpassword");
+    } catch (error) {
+      message.error(
+        error?.response?.data?.message || "Verification failed, try again!"
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="flex min-h-screen">
@@ -37,16 +69,31 @@ const OTPPage = () => {
             </Link>
           </p>
 
-          <Form layout="vertical" form={form} className="space-y-4 mt-[5rem]">
+          <Form
+            layout="vertical"
+            form={form}
+            className="space-y-4 mt-[5rem]"
+            onFinish={onFinish}
+          >
             <div className="w-[27rem] h-13.3125rem">
-              <Form.Item className="text-[#858585]font-medium" name="otp">
-                <Input.OTP
-                  length={6}
+              <Form.Item
+                className="text-[#858585] font-medium"
+                name="otp"
+                rules={[
+                  { required: true, message: "Please enter the OTP" },
+                  {
+                    len: 6,
+                    message: "OTP must be exactly 6 digits",
+                  },
+                ]}
+              >
+                <Input
                   value={otp}
                   size="large"
-                  onChange={(value) => setOtp(value)}
-                  inputType="numeric"
-                  className=" rounded-[12px]  "
+                  onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
+                  maxLength={6}
+                  className="rounded-[12px]"
+                  placeholder="Enter OTP"
                 />
               </Form.Item>
             </div>
@@ -61,7 +108,8 @@ const OTPPage = () => {
                       ? "bg-[#36BC69] text-white"
                       : "bg-[#B6B8B8] text-[#656767]"
                   }`}
-                  disabled={!isFormValid}
+                  disabled={!isFormValid || loading}
+                  loading={loading}
                 >
                   Verify
                 </Button>

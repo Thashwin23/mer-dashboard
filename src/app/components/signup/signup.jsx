@@ -1,22 +1,44 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
-import { Form, Input, Button } from "antd";
+import { Form, Input, Button, message } from "antd";
+import apiClient from "@/app/helpers/interceptor";
+import { useGeneralContext } from "@/app/context/GeneralContextProvider";
+import { useRouter } from "next/navigation";
 
 const SignUpPage = () => {
+  const { setSessionId } = useGeneralContext();
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [isEnabled, setIsEnabled] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [form] = Form.useForm();
-  const [isFormValid, setIsFormValid] = useState(false);
+  const router = useRouter();
 
-  // Check form validity on every change
-  useEffect(() => {
-    const unsubscribe = form.subscribe?.(() => {
-      const { phone } = form.getFieldsValue();
-      setIsFormValid(!!phone);
-    });
+  const handleOnChange = (e) => {
+    const value = e.target.value.replace(/\D/g, ""); // remove non-digits
+    if (value.length <= 10) {
+      setPhoneNumber(value);
+      setIsEnabled(value.length === 10);
+      form.setFieldsValue({ phone: value }); // update form value for submission
+    }
+  };
 
-    return () => unsubscribe?.();
-  }, [form]);
+  const onFinish = async () => {
+    try {
+      setLoading(true);
+      const response = await apiClient.post("/merchant/sendOTP", {
+        phoneNumber: phoneNumber,
+      });
+      message.success("OTP sent successfully");
+      setSessionId(response.data.sessionID);
+      router.push("/signup/verify");
+    } catch (error) {
+      message.error("Something went wrong!");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="flex min-h-screen">
@@ -25,8 +47,8 @@ const SignUpPage = () => {
 
       {/* Right login form */}
       <div className="flex w-[40rem] items-start justify-start pl-[4.625rem] pt-[2.8rem] flex-shrink-0 bg-[#F9F9F9]">
-        <div className=" max-w-[30rem]">
-          <div className="w-[18.25rem] ">
+        <div className="max-w-[30rem]">
+          <div className="w-[18.25rem]">
             <h1 className="text-[24px] text-black font-bold mb-2">
               Let's Get You Started
             </h1>
@@ -36,8 +58,8 @@ const SignUpPage = () => {
           </div>
 
           <p className="pt-[22px] text-[16px] text-[#121613] font-medium">
-            Already have an account?
-            <Link href="/register" className="text-[#36BC69] hover:underline">
+            Already have an account?{" "}
+            <Link href="/login" className="text-[#36BC69] hover:underline">
               Go to Login
             </Link>
           </p>
@@ -45,19 +67,27 @@ const SignUpPage = () => {
           <Form
             layout="vertical"
             form={form}
+            onFinish={onFinish}
             className="space-y-4"
-            onValuesChange={() => {
-              const { phone } = form.getFieldsValue();
-              setIsFormValid(!!phone);
-            }}
+            initialValues={{ phone: "" }}
           >
-            <div className="w-[26rem] h-13.3125rem mt-[5rem]">
+            <div className="w-[26rem] mt-[5rem]">
               <Form.Item
-                className="text-[#121613]  font-medium"
+                className="text-[#121613] font-medium"
                 label="Phone Number"
                 name="phone"
+                rules={[
+                  { required: true, message: "Phone number is required" },
+                  {
+                    len: 10,
+                    message: "Phone number must be exactly 10 digits",
+                  },
+                ]}
               >
                 <Input
+                  value={phoneNumber}
+                  onChange={handleOnChange}
+                  maxLength={10}
                   className="h-[3.12rem] w-[26rem] rounded-[12px] !select-none"
                   placeholder="Enter Phone Number"
                 />
@@ -68,12 +98,13 @@ const SignUpPage = () => {
                 <Button
                   type="primary"
                   htmlType="submit"
-                  className={` rounded-[16px] w-[26rem] h-[3.375rem] ${
-                    isFormValid
-                      ? "bg-[#36BC69]  text-white"
+                  loading={loading}
+                  disabled={!isEnabled}
+                  className={`rounded-[16px] w-[26rem] h-[3.375rem] ${
+                    isEnabled
+                      ? "bg-[#36BC69] text-white"
                       : "bg-[#B6B8B8] text-[#656767]"
                   }`}
-                  // disabled={!isFormValid}
                 >
                   Proceed
                 </Button>

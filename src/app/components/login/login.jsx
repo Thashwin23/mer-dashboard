@@ -35,7 +35,7 @@ const LoginPage = () => {
 
           <p className="pt-[22px] text-[16px] text-[#121613] font-medium">
             Don’t have an account?{" "}
-            <Link href="/register" className="text-[#36BC69] hover:underline">
+            <Link href="/signup" className="text-[#36BC69] hover:underline">
               Create an account
             </Link>
           </p>

@@ -111,7 +111,7 @@ const CustomerInteractionPanel = () => {
               <p className="text-[#121613] text-[12px] font-medium">
                 Bill Amount
               </p>
-              <div className="flex items-center h-12 px-4 rounded-lg border justify-center border-gray-200 bg-white shadow-sm">
+              <div className="flex items-center justify-center h-12 px-4 rounded-lg border border-gray-200 bg-white shadow-sm">
                 <span className="text-green-500 text-2xl font-semibold">$</span>
                 <input
                   inputMode="numeric"
@@ -199,10 +199,10 @@ const CustomerInteractionPanel = () => {
               </div>
             </div>
             <div className="flex justify-end mt-5 gap-5 w-[16rem]">
-              <Button className="bg-[#e5e5e5] font-medium text-[#676767] rounded-lg h-[2rem] w-[7rem] ">
+              <Button className="bg-[#e5e5e5] font-medium text-[#676767] rounded-lg h-[34px] w-[7rem] ">
                 Cancel
               </Button>
-              <Button type="primary" className=" font-medium h-[2rem] w-[7rem]">
+              <Button type="primary" className=" font-medium h-[34px] w-[7rem]">
                 Confirm
               </Button>
             </div>
