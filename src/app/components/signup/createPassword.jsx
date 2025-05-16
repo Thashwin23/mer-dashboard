@@ -3,10 +3,11 @@
 import React, { useState, useEffect } from "react";
 import { Form, Input, Button, message } from "antd";
 import apiClient from "@/app/helpers/interceptor";
-import Cookies from "js-cookie"; // to get token from cookie
 import { useRouter } from "next/navigation";
+import { useGeneralContext } from "@/app/context/GeneralContextProvider";
 
 const CreatePasswordPage = () => {
+  const { userId } = useGeneralContext();
   const [form] = Form.useForm();
   const [isValid, setIsValid] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -30,11 +31,11 @@ const CreatePasswordPage = () => {
 
   const onFinish = async (values) => {
     const { password } = values;
-    const token = Cookies.get("token"); // get token from cookie
-    console.log(password, token);
-    if (!token) {
+
+    console.log(password, userId);
+    if (!userId) {
       message.error("Authentication token missing. Please login again.");
-      router.push("/login");
+      router.push("/signup");
       return;
     }
 
@@ -42,12 +43,14 @@ const CreatePasswordPage = () => {
       setLoading(true);
       await apiClient.post("/merchant/set-password", {
         password,
-        token,
+        userId,
       });
+
       message.success("Password set successfully!");
       // Redirect to dashboard or wherever needed
       router.push("/dashboard/home");
     } catch (error) {
+      console.log(error);
       message.error(
         error?.response?.data?.message ||
           "Failed to set password. Please try again."

@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { site } from "@/app/config/site";
+import { useRouter } from "next/navigation";
+import Cookies from "js-cookie";
 import {
   Layout,
   Button,
@@ -12,6 +14,7 @@ import {
   Space,
   Avatar,
   Badge,
+  message,
 } from "antd";
 import { BellOutlined, DownOutlined, UserOutlined } from "@ant-design/icons";
 import Image from "next/image";
@@ -21,6 +24,7 @@ const { Header: AntHeader } = Layout;
 const { Title } = Typography;
 
 const Header = () => {
+  const router = useRouter();
   const pathname = usePathname();
   const [selected, setSelected] = useState("");
 
@@ -30,11 +34,28 @@ const Header = () => {
 
   const links = site?.navBar?.links || [];
 
+  const handleMenuClick = ({ key }) => {
+    if (key === "logout") {
+      // Remove token and userid cookies
+      Cookies.remove("token");
+      Cookies.remove("userid");
+      message.success("Logout successful");
+
+      // Redirect to login page
+      router.push("/login");
+    }
+
+    if (key === "profile") {
+      router.push("/profile");
+    }
+  };
+
   const userMenu = {
     items: [
       { key: "profile", label: "Profile" },
       { key: "logout", label: "Logout" },
     ],
+    onClick: handleMenuClick,
   };
 
   return (

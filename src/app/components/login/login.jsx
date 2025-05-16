@@ -2,13 +2,26 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Form, Input, Button } from "antd";
+import { useRouter } from "next/navigation";
+import { Form, Input, Button, message } from "antd";
+import Cookies from "js-cookie";
+import apiClient from "@/app/helpers/interceptor"; // assumes Axios setup
 
 const LoginPage = () => {
   const [form] = Form.useForm();
   const [isFormValid, setIsFormValid] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const router = useRouter();
 
-  // Check form validity on every change
+  // Redirect to dashboard if token already exists
+  useEffect(() => {
+    const token = Cookies.get("token");
+    if (token) {
+      router.push("/dashboard/home");
+    }
+  }, [router]);
+
+  // Check form validity
   useEffect(() => {
     const unsubscribe = form.subscribe?.(() => {
       const { phone, password } = form.getFieldsValue();
@@ -18,12 +31,36 @@ const LoginPage = () => {
     return () => unsubscribe?.();
   }, [form]);
 
+  const onFinish = async (values) => {
+    const { phone, password } = values;
+    setLoading(true);
+    try {
+      const res = await apiClient.post("merchant/login", {
+        phone: phone,
+        password,
+      });
+
+      const { token, userId, isOnboardingDone } = res.data;
+
+      Cookies.set("token", token, { expires: 7 }); // expires in 7 days
+      Cookies.set("userId", userId);
+      Cookies.set("isOnboardingDone", isOnboardingDone);
+
+      message.success("Login successful!");
+      router.push("/dashboard/home");
+    } catch (error) {
+      message.error(
+        error?.response?.data?.message || "Login failed. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="flex min-h-screen">
-      {/* Left blank space */}
       <div className="w-full bg-white hidden lg:block"></div>
 
-      {/* Right login form */}
       <div className="flex w-[40rem] items-start justify-start pl-[4.625rem] pt-[2.8rem] flex-shrink-0 bg-[#F9F9F9]">
         <div className=" max-w-[30rem]">
           <div className="w-[18.25rem] ">
@@ -48,12 +85,16 @@ const LoginPage = () => {
               const { phone, password } = form.getFieldsValue();
               setIsFormValid(!!phone && !!password);
             }}
+            onFinish={onFinish}
           >
-            <div className="w-[26rem] h-13.3125rem mt-[5rem]">
+            <div className="w-[26rem] mt-[5rem]">
               <Form.Item
-                className="text-[#121613]  font-medium"
+                className="text-[#121613] font-medium"
                 label="Phone Number"
                 name="phone"
+                rules={[
+                  { required: true, message: "Phone number is required" },
+                ]}
               >
                 <Input
                   className="h-[3.12rem] w-[26rem] rounded-[12px] !select-none"
@@ -65,6 +106,7 @@ const LoginPage = () => {
                 className="text-[#121613] font-medium"
                 label="Password"
                 name="password"
+                rules={[{ required: true, message: "Password is required" }]}
               >
                 <Input.Password
                   className="h-[3.12rem] w-[26rem] rounded-[12px] !select-none"
@@ -81,26 +123,28 @@ const LoginPage = () => {
                 </Link>
               </div>
             </div>
+
             <div className="pt-[7rem]">
               <Form.Item>
                 <Button
                   type="primary"
                   htmlType="submit"
-                  className={` rounded-[16px] w-[26rem] h-[3.375rem] ${
+                  className={`rounded-[16px] w-[26rem] h-[3.375rem] ${
                     isFormValid
-                      ? "bg-[#36BC69]  text-white"
+                      ? "bg-[#36BC69] text-white"
                       : "bg-[#B6B8B8] text-[#656767]"
                   }`}
-                  // disabled={!isFormValid}
+                  disabled={!isFormValid || loading}
+                  loading={loading}
                 >
-                  Sign-In
+                  Log-In
                 </Button>
               </Form.Item>
             </div>
           </Form>
 
           <p className="pb-[18px] text-[16px] text-gray-600 text-center">
-            Billing counter login?
+            Billing counter login?{" "}
             <Link
               href="/billing-login"
               className="text-[#36BC69] hover:underline"
