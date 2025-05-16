@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Form, Button, message, Input } from "antd";
 import { useGeneralContext } from "@/app/context/GeneralContextProvider";
 import apiClient from "@/app/helpers/interceptor";
+import { handleApiError } from "@/app/helpers/ErrorHandling";
 import { useRouter } from "next/navigation";
 
 const OTPPage = () => {
@@ -21,29 +22,22 @@ const OTPPage = () => {
   }, [otp]);
 
   const onFinish = async () => {
-    console.log(otp, sessionId);
     if (!sessionId) {
       message.error("Session expired, please login again.");
       router.push("/login");
       return;
     }
-
     try {
       setLoading(true);
-
       const response = await apiClient.post("/merchant/verifyOTP", {
         sessionID: sessionId,
         otp,
       });
-
       message.success("Verification successful!");
-      console.log(response?.data);
       setUserId(response?.data?.userId);
       router.push("/signup/createpassword");
     } catch (error) {
-      message.error(
-        error?.response?.data?.message || "Verification failed, try again!"
-      );
+      handleApiError(error);
     } finally {
       setLoading(false);
     }

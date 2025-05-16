@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { Form, Input, Button, message } from "antd";
 import apiClient from "@/app/helpers/interceptor";
+import { handleApiError } from "@/app/helpers/ErrorHandling";
 import { useRouter } from "next/navigation";
 import { useGeneralContext } from "@/app/context/GeneralContextProvider";
 
@@ -50,11 +51,7 @@ const CreatePasswordPage = () => {
       // Redirect to dashboard or wherever needed
       router.push("/dashboard/home");
     } catch (error) {
-      console.log(error);
-      message.error(
-        error?.response?.data?.message ||
-          "Failed to set password. Please try again."
-      );
+      handleApiError(error);
     } finally {
       setLoading(false);
     }

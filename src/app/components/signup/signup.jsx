@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Form, Input, Button, message } from "antd";
 import apiClient from "@/app/helpers/interceptor";
+import { handleApiError } from "@/app/helpers/ErrorHandling";
 import { useGeneralContext } from "@/app/context/GeneralContextProvider";
 import { useRouter } from "next/navigation";
 
@@ -35,7 +36,7 @@ const SignUpPage = () => {
       setSessionId(response.data.sessionID);
       router.push("/signup/verify");
     } catch (error) {
-      message.error("Something went wrong!");
+      handleApiError(error);
     } finally {
       setLoading(false);
     }

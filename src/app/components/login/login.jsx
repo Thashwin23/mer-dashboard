@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Form, Input, Button, message } from "antd";
 import Cookies from "js-cookie";
 import apiClient from "@/app/helpers/interceptor"; // assumes Axios setup
+import { handleApiError } from "@/app/helpers/ErrorHandling";
 
 const LoginPage = () => {
   const [form] = Form.useForm();
@@ -39,19 +40,12 @@ const LoginPage = () => {
         phone: phone,
         password,
       });
-
-      const { token, userId, isOnboardingDone } = res.data;
-
-      Cookies.set("token", token, { expires: 7 }); // expires in 7 days
-      Cookies.set("userId", userId);
-      Cookies.set("isOnboardingDone", isOnboardingDone);
-
+      const { token, userId } = res.data;
+      Cookies.set("token", token);
       message.success("Login successful!");
       router.push("/dashboard/home");
     } catch (error) {
-      message.error(
-        error?.response?.data?.message || "Login failed. Please try again."
-      );
+      handleApiError(error);
     } finally {
       setLoading(false);
     }
