@@ -62,3 +62,15 @@ body {
 .ant-table-tbody > tr:hover > td {
   background-color: #dddddd !important; /* Tailwind's bg-gray-50 */
 }
+
+.custom-select-dropdown .ant-select-dropdown {
+  border-radius: 0.75rem; /* Tailwind's rounded-xl = 12px */
+  padding: 0.25rem;
+}
+
+.custom-select-dropdown .ant-select-item {
+  border-radius: 0.5rem; /* optional: round each option */
+  font-weight: 500;
+  font-size: 16px;
+  color: #151515 !important;
+}
