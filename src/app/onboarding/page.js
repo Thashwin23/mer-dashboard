@@ -75,7 +75,7 @@ export default function OnboardingPage() {
   };
 
   return (
-    <div className="flex w-[70rem] h-[38rem] bg-[#fff] rounded-2xl shadow-sm p-2">
+    <div className="flex w-[70rem] h-[38rem] bg-[#fff] rounded-2xl shadow-sm p-2 relative">
       <div className="w-full">
         <div className="bg-[#fff] w-[29rem] px-20 pt-4">
           <div className="text-[#858585] font-bold text-[16px]">
@@ -91,7 +91,7 @@ export default function OnboardingPage() {
         </div>
       </div>
 
-      <div className="w-[40rem] flex-shrink-0 p-3 pb-0 pb- px-10 flex flex-col h-full overflow-y-auto relative">
+      <div className="w-[40rem] flex-shrink-0 p-3 pb-[5rem] px-14 flex flex-col h-full overflow-y-auto  ">
         <div>
           {step === 1 && (
             <RestaurantDetails
@@ -130,26 +130,25 @@ export default function OnboardingPage() {
             />
           )}
         </div>
-
-        <div className="px-12 pb-6 pt-2 pr-3 mt-[3rem] flex justify-between items-center w-full text-[#747474] font-semibold bg-[#fff] sticky bottom-0 right-0">
-          <span
-            onClick={handleBack}
-            className={`flex mt-2 gap-2 cursor-pointer ${
-              step === 1 ? "opacity-50 pointer-events-none" : ""
-            }`}
-          >
-            <ArrowLeft variant="Linear" size="16" />
-            <span className="mb-1">Back</span>
-          </span>
-          <span className=" cursor-pointer">Skip</span>
-          <Button
-            type="primary"
-            className="h-[2.84rem] w-[9.5rem] rounded-2xl"
-            onClick={handleNext}
-          >
-            Next
-          </Button>
-        </div>
+      </div>
+      <div className="px-12 pb-6 pt-2 mt-[3rem] flex justify-between items-center w-[40rem] text-[#747474] font-semibold bg-[#fff] absolute bottom-0 right-0">
+        <span
+          onClick={handleBack}
+          className={`flex mt-2 gap-2 cursor-pointer ${
+            step === 1 ? "opacity-50 pointer-events-none" : ""
+          }`}
+        >
+          <ArrowLeft variant="Linear" size="16" />
+          <span className="mb-1">Back</span>
+        </span>
+        <span className=" cursor-pointer">Skip</span>
+        <Button
+          type="primary"
+          className="h-[2.84rem] w-[9.5rem] rounded-2xl"
+          onClick={handleNext}
+        >
+          Next
+        </Button>
       </div>
     </div>
   );

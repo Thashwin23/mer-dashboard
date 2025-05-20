@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import { TimePicker, Switch } from "antd";
 import dayjs from "dayjs";
 
@@ -13,7 +13,20 @@ const days = [
   "Sunday",
 ];
 
-const RestaurantTimings = ({ hoursData, setHoursData }) => {
+const RestaurantTimings = () => {
+  // Dummy initial data inside component for now
+  const defaultHoursData = {
+    Monday: { enabled: true, from: "9:00 am", to: "5:00 pm" },
+    Tuesday: { enabled: false, from: "9:00 am", to: "5:00 pm" },
+    Wednesday: { enabled: true, from: "10:00 am", to: "6:00 pm" },
+    Thursday: { enabled: false, from: "9:00 am", to: "5:00 pm" },
+    Friday: { enabled: true, from: "9:00 am", to: "7:00 pm" },
+    Saturday: { enabled: false, from: "9:00 am", to: "5:00 pm" },
+    Sunday: { enabled: false, from: "9:00 am", to: "5:00 pm" },
+  };
+
+  const [hoursData, setHoursData] = useState(defaultHoursData);
+
   const handleToggle = (day) => {
     setHoursData((prev) => ({
       ...prev,

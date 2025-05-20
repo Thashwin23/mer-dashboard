@@ -10,10 +10,26 @@ const initialAmenities = [
   "Delivery",
 ];
 
-const Amenities = ({ selectedAmenities, setSelectedAmenities }) => {
+const Amenities = ({
+  selectedAmenities: propSelectedAmenities,
+  setSelectedAmenities: propSetSelectedAmenities,
+}) => {
+  // If props are not provided, use internal state for testing
+  const [selectedAmenities, setSelectedAmenities] = useState(
+    propSelectedAmenities || []
+  );
   const [allAmenities, setAllAmenities] = useState(initialAmenities);
   const [adding, setAdding] = useState(false);
   const [newAmenity, setNewAmenity] = useState("");
+
+  // If parent provides setters, sync them
+  React.useEffect(() => {
+    if (propSelectedAmenities) setSelectedAmenities(propSelectedAmenities);
+  }, [propSelectedAmenities]);
+
+  React.useEffect(() => {
+    if (propSetSelectedAmenities) propSetSelectedAmenities(selectedAmenities);
+  }, [selectedAmenities, propSetSelectedAmenities]);
 
   const toggleAmenity = (item) => {
     if (selectedAmenities.includes(item)) {
