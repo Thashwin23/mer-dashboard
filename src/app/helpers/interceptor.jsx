@@ -1,33 +1,34 @@
+// helpers/apiClient.js
 import axios from "axios";
-import Cookies from "js-cookie";
-import { getCookie } from "cookies-next";
-import url from "../api/api";
+import { cookies } from "next/headers"; // For server-side
+import Cookies from "js-cookie"; // For client-side
+import url from "../api/api"; // Your base API URL
 
 const apiClient = axios.create({
   baseURL: url,
 });
 
+// Add a request interceptor to inject token automatically
 apiClient.interceptors.request.use(
   (config) => {
-    if (typeof window !== "undefined") {
-      // Client-side: Use js-cookie to get the token
-      const token = Cookies.get("token");
-      if (token) {
-        config.headers.Authorization = `Bearer ${token}`;
-      }
+    let token;
+
+    if (typeof window === "undefined") {
+      // Server side: use Next.js cookies() API
+      token = cookies().get("token")?.value;
     } else {
-      // Server-side: Use cookies-next to get the token from the request and response
-      const token = getCookie("token", {
-        req: config.headers["req"],
-        res: config.headers["res"],
-      });
-      if (token) {
-        config.headers.Authorization = `Bearer ${token}`;
-      }
+      // Client side: use js-cookie
+      token = Cookies.get("token");
     }
+
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+
     return config;
   },
   (error) => {
+    // Handle request error here if needed
     return Promise.reject(error);
   }
 );

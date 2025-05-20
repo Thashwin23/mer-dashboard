@@ -32,7 +32,6 @@ const SignUpPage = () => {
         phone: phoneNumber,
       });
       message.success("OTP sent successfully");
-      console.log(response?.data);
       setSessionId(response.data.sessionID);
       router.push("/signup/verify");
     } catch (error) {

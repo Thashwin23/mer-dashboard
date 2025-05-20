@@ -33,7 +33,6 @@ const CreatePasswordPage = () => {
   const onFinish = async (values) => {
     const { password } = values;
 
-    console.log(password, userId);
     if (!userId) {
       message.error("Authentication token missing. Please login again.");
       router.push("/signup");

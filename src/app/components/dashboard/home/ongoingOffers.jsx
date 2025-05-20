@@ -2,57 +2,25 @@ import React, { useState } from "react";
 import { Card, Typography, Tag } from "antd";
 import { Pause, TimerPause } from "iconsax-reactjs";
 import { motion, AnimatePresence } from "framer-motion";
+import dayjs from "dayjs";
 
 const { Text } = Typography;
 
-const offers = [
-  {
-    id: 1,
-    title: "OFFER10",
-    validity: "May 15, 2025",
-    description: "Get 10% off on purchases over $45",
-    discount: "Get up to $30 max discount.",
-    status: "paused",
-  },
-  {
-    id: 2,
-    title: "OFFER10",
-    validity: "May 15, 2025",
-    description: "Get 10% off on purchases over $45",
-    discount: "Get up to $30 max discount.",
-    status: "paused",
-  },
-  {
-    id: 3,
-    title: "OFFER20",
-    validity: "May 20, 2025",
-    description: "Save 20% on orders above $100",
-    discount: "Maximum discount $50.",
-    status: "active",
-  },
-  {
-    id: 4,
-    title: "OFFER5",
-    validity: "May 10, 2025",
-    description: "5% off all orders",
-    discount: "No minimum order.",
-    status: "active",
-  },
-];
-
-const OngoingOffers = () => {
+const OngoingOffers = ({ data }) => {
   const [viewAll, setViewAll] = useState(false);
-  const visibleOffers = viewAll ? offers : offers.slice(0, 2);
+  const visibleOffers = viewAll ? data : data.slice(0, 2);
+
+  console.log(data);
 
   return (
     <div>
       {/* Header Section */}
       <div className="flex justify-start items-center mb-2">
         <p className="mb-0 uppercase text-[14px] text-[#858585] font-medium">
-          Ongoing Offers ({offers.length})
+          Ongoing Offers ({data?.length})
         </p>
 
-        {offers.length > 2 && (
+        {data?.length > 2 && (
           <span
             onClick={() => setViewAll(!viewAll)}
             className="pl-6 text-[14px] text-[#000000] font-medium cursor-pointer"
@@ -63,7 +31,7 @@ const OngoingOffers = () => {
       </div>
 
       {/* Offers Section */}
-      {offers.length < 0 ? (
+      {data?.length < 0 ? (
         <Card className="w-full text-center text-gray-500 mt-4">
           No ongoing Offers
         </Card>
@@ -77,30 +45,31 @@ const OngoingOffers = () => {
             transition={{ duration: 0.3 }}
             className="flex flex-wrap gap-4"
           >
-            {visibleOffers.map((offer) => (
+            {visibleOffers.map((data) => (
               <Card
-                key={offer.id}
-                className="w-[20.7rem] h-[7.81rem] rounded-[12px] shadow-sm border border-gray-200"
+                className="w-[20.7rem] min-h-[9rem] rounded-[12px] shadow-sm border border-gray-200"
                 bodyStyle={{ padding: "16px" }}
               >
-                <div className="flex justify-between mb-2">
-                  <p className="text-[#36bc69] font-bold ">{offer.title}</p>
+                <div className="flex justify-between mb-2 relative">
+                  <p className="text-[#36bc69] font-bold ">{data?.offerCode}</p>
                   <p className="text-[#979797] text-[14px] font-medium">
-                    valid till{" "}
-                    <span className="font-medium text-[#5a5a5a] text-[14px]">
-                      {offer.validity}
+                    valid till
+                    <span className="font-medium text-[#5a5a5a] ml-1 text-[14px]">
+                      {data?.validTo
+                        ? dayjs(data.validTo).format("MMM D, YYYY")
+                        : "-"}
                     </span>
                   </p>
                 </div>
                 <p className="text-[14px] text-[#5a5a5a] font-medium">
-                  {offer.description}
+                  {data?.description[0]}
                 </p>
                 <p className="text-[14px] text-[#5a5a5a] font-medium">
-                  {offer.discount}
+                  {data?.description[1]}
                 </p>
 
-                {offer.status === "paused" ? (
-                  <div className=" flex items-center ">
+                {data.status === "paused" ? (
+                  <div className=" flex items-center absolute bottom-1 ">
                     <Tag
                       color="gold"
                       className="flex items-center font-semibold rounded-[8px] px-2 py-1"
@@ -110,7 +79,7 @@ const OngoingOffers = () => {
                     </Tag>
                   </div>
                 ) : (
-                  <div className="flex items-center font-semibold rounded-[8px]  py-1">
+                  <div className="flex items-center font-semibold rounded-[8px] absolute bottom-1 py-1">
                     <Tag color="green">Offer Active</Tag>
                   </div>
                 )}

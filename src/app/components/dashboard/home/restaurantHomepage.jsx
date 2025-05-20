@@ -6,10 +6,11 @@ import { DownOutlined } from "@ant-design/icons";
 
 import { TrendUp } from "iconsax-reactjs";
 import OngoingOffers from "./ongoingOffers";
+import dayjs from "dayjs";
 
 const { Title, Text } = Typography;
 
-const TransactionTablePanel = () => {
+const TransactionTablePanel = ({ data }) => {
   const transactions = [
     {
       name: "Lebron James",
@@ -62,12 +63,22 @@ const TransactionTablePanel = () => {
   ];
 
   const columns = [
-    { title: "Name", dataIndex: "name" },
-    { title: "Date & time", dataIndex: "date" },
+    { title: "Name", dataIndex: "userName" },
+    {
+      title: "Date & time",
+      dataIndex: "dateTime", // your raw datetime field name
+      key: "dateTime",
+      render: (value) => {
+        if (!value) return "-";
+        const dateObj = dayjs(value);
+        return dateObj.format("MMM D, YYYY h:mm A");
+      },
+    },
+
     { title: "Total", dataIndex: "total" },
     { title: "Discount", dataIndex: "discount" },
-    { title: "Paid", dataIndex: "paid" },
-    { title: "Offer applied", dataIndex: "offer" },
+    { title: "Paid", dataIndex: "paidAmount" },
+    { title: "Offer applied", dataIndex: "offerApplied" },
   ];
 
   const counters = ["All counters", "Counter 1", "Counter 2", "Counter 3"];
@@ -103,7 +114,18 @@ const TransactionTablePanel = () => {
             </div>
           </div>
           <div className="text-[#36BC69] text-[2rem] font-bold m-0">
-            $979.<span className="text-[#73A485] font-bold">32</span>
+            {`${
+              Number(data?.summaryStats?.totalOrderValue || 0)
+                .toFixed(2)
+                .split(".")[0]
+            }.`}
+            <span className="text-[#73A485] font-bold">
+              {
+                Number(data?.summaryStats?.totalOrderValue || 0)
+                  .toFixed(2)
+                  .split(".")[1]
+              }
+            </span>
           </div>
         </div>
         <div className="flex flex-col items-start p-3 px-[1rem] bg-[#f3f3f3] w-[20rem] rounded-[1rem] shadow-sm ">
@@ -118,8 +140,19 @@ const TransactionTablePanel = () => {
               <TrendUp variant="Bold" size={16} color="#16a34a" />
             </div>
           </div>
-          <div className="text-[#333] text-[2rem] font-bold m-0">
-            $59.<span className="text-[#8b8b8b] font-bold">00</span>
+          <div className="text-[#36BC69] text-[2rem] font-bold m-0">
+            {`${
+              Number(data?.summaryStats?.avgOrderValue || 0)
+                .toFixed(2)
+                .split(".")[0]
+            }.`}
+            <span className="text-[#73A485] font-bold">
+              {
+                Number(data?.summaryStats?.avgOrderValue || 0)
+                  .toFixed(2)
+                  .split(".")[1]
+              }
+            </span>
           </div>
         </div>
 
@@ -136,11 +169,13 @@ const TransactionTablePanel = () => {
               <TrendUp variant="Bold" size={16} color="#16a34a" />
             </div>
           </div>
-          <div className="text-[#333] text-[2rem] font-bold m-0">156</div>
+          <div className="text-[#333] text-[2rem] font-bold m-0">
+            {data?.summaryStats?.offersRedeemed}
+          </div>
         </div>
       </div>
 
-      <OngoingOffers />
+      <OngoingOffers data={data?.ongoingOffers} />
 
       <div className="flex items-center justify-between ">
         <p className="text-[#858585] font-medium tracking-wide uppercase text-[14px]">
@@ -160,7 +195,7 @@ const TransactionTablePanel = () => {
       </div>
       <Table
         columns={columns}
-        dataSource={transactions}
+        dataSource={data?.recentTransactions}
         bordered={false}
         pagination={false}
         rowKey="name"
