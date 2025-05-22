@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { Form, Input, Button, message } from "antd";
-import apiClient from "@/app/helpers/interceptor";
+import clientApi from "@/app/helpers/ClientApi";
 import { handleApiError } from "@/app/helpers/ErrorHandling";
 import { useRouter } from "next/navigation";
 import { useGeneralContext } from "@/app/context/GeneralContextProvider";
@@ -41,7 +41,7 @@ const CreatePasswordPage = () => {
 
     try {
       setLoading(true);
-      await apiClient.post("/merchant/set-password", {
+      await clientApi.post("/merchant/set-password", {
         password,
         userId,
       });

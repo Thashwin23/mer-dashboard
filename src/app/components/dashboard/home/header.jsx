@@ -2,9 +2,19 @@
 import React, { useState } from "react";
 import { Switch } from "antd";
 import { Scanning } from "iconsax-reactjs"; // You can change this icon if needed
+import QRPosterDrawer from "./QrCodeDrawer";
 
 const CounterStatusCard = () => {
   const [isActive, setIsActive] = useState(true);
+  const [open, setOpen] = useState(false);
+
+  const showDrawer = () => {
+    setOpen(true);
+  };
+
+  const onClose = () => {
+    setOpen(false);
+  };
 
   return (
     <div className="flex sticky justify-between items-center px-12 bg-[#e4e4e4] h-[3.8rem] p-4  w-full">
@@ -17,8 +27,8 @@ const CounterStatusCard = () => {
       </div>
 
       {/* Right Section: Switch and QR */}
-      <div className="flex items-center gap-3">
-        <div className="flex items-center gap-2 bg-green-50 text-green-600 px-3 py-1.5 rounded-full font-medium text-sm">
+      <div className="flex items-center gap-3 h-[38px]">
+        <div className="flex items-center gap-2 bg-[#d8efe1] text-[#36bc69] px-3 py-1.5 rounded-[10px] font-medium text-sm">
           <span>Counter Active</span>
           <Switch
             size="small"
@@ -28,9 +38,13 @@ const CounterStatusCard = () => {
           />
         </div>
 
-        <div className="bg-[#f0f0f0] p-2 rounded-full cursor-pointer hover:bg-gray-200 transition">
-          <Scanning size={20} color="#22c55e" variant="Bulk" />
+        <div
+          className="bg-[#e3e3e3]  p-2 pr-3 rounded-[10px] w-[38px] h-[38px] cursor-pointer transition hover:bg-white"
+          onClick={showDrawer}
+        >
+          <Scanning size={24} color="#22c55e" variant="Bulk" />
         </div>
+        <QRPosterDrawer open={open} onClose={onClose} />
       </div>
     </div>
   );

@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { Form, Button, message, Input } from "antd";
 import { useGeneralContext } from "@/app/context/GeneralContextProvider";
-import apiClient from "@/app/helpers/interceptor";
+import clientApi from "@/app/helpers/ClientApi";
 import { handleApiError } from "@/app/helpers/ErrorHandling";
 import { useRouter } from "next/navigation";
 
@@ -29,7 +29,7 @@ const OTPPage = () => {
     }
     try {
       setLoading(true);
-      const response = await apiClient.post("/merchant/verifyOTP", {
+      const response = await clientApi.post("/merchant/verifyOTP", {
         sessionID: sessionId,
         otp,
       });

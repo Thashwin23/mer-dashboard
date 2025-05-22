@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Form, Input, Button, message } from "antd";
-import apiClient from "@/app/helpers/interceptor";
+import clientApi from "@/app/helpers/ClientApi";
 import { handleApiError } from "@/app/helpers/ErrorHandling";
 import { useGeneralContext } from "@/app/context/GeneralContextProvider";
 import { useRouter } from "next/navigation";
@@ -28,7 +28,7 @@ const SignUpPage = () => {
   const onFinish = async () => {
     try {
       setLoading(true);
-      const response = await apiClient.post("/merchant/sendOTP", {
+      const response = await clientApi.post("/merchant/sendOTP", {
         phone: phoneNumber,
       });
       message.success("OTP sent successfully");

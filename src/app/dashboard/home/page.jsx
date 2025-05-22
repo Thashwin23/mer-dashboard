@@ -3,12 +3,12 @@ import React from "react";
 import TransactionTablePanel from "@/app/components/dashboard/home/restaurantHomepage";
 import CustomerInteractionPanel from "@/app/components/dashboard/home/customerBilling";
 import CounterStatusCard from "@/app/components/dashboard/home/header";
-import apiClient from "@/app/helpers/interceptor";
+import serverApi from "@/app/helpers/ServerApi";
 
 export default async function DashboardLayout() {
   try {
     const [overviewData] = await Promise.all([
-      apiClient.get("dashboard/merchantDetails"),
+      serverApi.get("dashboard/merchantDetails"),
     ]);
 
     return (

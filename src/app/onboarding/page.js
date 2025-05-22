@@ -38,7 +38,6 @@ export default function OnboardingPage() {
   });
 
   useEffect(() => {
-    console.log(step);
     if (step == 2) {
       setRestaurantData({
         name: "",
@@ -55,10 +54,6 @@ export default function OnboardingPage() {
       });
     }
   }, [step]);
-
-  useEffect(() => {
-    console.log(restaurantData);
-  }, [restaurantData]);
 
   const updateStep = (newStep) => {
     const params = new URLSearchParams(searchParams.toString());

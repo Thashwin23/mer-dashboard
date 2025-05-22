@@ -8,9 +8,7 @@ const { Text } = Typography;
 
 const OngoingOffers = ({ data }) => {
   const [viewAll, setViewAll] = useState(false);
-  const visibleOffers = viewAll ? data : data.slice(0, 2);
-
-  console.log(data);
+  const visibleOffers = viewAll ? data : data?.slice(0, 2);
 
   return (
     <div>
@@ -45,7 +43,7 @@ const OngoingOffers = ({ data }) => {
             transition={{ duration: 0.3 }}
             className="flex flex-wrap gap-4"
           >
-            {visibleOffers.map((data) => (
+            {visibleOffers?.map((data) => (
               <Card
                 className="w-[20.7rem] min-h-[9rem] rounded-[12px] shadow-sm border border-gray-200"
                 bodyStyle={{ padding: "16px" }}

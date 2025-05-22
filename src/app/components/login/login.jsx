@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Form, Input, Button, message } from "antd";
 import Cookies from "js-cookie";
-import apiClient from "@/app/helpers/interceptor"; // assumes Axios setup
+import clientApi from "@/app/helpers/ClientApi";
 import { handleApiError } from "@/app/helpers/ErrorHandling";
 
 const LoginPage = () => {
@@ -36,7 +36,7 @@ const LoginPage = () => {
     const { phone, password } = values;
     setLoading(true);
     try {
-      const res = await apiClient.post("merchant/login", {
+      const res = await clientApi.post("merchant/login", {
         phone: phone,
         password,
       });
