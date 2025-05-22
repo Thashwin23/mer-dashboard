@@ -7,6 +7,7 @@ import { DownOutlined } from "@ant-design/icons";
 import { TrendUp } from "iconsax-reactjs";
 import OngoingOffers from "./ongoingOffers";
 import dayjs from "dayjs";
+import ChangeIndicator from "@/app/helpers/ChangeIndicators";
 
 const { Title, Text } = Typography;
 
@@ -48,31 +49,22 @@ const TransactionTablePanel = ({ data }) => {
       <Title level={4}>Restaurant Summary</Title>
 
       <div className="flex gap-[2rem] h-[6.25rem]">
-        <div className="flex flex-col items-start p-3 px-[1rem] justify-start bg-[#eaf4e7] w-[20rem] rounded-[1rem] shadow-sm border-">
+        <div className="flex flex-col items-start p-3 px-[1rem] justify-start bg-[#eaf4e7] w-[20rem] rounded-[1rem] shadow-sm">
           <div className="w-full flex items-start justify-between ">
             <Text className="text-gray-600 font-medium text-[1rem]">
-              Total orders
+              Total Orders
             </Text>
-            <div>
-              <div className="flex items-end pb-2 space-x-1">
-                <Text className="text-green-600 font-medium text-[1rem]">
-                  {data?.summaryStats?.totalOrderValueChange}
-                </Text>
-                <TrendUp
-                  variant="Bold"
-                  size={16}
-                  color="#16a34a"
-                  className="mb-1"
-                />
-              </div>
-            </div>
+            <ChangeIndicator
+              change={data?.summaryStats?.totalOrderValueChange}
+            />
           </div>
           <div className="text-[#36BC69] text-[2rem] font-bold m-0">
-            {`${
+            {
               Number(data?.summaryStats?.totalOrderValue || 0)
                 .toFixed(2)
                 .split(".")[0]
-            }.`}
+            }
+            .
             <span className="text-[#73A485] font-bold">
               {
                 Number(data?.summaryStats?.totalOrderValue || 0)
@@ -82,29 +74,22 @@ const TransactionTablePanel = ({ data }) => {
             </span>
           </div>
         </div>
-        <div className="flex flex-col items-start p-3 px-[1rem] bg-[#f3f3f3] w-[20rem] rounded-[1rem] shadow-sm ">
-          <div className=" w-full flex justify-between items-start">
+
+        {/* Avg Order Value Card */}
+        <div className="flex flex-col items-start p-3 px-[1rem] bg-[#f3f3f3] w-[20rem] rounded-[1rem] shadow-sm">
+          <div className="w-full flex justify-between items-start">
             <Text className="text-gray-600 font-medium text-[1rem]">
               Avg Order Value
             </Text>
-            <div className="flex items-end space-x-1 pb-2">
-              <Text className="text-green-600 font-medium text-[1rem]">
-                {data?.summaryStats?.avgOrderValueChange}
-              </Text>
-              <TrendUp
-                variant="Bold"
-                size={16}
-                color="#16a34a"
-                className="mb-1"
-              />
-            </div>
+            <ChangeIndicator change={data?.summaryStats?.avgOrderValueChange} />
           </div>
           <div className="text-[#36BC69] text-[2rem] font-bold m-0">
-            {`${
+            {
               Number(data?.summaryStats?.avgOrderValue || 0)
                 .toFixed(2)
                 .split(".")[0]
-            }.`}
+            }
+            .
             <span className="text-[#73A485] font-bold">
               {
                 Number(data?.summaryStats?.avgOrderValue || 0)
@@ -115,23 +100,15 @@ const TransactionTablePanel = ({ data }) => {
           </div>
         </div>
 
-        {/* Offers Redeemed */}
-        <div className="flex flex-col items-start p-3 px-[1rem] bg-[#E8EFF4] w-[20rem] rounded-[1rem] shadow-sm ">
-          <div className=" w-full flex justify-between items-start">
+        {/* Offers Redeemed Card */}
+        <div className="flex flex-col items-start p-3 px-[1rem] bg-[#E8EFF4] w-[20rem] rounded-[1rem] shadow-sm">
+          <div className="w-full flex justify-between items-start">
             <Text className="text-gray-600 font-medium text-[1rem]">
               Offers Redeemed
             </Text>
-            <div className="flex items-end space-x-1 pb-2">
-              <Text className="text-green-600 font-medium text-[1rem]">
-                {data?.summaryStats?.offersRedeemedChange}
-              </Text>
-              <TrendUp
-                variant="Bold"
-                size={16}
-                color="#16a34a"
-                className="mb-1"
-              />
-            </div>
+            <ChangeIndicator
+              change={data?.summaryStats?.offersRedeemedChange}
+            />
           </div>
           <div className="text-[#333] text-[2rem] font-bold m-0">
             {data?.summaryStats?.offersRedeemed}
