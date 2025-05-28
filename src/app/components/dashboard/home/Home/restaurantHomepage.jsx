@@ -1,13 +1,10 @@
 // components/TransactionTablePanel.jsx
 "use client";
-import React from "react";
-import { Table, Typography, Card, Dropdown, Menu, Space } from "antd";
-import { DownOutlined } from "@ant-design/icons";
+import { Table, Typography } from "antd";
 
-import { TrendUp } from "iconsax-reactjs";
-import OngoingOffers from "./ongoingOffers";
-import dayjs from "dayjs";
 import ChangeIndicator from "@/app/helpers/ChangeIndicators";
+import dayjs from "dayjs";
+import OngoingOffers from "./ongoingOffers";
 
 const { Title, Text } = Typography;
 

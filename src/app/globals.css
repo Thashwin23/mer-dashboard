@@ -97,3 +97,19 @@ body {
   font-size: 16px;
   font-weight: 500;
 }
+
+.ant-slider-track {
+  background-color: #36bc69 !important; /* Tailwind's green-500 */
+}
+
+/* Rail (unfilled part) */
+.ant-slider-rail {
+  background-color: #cecece !important; /* Tailwind's gray-200 */
+}
+
+/* Handle (knob) */
+.ant-slider-handle {
+  background-color: #36bc69 !important;
+  border-color: #36bc69 !important;
+  box-shadow: none !important;
+}
