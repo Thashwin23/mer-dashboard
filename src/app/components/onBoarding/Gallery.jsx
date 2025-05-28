@@ -5,12 +5,12 @@ import { InboxOutlined } from "@ant-design/icons";
 
 const { Dragger } = Upload;
 
-const GalleryUpload = ({ restaurantData, setRestaurantData }) => {
+const GalleryUpload = ({ onboardingData, setOnboardingData }) => {
   const [fileList, setFileList] = useState([]);
 
-  // Initialize fileList from restaurantData.images
+  // Initialize fileList from onboardingData.images
   useEffect(() => {
-    const initialFiles = (restaurantData.images || []).map((url, index) => ({
+    const initialFiles = (onboardingData?.images || []).map((url, index) => ({
       uid: `${index}`,
       name: `image-${index}`,
       status: "done",
@@ -18,7 +18,7 @@ const GalleryUpload = ({ restaurantData, setRestaurantData }) => {
       preview: url,
     }));
     setFileList(initialFiles);
-  }, [restaurantData.images]);
+  }, [onboardingData?.images]);
 
   const handleChange = (info) => {
     const newFiles = info.fileList.map((file) => {
@@ -37,7 +37,7 @@ const GalleryUpload = ({ restaurantData, setRestaurantData }) => {
       file.originFileObj ? URL.createObjectURL(file.originFileObj) : file.url
     );
 
-    setRestaurantData((prev) => ({
+    setOnboardingData((prev) => ({
       ...prev,
       images: updatedImages,
     }));
@@ -47,7 +47,7 @@ const GalleryUpload = ({ restaurantData, setRestaurantData }) => {
     const updated = fileList.filter((f) => f.uid !== file.uid);
     setFileList(updated);
 
-    setRestaurantData((prev) => ({
+    setOnboardingData((prev) => ({
       ...prev,
       images: updated.map((f) => f.preview || f.url),
     }));

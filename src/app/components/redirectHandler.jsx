@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import Cookies from "js-cookie";
+import Loading from "react-loading";
 
 const RedirectHandler = () => {
   const router = useRouter();
-  const [loading, setLoading] = useState(true);
+  const [loadingText, setLoadingText] = useState("Loading.");
 
   useEffect(() => {
     const token = Cookies.get("token");
@@ -18,18 +20,47 @@ const RedirectHandler = () => {
     }
 
     // Set timeout just in case redirect takes time
-    const timeout = setTimeout(() => {
-      setLoading(false);
-    }, 3000); // optional delay fallback
-
-    return () => clearTimeout(timeout);
+    let interval = setInterval(() => {
+      setLoadingText((prev) => {
+        switch (prev) {
+          case "Loading":
+            return "Loading.";
+          case "Loading.":
+            return "Loading..";
+          case "Loading..":
+            return "Loading...";
+          default:
+            return "Loading";
+        }
+      });
+    }, 1000);
+    return () => {
+      clearInterval(interval);
+    };
   }, [router]);
 
+  const loadingSpinner = useMemo(
+    () => (
+      // <div className=" absolute bottom-0 w-full flex justify-center items-center mb-1">
+      <Loading type="spin" color="gray" width={25} height={25} />
+      // </div>
+    ),
+    []
+  );
+
   return (
-    <div className="h-screen flex items-center justify-center bg-white">
-      <span className="text-gray-500 text-lg animate-pulse">
-        Redirecting...
-      </span>
+    <div className=" fixed w-screen h-[100dvh] inset-0 z-[100] bg-[#222] flex flex-col justify-center items-center">
+      <div className="  w-[200px] h-[200px] relative ">
+        <Image
+          src={"/assests/loading.svg"}
+          fill
+          className="object-contain w-full "
+        />
+      </div>
+      <div className=" text-gray-400 font-semibold w-[200px] text-center flex justify-center items-center ">
+        <div className=" w-[5.3rem] border- text-left">{loadingText}</div>{" "}
+        {loadingSpinner}
+      </div>
     </div>
   );
 };

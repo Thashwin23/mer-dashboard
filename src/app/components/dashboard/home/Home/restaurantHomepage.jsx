@@ -45,10 +45,12 @@ const TransactionTablePanel = ({ data }) => {
   };
 
   return (
-    <div className="space-y-4">
-      <Title level={4}>Restaurant Summary</Title>
+    <div className="space-y-4 mt-[2rem]">
+      <p level={4} className="font-bold text-[#636363] text-[24px]">
+        Restaurant Summary
+      </p>
 
-      <div className="flex gap-[2rem] h-[6.25rem]">
+      <div className="flex gap-[2rem] h-[6.25rem] mt-[1rem]">
         <div className="flex flex-col items-start p-3 px-[1rem] justify-start bg-[#eaf4e7] w-[20rem] rounded-[1rem] shadow-sm">
           <div className="w-full flex items-start justify-between ">
             <Text className="text-gray-600 font-medium text-[1rem]">
@@ -114,15 +116,39 @@ const TransactionTablePanel = ({ data }) => {
             {data?.summaryStats?.offersRedeemed}
           </div>
         </div>
+
+        <div className="flex flex-col items-start p-3 px-[1rem] bg-[#f3f3f3] w-[20rem] rounded-[1rem] shadow-sm">
+          <div className="w-full flex justify-between items-start">
+            <Text className="text-gray-600 font-medium text-[1rem]">
+              Avg Order Value
+            </Text>
+            <ChangeIndicator change={data?.summaryStats?.avgOrderValueChange} />
+          </div>
+          <div className="text-[#36BC69] text-[2rem] font-bold m-0">
+            {
+              Number(data?.summaryStats?.avgOrderValue || 0)
+                .toFixed(2)
+                .split(".")[0]
+            }
+            .
+            <span className="text-[#73A485] font-bold">
+              {
+                Number(data?.summaryStats?.avgOrderValue || 0)
+                  .toFixed(2)
+                  .split(".")[1]
+              }
+            </span>
+          </div>
+        </div>
       </div>
 
       <OngoingOffers data={data?.ongoingOffers} />
 
       <div className="flex items-center justify-between ">
-        <p className="text-[#858585] font-medium tracking-wide uppercase text-[14px]">
+        <p className="text-[#858585] font-medium tracking-wide uppercase text-[14px] mt-[2rem]">
           Recent Transactions
         </p>
-        <Dropdown menu={counterMenu} trigger={["click"]}>
+        {/* <Dropdown menu={counterMenu} trigger={["click"]}>
           <a
             onClick={(e) => e.preventDefault()}
             className="text-[14px] text-black font-medium cursor-pointer"
@@ -132,13 +158,13 @@ const TransactionTablePanel = ({ data }) => {
               <DownOutlined />
             </Space>
           </a>
-        </Dropdown>
+        </Dropdown> */}
       </div>
       <Table
         columns={columns}
         dataSource={data?.recentTransactions}
         bordered={false}
-        pagination={false}
+        pagination={10}
         rowKey="name"
         className="bg-white"
       />

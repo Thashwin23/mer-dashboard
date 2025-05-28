@@ -5,12 +5,12 @@ import { InboxOutlined } from "@ant-design/icons";
 
 const { Dragger } = Upload;
 
-const MenuUpload = ({ restaurantData, setRestaurantData }) => {
+const MenuUpload = ({ onboardingData, setOnboardingData }) => {
   const [fileList, setFileList] = useState([]);
 
-  // Sync fileList with restaurantData.menu on mount
+  // Sync fileList with onboardingData.menu on mount or when menu changes
   useEffect(() => {
-    const initialFiles = (restaurantData.menu || []).map((file, index) => ({
+    const initialFiles = (onboardingData?.menu || []).map((file, index) => ({
       uid: `${index}`,
       name: `menu-${index}`,
       status: "done",
@@ -18,11 +18,12 @@ const MenuUpload = ({ restaurantData, setRestaurantData }) => {
       preview: file,
     }));
     setFileList(initialFiles);
-  }, [restaurantData.menu]);
+  }, [onboardingData?.menu]);
 
   const handleChange = (info) => {
     const newFiles = info.fileList.map((file) => {
-      if (file.originFileObj) {
+      if (file.originFileObj && !file.preview) {
+        // Create preview URL only for new local files
         return {
           ...file,
           preview: URL.createObjectURL(file.originFileObj),
@@ -32,11 +33,11 @@ const MenuUpload = ({ restaurantData, setRestaurantData }) => {
     });
     setFileList(newFiles);
 
-    // Update restaurantData.menu
+    // Update onboardingData.menu with urls or previews
     const updatedMenu = newFiles.map((file) =>
-      file.originFileObj ? URL.createObjectURL(file.originFileObj) : file.url
+      file.originFileObj ? file.preview : file.url
     );
-    setRestaurantData((prev) => ({
+    setOnboardingData((prev) => ({
       ...prev,
       menu: updatedMenu,
     }));
@@ -45,18 +46,43 @@ const MenuUpload = ({ restaurantData, setRestaurantData }) => {
   const handleRemove = (file) => {
     const updated = fileList.filter((f) => f.uid !== file.uid);
     setFileList(updated);
-    setRestaurantData((prev) => ({
+    setOnboardingData((prev) => ({
       ...prev,
       menu: updated.map((f) => f.preview || f.url),
     }));
   };
 
+  // Prepare FormData for submission (call this on form submit)
+  const getFormData = () => {
+    const formData = new FormData();
+
+    fileList.forEach((file, index) => {
+      if (file.originFileObj) {
+        // Append new files as file objects
+        formData.append(
+          "menuFiles",
+          file.originFileObj,
+          file.name || `menu-${index}`
+        );
+      } else if (file.url) {
+        // For existing files (URLs), append the URL string or handle separately
+        formData.append("existingMenuUrls", file.url);
+      }
+    });
+
+    // Append other onboardingData fields if needed here
+
+    return formData;
+  };
+
+  // For testing, you can expose getFormData or call it on a button click
+
   return (
     <div className="space-y-4">
       <Dragger
-        accept="image/*"
+        accept="image/*,.pdf"
         multiple
-        beforeUpload={() => false}
+        beforeUpload={() => false} // Prevent auto upload
         fileList={fileList}
         onChange={handleChange}
         onRemove={handleRemove}
@@ -78,7 +104,7 @@ const MenuUpload = ({ restaurantData, setRestaurantData }) => {
             className="relative w-full aspect-[3/4] bg-gray-100 rounded-xl overflow-hidden"
           >
             <img
-              src={file.preview || file.url}
+              src={file.preview || file.url || file}
               alt="menu"
               className="object-cover w-full h-full"
             />

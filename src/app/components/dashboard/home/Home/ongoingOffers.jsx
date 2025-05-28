@@ -1,5 +1,7 @@
+"use client";
 import React, { useState } from "react";
 import { Card, Typography, Tag } from "antd";
+import { usePathname } from "next/navigation";
 import { Pause, TimerPause } from "iconsax-reactjs";
 import { motion, AnimatePresence } from "framer-motion";
 import dayjs from "dayjs";
@@ -7,13 +9,15 @@ import dayjs from "dayjs";
 const { Text } = Typography;
 
 const OngoingOffers = ({ data }) => {
+  const pathname = usePathname();
   const [viewAll, setViewAll] = useState(false);
   const visibleOffers = viewAll ? data : data?.slice(0, 2);
 
   return (
     <div>
       {/* Header Section */}
-      <div className="flex justify-start items-center mb-2">
+
+      <div className="flex justify-start items-center mt-[2.5rem] mb-[0.6rem]">
         <p className="mb-0 uppercase text-[14px] text-[#858585] font-medium">
           Ongoing Offers ({data?.length})
         </p>

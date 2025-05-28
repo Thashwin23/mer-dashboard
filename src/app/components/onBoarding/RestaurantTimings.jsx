@@ -1,111 +1,117 @@
 "use client";
-import React, { useState } from "react";
-import { TimePicker, Switch } from "antd";
+import React, { useEffect, useState } from "react";
+import { Switch, TimePicker } from "antd";
 import dayjs from "dayjs";
+import customParseFormat from "dayjs/plugin/customParseFormat";
 
-const days = [
-  "Monday",
-  "Tuesday",
-  "Wednesday",
-  "Thursday",
-  "Friday",
-  "Saturday",
-  "Sunday",
-];
+dayjs.extend(customParseFormat);
 
-const RestaurantTimings = () => {
-  // Dummy initial data inside component for now
-  const defaultHoursData = {
-    Monday: { enabled: true, from: "9:00 am", to: "5:00 pm" },
-    Tuesday: { enabled: false, from: "9:00 am", to: "5:00 pm" },
-    Wednesday: { enabled: true, from: "10:00 am", to: "6:00 pm" },
-    Thursday: { enabled: false, from: "9:00 am", to: "5:00 pm" },
-    Friday: { enabled: true, from: "9:00 am", to: "7:00 pm" },
-    Saturday: { enabled: false, from: "9:00 am", to: "5:00 pm" },
-    Sunday: { enabled: false, from: "9:00 am", to: "5:00 pm" },
-  };
+const RestaurantTimings = ({ onboardingData, setOnboardingData }) => {
+  const [hoursData, setHoursData] = useState({});
 
-  const [hoursData, setHoursData] = useState(defaultHoursData);
+  useEffect(() => {
+    const initial = {};
+    onboardingData?.timings?.duration?.forEach((entry) => {
+      const { day, opensAt, openTill } = entry;
+      const isEnabled = opensAt && openTill;
+      initial[day] = {
+        enabled: isEnabled,
+        from: opensAt || null,
+        to: openTill || null,
+      };
+    });
+    setHoursData(initial);
+  }, [onboardingData]);
 
   const handleToggle = (day) => {
-    setHoursData((prev) => ({
-      ...prev,
-      [day]: {
-        ...prev[day],
-        enabled: !prev[day].enabled,
-      },
-    }));
-  };
-
-  const handleTimeChange = (day, type, time) => {
-    setHoursData((prev) => ({
-      ...prev,
-      [day]: {
-        ...prev[day],
-        [type]: time,
-      },
-    }));
-  };
-
-  const applyToAll = (day) => {
-    const { from, to } = hoursData[day];
-    const updated = {};
-    days.forEach((d) => {
-      updated[d] = { ...hoursData[d], from, to };
+    setHoursData((prev) => {
+      const updated = {
+        ...prev,
+        [day]: {
+          ...prev[day],
+          enabled: !prev[day].enabled,
+          from: !prev[day].enabled ? "09:00 AM" : null,
+          to: !prev[day].enabled ? "05:00 PM" : null,
+        },
+      };
+      updateParentState(updated);
+      return updated;
     });
-    setHoursData(updated);
+  };
+
+  const handleTimeChange = (day, key, value) => {
+    const formatted = value ? dayjs(value).format("hh:mm A") : null;
+    setHoursData((prev) => {
+      const updated = {
+        ...prev,
+        [day]: {
+          ...prev[day],
+          [key]: formatted,
+        },
+      };
+      updateParentState(updated);
+      return updated;
+    });
+  };
+
+  const updateParentState = (updatedData) => {
+    const duration = Object.entries(updatedData).map(([day, data]) => ({
+      day,
+      opensAt: data.enabled ? data.from : null,
+      openTill: data.enabled ? data.to : null,
+    }));
+
+    setOnboardingData((prev) => ({
+      ...prev,
+      timings: {
+        ...prev.timings,
+        duration,
+      },
+    }));
   };
 
   return (
     <div className="grid gap-3">
-      {days.map((day) => {
-        const { enabled, from, to } = hoursData[day];
-        return (
-          <div key={day} className="flex items-center gap-3">
-            <Switch
-              checked={enabled}
-              onChange={() => handleToggle(day)}
-              className="!bg-[#28C76F]"
-            />
-            <span
-              className={`text-[16px] font-medium ${
-                enabled ? "text-[#121613]" : "text-[#c2c2c2]"
-              }`}
-              style={{ width: "80px" }}
-            >
-              {day}
-            </span>
+      {Object.entries(hoursData).map(([day, { enabled, from, to }]) => (
+        <div key={day} className="flex items-center gap-4">
+          <Switch
+            checked={enabled}
+            onChange={() => handleToggle(day)}
+            className={enabled ? "!bg-[#36bc69]" : "!bg-[#b8b8b8]"}
+          />
+          <span
+            className={`text-[16px] font-medium w-[80px] ${
+              enabled ? "text-[#121613]" : "text-[#c2c2c2]"
+            }`}
+          >
+            {day}
+          </span>
+
+          <div className="flex items-center gap-2">
+            <span className="text-[#999]">From</span>
             <TimePicker
-              value={enabled ? dayjs(from, "h:mm a") : null}
-              onChange={(value) =>
-                handleTimeChange(day, "from", value?.format("h:mm a"))
-              }
+              value={from ? dayjs(from, "hh:mm A") : null}
+              format="hh:mm A"
+              use12Hours
               disabled={!enabled}
-              format="h:mm a"
-              placeholder="From"
-              className="rounded-xl border-[#e6e6e6] h-[3.2rem] w-[120px]"
+              onChange={(value) => handleTimeChange(day, "from", value)}
+              className="rounded-xl border !h-[40px]"
             />
-            <TimePicker
-              value={enabled ? dayjs(to, "h:mm a") : null}
-              onChange={(value) =>
-                handleTimeChange(day, "to", value?.format("h:mm a"))
-              }
-              disabled={!enabled}
-              format="h:mm a"
-              placeholder="To"
-              className="rounded-xl border-[#e6e6e6] h-[3.2rem] w-[120px]"
-            />
-            {day === "Tuesday" && (
-              <button
-                onClick={() => applyToAll(day)}
-                className="text-[#28C76F] text-[14px] ml-2 underline"
-              >
-                Apply to all
-              </button>
-            )}
           </div>
-        );
-      })}
+
+          <div className="flex items-center gap-2">
+            <span className="text-[#999]">To</span>
+            <TimePicker
+              value={to ? dayjs(to, "hh:mm A") : null}
+              format="hh:mm A"
+              use12Hours
+              disabled={!enabled}
+              onChange={(value) => handleTimeChange(day, "to", value)}
+              className="rounded-xl border !h-[40px]"
+            />
+          </div>
+        </div>
+      ))}
     </div>
   );
 };

@@ -28,16 +28,21 @@ const CounterStatusCard = () => {
 
       {/* Right Section: Switch and QR */}
       <div className="flex items-center gap-3 h-[38px]">
-        <div className="flex items-center gap-2 bg-[#d8efe1] text-[#36bc69] px-3 py-1.5 rounded-[10px] font-medium text-sm">
-          <span>Counter Active</span>
+        <div
+          className={`flex items-center gap-2 ${
+            isActive
+              ? "text-green-500 bg-[#D8EFE1]"
+              : "text-[#f5a756] bg-[#f0e4d5]"
+          } px-3 py-1.5 rounded-[10px] font-medium text-sm`}
+        >
+          <span>{isActive ? "Counter Active" : "Counter Inactive"}</span>
           <Switch
             size="small"
             checked={isActive}
             onChange={() => setIsActive(!isActive)}
-            className="bg-green-500"
+            className={isActive ? "bg-green-500" : "bg-orange-400"}
           />
         </div>
-
         <div
           className="bg-[#e3e3e3]  p-2 pr-3 rounded-[10px] w-[38px] h-[38px] cursor-pointer transition hover:bg-white"
           onClick={showDrawer}

@@ -40,10 +40,15 @@ const LoginPage = () => {
         phone: phone,
         password,
       });
-      const { token, userId } = res.data;
+      const { token, isOnboardingDone } = res.data;
+      console.log(res.data, "login data");
       Cookies.set("token", token);
       message.success("Login successful!");
-      router.push("/dashboard/home");
+      if (isOnboardingDone) {
+        router.push("/onboarding");
+      } else {
+        router.push("/onboarding");
+      }
     } catch (error) {
       handleApiError(error);
     } finally {

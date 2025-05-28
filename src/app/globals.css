@@ -74,3 +74,26 @@ body {
   font-size: 16px;
   color: #151515 !important;
 }
+
+/* Antd Selctor placeholder style  */
+.ant-select-selection-placeholder {
+  padding-top: 1rem;
+}
+
+.ant-select-selector {
+  border-radius: 12px !important;
+}
+
+.custom-segmented .ant-segmented-item-selected {
+  background-color: #00a86b !important; /* Green background */
+  color: white !important; /* White text */
+}
+
+.custom-segmented .ant-segmented-item {
+  background-color: #f0f0f0 !important; /* Light gray background */
+  color: #555 !important; /* Gray text */
+  border-radius: 0.75rem !important; /* Match rounded-xl */
+  height: 2.5rem !important;
+  font-size: 16px;
+  font-weight: 500;
+}

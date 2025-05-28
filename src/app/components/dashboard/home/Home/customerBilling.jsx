@@ -1,7 +1,12 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { Button, Typography, Card, Tooltip, message } from "antd";
-import { Copy, DiscountShape, ProfileDelete } from "iconsax-reactjs";
+import { Button, Typography, Card, Tooltip, message, Popconfirm } from "antd";
+import {
+  Copy,
+  DiscountShape,
+  ProfileDelete,
+  TickCircle,
+} from "iconsax-reactjs";
 import clientApi from "@/app/helpers/ClientApi";
 import { handleApiError } from "@/app/helpers/ErrorHandling";
 
@@ -19,6 +24,7 @@ const CustomerInteractionPanel = () => {
   const [CouponId, setCouponId] = useState("");
   const [offerData, setOfferData] = useState([]);
   const [selectedOffer, setSelectedOffer] = useState(null);
+  const [userHasSelected, setUserHasSelected] = useState(false);
 
   const fetchCustomer = async () => {
     try {
@@ -63,13 +69,21 @@ const CustomerInteractionPanel = () => {
       setLoading(false);
     }
   };
+  const handleApplyOffer = (offer, amtVal = amount) => {
+    setUserHasSelected(true);
 
-  const handleApplyOffer = (offer, amount) => {
+    if (!offer) {
+      setCouponId(null);
+      setSelectedOffer(null);
+      setDiscount(0);
+      setToPay(parseFloat(amtVal || 0).toFixed(2));
+      return;
+    }
+    console.log(offer, amtVal);
     setCouponId(offer._id);
-    setOfferCode(offer.offerCode);
-    setSelectedOffer(offer); // <-- store selected offer in state
+    setSelectedOffer(offer);
 
-    const amt = parseFloat(amount);
+    const amt = parseFloat(amtVal);
     if (!amt || isNaN(amt) || amt <= 0) {
       setDiscount(0);
       setToPay("");
@@ -79,23 +93,22 @@ const CustomerInteractionPanel = () => {
     const discountValue = offer.isPercent
       ? Math.min((amt * offer.discAmount) / 100, offer.maxOffer || Infinity)
       : Math.min(offer.discAmount, amt);
-
     const finalPay = Math.max(amt - discountValue, 0);
 
-    setDiscount(discountValue);
+    setDiscount(discountValue.toFixed(2));
     setToPay(finalPay.toFixed(2));
   };
 
   useEffect(() => {
-    if (selectedOffer && amount && !isNaN(parseFloat(amount))) {
+    if (selectedOffer !== null) {
       handleApplyOffer(selectedOffer, amount);
     }
-  }, [amount, selectedOffer]);
+  }, [selectedOffer, amount]);
 
   const handleConfirm = async () => {
     try {
       const response = await clientApi.post(`/offers/accept`, {
-        status: "granted",
+        status: CouponId ? "granted" : "noOffer",
         amount,
         offerId: CouponId,
         id: offerId,
@@ -158,7 +171,7 @@ const CustomerInteractionPanel = () => {
       {customer && step === 1 && (
         <div>
           <div className="w-full bg-[#f2f2f2]">
-            <div className="pt-6 p-2 mx-6 w-[20rem] h-[12rem]">
+            <div className="pt-6 p-2 mx-6 w-[19rem] h-[12rem]">
               <p className="text-[14px] text-[#535353] font-medium">
                 Please confirm if this is your customer
               </p>
@@ -189,7 +202,7 @@ const CustomerInteractionPanel = () => {
               </div>
             </div>
           </div>
-          <div className="w-[19rem] m-6 mx-8 bg-white">
+          <div className="w-[18rem] m-6 mx-8 bg-white">
             <p className="text-[#121613] text-[12px] font-medium">
               Bill Amount
             </p>
@@ -224,7 +237,7 @@ const CustomerInteractionPanel = () => {
       {customer && step === 2 && (
         <div className="space-y-4">
           <div className="w-full bg-[#f2f2f2]">
-            <div className="pt-6 p-2 mx-6 w-[20rem] h-[10rem]">
+            <div className="pt-6 p-2 mx-6 w-[19rem] h-[10rem]">
               <div className="flex items-center rounded-xl space-x-4 p-3 mt-2 bg-white">
                 <img
                   src={`https://randomuser.me/api/portraits/men/32.jpg`}
@@ -245,14 +258,15 @@ const CustomerInteractionPanel = () => {
             </div>
           </div>
 
-          <div className="w-[20rem] pl-3 m-4">
+          <div className="w-[19rem] px-2 m-6 ">
+            {/* Offer Cards */}
             {offerData?.map((offer) => {
               const isSelected = offer._id === CouponId;
               return (
                 <div
                   key={offer._id}
                   onClick={() => handleApplyOffer(offer, amount)}
-                  className={`flex p-2 cursor-pointer gap-2 rounded-lg border-2 mb-2 ${
+                  className={`flex p-2 items-center cursor-pointer gap-2 rounded-lg border-2 mb-2 relative ${
                     isSelected
                       ? "border-green-500 bg-[#ebf9f1]"
                       : "border-[#ededed] bg-white"
@@ -265,21 +279,36 @@ const CustomerInteractionPanel = () => {
                   />
                   <div className="flex gap-1 flex-col justify-start text-sm text-gray-600">
                     {isSelected && (
-                      <span className="font-medium text-[#151515] text-[14px]">
-                        Coupon applied
+                      <span className="font-medium text-[#151515] text-[14px] absolute bottom-2 right-2">
+                        <TickCircle size={24} color="#36BC69" />
                       </span>
                     )}
-                    <span
-                      className={`text-[#36BC69] text-[16px] font-bold ${
-                        isSelected ? "" : "mt-3"
-                      }`}
-                    >
+                    <span className={`text-[#36BC69] text-[16px] font-bold`}>
                       {offer.offerCode}
                     </span>
                   </div>
                 </div>
               );
             })}
+            <div
+              onClick={() => handleApplyOffer(null, amount)}
+              className={`flex p-2 cursor-pointer gap-2 rounded-lg border-2 mb-2 ${
+                !CouponId
+                  ? "border-green-500 bg-[#ebf9f1]"
+                  : "border-[#ededed] bg-white"
+              }`}
+            >
+              {/* Add No Offer Card */}
+              <span
+                className={` w-full h-[2.5rem] pt-2 text-center text-[18px] font-bold ${
+                  userHasSelected && !CouponId
+                    ? "border-green-500 bg-[#ebf9f1] text-[#36bc69]"
+                    : "border-[#ededed] bg-white"
+                }`}
+              >
+                NO OFFER
+              </span>
+            </div>
 
             <div className="flex mt-6 justify-between items-center">
               <span className="text-[#7a7a7a] text-[16px] font-medium">
@@ -326,16 +355,27 @@ const CustomerInteractionPanel = () => {
             </div>
 
             <div className="flex justify-end mt-9 gap-5 px-3 w-[20rem]">
-              <Button
-                onClick={handleCancel}
-                className="bg-[#e5e5e5] font-medium text-[#676767] rounded-lg h-[2.4rem] w-[7.3rem]"
+              <Popconfirm
+                title="Reject Redeem Request?"
+                description="Are you sure to reject redeem request?"
+                onConfirm={handleCancel}
+                okText="Yes"
+                cancelText="No"
               >
-                Cancel
-              </Button>
+                <Button className=" font-medium rounded-lg h-[2.4rem] w-[7.3rem] bg-![#E5E5E5]">
+                  Reject
+                </Button>
+              </Popconfirm>
               <Button
                 onClick={handleConfirm}
-                type="primary"
-                className="font-medium h-[2.4rem] w-[7.3rem] rounded-lg"
+                type={userHasSelected ? "primary" : "default"}
+                disabled={!userHasSelected}
+                style={{
+                  backgroundColor: userHasSelected ? undefined : "#E5E5E5",
+                  color: userHasSelected ? undefined : "#676767",
+                  borderColor: userHasSelected ? undefined : "#E5E5E5",
+                }}
+                className="font-medium h-[2.4rem] w-[7.3rem] rounded-lg "
               >
                 Confirm
               </Button>

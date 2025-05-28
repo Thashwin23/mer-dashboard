@@ -48,7 +48,7 @@ const CreatePasswordPage = () => {
 
       message.success("Password set successfully!");
       // Redirect to dashboard or wherever needed
-      router.push("/dashboard/home");
+      router.push("/onboarding");
     } catch (error) {
       handleApiError(error);
     } finally {

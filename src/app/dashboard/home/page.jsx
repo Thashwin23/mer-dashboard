@@ -1,8 +1,8 @@
 // components/DashboardLayout.jsx
 import React from "react";
-import TransactionTablePanel from "@/app/components/dashboard/home/restaurantHomepage";
-import CustomerInteractionPanel from "@/app/components/dashboard/home/customerBilling";
-import CounterStatusCard from "@/app/components/dashboard/home/header";
+import TransactionTablePanel from "@/app/components/dashboard/home/Home/restaurantHomepage";
+import CustomerInteractionPanel from "@/app/components/dashboard/home/Home/customerBilling";
+import CounterStatusCard from "@/app/components/dashboard/home/Home/header";
 import serverApi from "@/app/helpers/ServerApi";
 
 export default async function DashboardLayout() {
@@ -14,12 +14,18 @@ export default async function DashboardLayout() {
     return (
       <>
         <div className="bg-white">
+          {/* Header */}
           <CounterStatusCard />
-          <div className="flex gap-1 justify-between relative min-h-screen bg-[#F9F9F9] pl-[5rem] ">
-            <div className="max-w-full">
+
+          {/* Grid layout for main content */}
+          <div className="grid grid-cols-12 min-h-screen bg-[#F9F9F9]  pl-[5rem] gap-1 relative">
+            {/* Left Panel: Transaction Table */}
+            <div className=" col-span-9 max-w-full overflow-x-auto pr-4 mt-4">
               <TransactionTablePanel data={overviewData?.data} />
             </div>
-            <div className=" flex-shrink-0  w-[23rem] bg-white">
+
+            {/* Right Panel: Customer Interaction */}
+            <div className=" col-span-3  bg-white ">
               <CustomerInteractionPanel />
             </div>
           </div>

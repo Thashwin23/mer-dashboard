@@ -1,54 +1,58 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Input } from "antd";
 
-const initialAmenities = [
-  "Parking",
-  "WiFi",
-  "AC",
-  "Outdoor Seating",
-  "Delivery",
-];
+const Amenities = ({ onboardingData, setOnboardingData }) => {
+  const allAmenities = onboardingData?.amenities || [];
+  const selectedAmenities = onboardingData?.selectedAmenities || [];
 
-const Amenities = ({
-  selectedAmenities: propSelectedAmenities,
-  setSelectedAmenities: propSetSelectedAmenities,
-}) => {
-  // If props are not provided, use internal state for testing
-  const [selectedAmenities, setSelectedAmenities] = useState(
-    propSelectedAmenities || []
-  );
-  const [allAmenities, setAllAmenities] = useState(initialAmenities);
   const [adding, setAdding] = useState(false);
   const [newAmenity, setNewAmenity] = useState("");
 
-  // If parent provides setters, sync them
-  React.useEffect(() => {
-    if (propSelectedAmenities) setSelectedAmenities(propSelectedAmenities);
-  }, [propSelectedAmenities]);
-
-  React.useEffect(() => {
-    if (propSetSelectedAmenities) propSetSelectedAmenities(selectedAmenities);
-  }, [selectedAmenities, propSetSelectedAmenities]);
+  // Select all amenities initially if none selected
+  useEffect(() => {
+    if (
+      onboardingData?.amenities?.length &&
+      (!onboardingData.selectedAmenities ||
+        onboardingData.selectedAmenities.length === 0)
+    ) {
+      setOnboardingData((prev) => ({
+        ...prev,
+        selectedAmenities: prev.amenities,
+      }));
+    }
+  }, []);
 
   const toggleAmenity = (item) => {
+    let updatedSelected;
     if (selectedAmenities.includes(item)) {
-      setSelectedAmenities(selectedAmenities.filter((a) => a !== item));
+      updatedSelected = selectedAmenities.filter((a) => a !== item);
     } else {
-      setSelectedAmenities([...selectedAmenities, item]);
+      updatedSelected = [...selectedAmenities, item];
     }
+
+    setOnboardingData((prev) => ({
+      ...prev,
+      selectedAmenities: updatedSelected,
+    }));
   };
 
   const handleAddAmenity = () => {
     if (!newAmenity.trim()) return;
 
     const value = newAmenity.trim();
-    if (!allAmenities.includes(value)) {
-      setAllAmenities([...allAmenities, value]);
-    }
 
-    if (!selectedAmenities.includes(value)) {
-      setSelectedAmenities([...selectedAmenities, value]);
+    if (!allAmenities.includes(value)) {
+      setOnboardingData((prev) => ({
+        ...prev,
+        amenities: [...(prev.amenities || []), value],
+        selectedAmenities: [...(prev.selectedAmenities || []), value],
+      }));
+    } else if (!selectedAmenities.includes(value)) {
+      setOnboardingData((prev) => ({
+        ...prev,
+        selectedAmenities: [...(prev.selectedAmenities || []), value],
+      }));
     }
 
     setNewAmenity("");
