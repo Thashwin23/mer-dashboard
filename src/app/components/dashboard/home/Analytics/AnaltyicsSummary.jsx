@@ -8,9 +8,9 @@ const AnalyticsSummaryCards = ({ data = {} }) => {
   const summary = data?.summaryStats || {};
 
   return (
-    <div className="flex gap-[2rem] h-[6.25rem] mt-[1rem]">
+    <div className="flex gap-4 h-[6.25rem] mt-[1rem]">
       {/* Total Orders */}
-      <div className="flex flex-col items-start p-3 px-[1rem] justify-start bg-[#eaf4e7] w-[20rem] rounded-[1rem] shadow-sm">
+      <div className="flex flex-col items-start p-3 px-[1rem] justify-start bg-[#eaf4e7] w-[18.8rem] rounded-[1rem] shadow-sm">
         <div className="w-full flex items-start justify-between">
           <Text className="text-gray-600 font-medium text-[1rem]">
             Total Orders
@@ -18,13 +18,14 @@ const AnalyticsSummaryCards = ({ data = {} }) => {
           <ChangeIndicator change={summary.totalOrderValueChange} />
         </div>
         <div className="text-[#36BC69] text-[2rem] font-bold m-0">
+          $
           {
             Number(summary.totalOrderValue || 0)
               .toFixed(2)
               .split(".")[0]
           }
           .
-          <span className="text-[#73A485] font-bold">
+          <span className="text-[#73A485] font-medium">
             {
               Number(summary.totalOrderValue || 0)
                 .toFixed(2)
@@ -35,21 +36,22 @@ const AnalyticsSummaryCards = ({ data = {} }) => {
       </div>
 
       {/* Avg Order Value */}
-      <div className="flex flex-col items-start p-3 px-[1rem] bg-[#f3f3f3] w-[20rem] rounded-[1rem] shadow-sm">
+      <div className="flex flex-col items-start p-3 px-[1rem] bg-[#f3f3f3] w-[18.8rem] rounded-[1rem] shadow-sm">
         <div className="w-full flex justify-between items-start">
           <Text className="text-gray-600 font-medium text-[1rem]">
             Avg Order Value
           </Text>
           <ChangeIndicator change={summary.avgOrderValueChange} />
         </div>
-        <div className="text-[#36BC69] text-[2rem] font-bold m-0">
+        <div className="text-[#333] text-[2rem] font-bold m-0">
+          $
           {
             Number(summary.avgOrderValue || 0)
               .toFixed(2)
               .split(".")[0]
           }
           .
-          <span className="text-[#73A485] font-bold">
+          <span className="text-[#8f8f8f] font-medium">
             {
               Number(summary.avgOrderValue || 0)
                 .toFixed(2)
@@ -60,7 +62,7 @@ const AnalyticsSummaryCards = ({ data = {} }) => {
       </div>
 
       {/* Offers Redeemed */}
-      <div className="flex flex-col items-start p-3 px-[1rem] bg-[#E8EFF4] w-[20rem] rounded-[1rem] shadow-sm">
+      <div className="flex flex-col items-start p-3 px-[1rem] bg-[#E8EFF4] w-[18.8rem] rounded-[1rem] shadow-sm">
         <div className="w-full flex justify-between items-start">
           <Text className="text-gray-600 font-medium text-[1rem]">
             Offers Redeemed

@@ -1,57 +1,90 @@
 "use client";
 
-import { People, Star, Eye, FingerScan } from "iconsax-react";
+import { useEffect, useState } from "react";
+import { People, Star, Eye, FingerScan, Star1 } from "iconsax-react";
+import ChangeIndicator from "@/app/helpers/ChangeIndicators";
+import { StarSlash } from "iconsax-reactjs";
 
-const stats = [
+const initialStats = [
   {
+    key: "customers",
     label: "Customers",
-    value: 122,
-    change: "20.6%",
-    icon: <People size={24} color="#3b82f6" />,
-    bg: "bg-blue-50",
+    value: 0,
+    change: "0%",
+    icon: <People size={24} variant="Bold" color="#358e94" />,
+    bg: "bg-[#e4f2f3]",
   },
   {
+    key: "stars",
     label: "Star reviews",
-    value: 4.2,
-    change: "20.6%",
-    icon: <Star size={24} color="#22c55e" />,
-    bg: "bg-green-50",
+    value: 0,
+    change: "0%",
+    icon: <StarSlash size={24} color="#77ae64" variant="Bold" />,
+    bg: "bg-[#e7f3e3]",
   },
   {
+    key: "views",
     label: "Views",
-    value: 1279,
-    change: "20.6%",
-    icon: <Eye size={24} color="#3b82f6" />,
-    bg: "bg-blue-50",
+    value: 0,
+    change: "0%",
+    icon: <Eye size={24} color="#69b0e3" variant="Bold" />,
+    bg: "bg-[#e8eff4]",
   },
   {
+    key: "clicks",
     label: "Clicks",
-    value: 1279,
-    change: "20.6%",
-    icon: <FingerScan size={24} color="#3b82f6" />,
-    bg: "bg-blue-50",
+    value: 0,
+    change: "0%",
+    icon: <FingerScan size={24} color="#5eb9cc" variant="Bold" />,
+    bg: "bg-[#e8f2f4]",
   },
 ];
+3;
 
 export default function RestaurantSummary() {
+  const [stats, setStats] = useState(initialStats);
+
+  useEffect(() => {
+    // Simulated API call
+    const fetchStats = async () => {
+      const response = {
+        customers: { value: 122, change: "20.6%" },
+        stars: { value: 4.2, change: "12.3%" },
+        views: { value: 1279, change: "15.1%" },
+        clicks: { value: 300, change: "9.8%" },
+      };
+
+      const updated = stats.map((item) => ({
+        ...item,
+        value: response[item.key]?.value ?? item.value,
+        change: response[item.key]?.change ?? item.change,
+      }));
+
+      setStats(updated);
+    };
+
+    fetchStats();
+  }, []);
+
   return (
     <div>
-      <h2 className="text-lg font-semibold mb-4">Restaurant summary</h2>
       <div className="grid grid-cols-2 gap-4">
         {stats.map((item, index) => (
           <div
             key={index}
-            className={`p-4 rounded-xl ${item.bg} shadow-sm flex flex-col justify-between`}
+            className={`px-4 pb-5 pt-3 rounded-2xl ${item.bg} shadow-sm h-[9.25rem] flex flex-col justify-between`}
           >
-            <div className="flex items-center justify-between mb-2">
-              <div className="text-gray-600">{item.label}</div>
-              <div className="text-xs text-green-600 bg-green-100 px-2 py-1 rounded-full">
-                {item.change}
-              </div>
+            <div className="flex  items-center justify-between ">
+              <div className="bg-white p-3 rounded-xl">{item.icon}</div>
+              <ChangeIndicator change={item.change} />
             </div>
-            <div className="flex items-center justify-between">
-              <div className="text-2xl font-semibold">{item.value}</div>
-              {item.icon}
+            <div className="mt-4 flex flex-col items-start justify-end">
+              <div className="text-[#838383] font-medium text-[16px] ">
+                {item.label}
+              </div>
+              <div className="text-[2rem] text-[#242424] font-bold">
+                {item.value}
+              </div>
             </div>
           </div>
         ))}

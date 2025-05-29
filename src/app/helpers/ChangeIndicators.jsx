@@ -4,6 +4,7 @@ import { Typography } from "antd";
 const { Text } = Typography;
 
 const ChangeIndicator = ({ change }) => {
+  console.log(change, "cheee");
   const isPositive = Number(change) >= 0;
   const color = isPositive ? "text-green-600" : "text-red-500";
   const Icon = isPositive ? TrendUp : TrendDown;
@@ -11,7 +12,7 @@ const ChangeIndicator = ({ change }) => {
 
   return (
     <div className="flex items-end pb-2 space-x-1">
-      <Text className={`${color} font-medium text-[1rem]`}>{change}%</Text>
+      <Text className={`${color} font-medium text-[1rem]`}>{change}</Text>
       <Icon variant="Bold" size={16} color={iconColor} className="mb-1" />
     </div>
   );

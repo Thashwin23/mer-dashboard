@@ -25,12 +25,7 @@ const AnalyticsTableSection = ({ data = [] }) => {
     },
   ];
 
-  return (
-    <div className="bg-white mt-8 p-4 rounded-xl shadow-md">
-      <h2 className="text-lg font-semibold mb-4">Active offers summary</h2>
-      <Table columns={columns} dataSource={data} pagination={false} />
-    </div>
-  );
+  return <Table columns={columns} dataSource={data} pagination={false} />;
 };
 
 export default AnalyticsTableSection;

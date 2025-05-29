@@ -1,4 +1,5 @@
 "use client";
+import ChangeIndicator from "@/app/helpers/ChangeIndicators";
 
 export default function CustomerTrends() {
   const trends = [
@@ -19,22 +20,23 @@ export default function CustomerTrends() {
   ];
 
   return (
-    <div className="mt-6">
-      <h2 className="text-lg font-semibold mb-4">Customer trends</h2>
-      <div className="flex gap-1">
-        {trends.map((trend, index) => (
-          <div
-            key={index}
-            className={`p-4 rounded-xl ${trend.bg} shadow-sm w-[14rem]`}
-          >
-            <div className="text-gray-600 mb-2">{trend.label}</div>
-            <div className="text-2xl font-semibold">{trend.value}</div>
-            <div className={`text-sm font-medium mt-1 ${trend.color}`}>
-              {trend.change}
+    <div className="flex gap-4">
+      {trends.map((trend, index) => (
+        <div
+          key={index}
+          className={`p-4 bg-white rounded-2xl h-[7.82rem] mb-4 shadow-sm w-[18.8rem]`}
+        >
+          <div className="flex  items-center justify-between">
+            <div className="text-[#838383] font-medium text-[1rem] mb-2">
+              {trend.label}
             </div>
+            <ChangeIndicator change={trend.change} />
           </div>
-        ))}
-      </div>
+          <div className="text-[2.5rem] font-bold text-[#242424]">
+            {trend.value}
+          </div>
+        </div>
+      ))}
     </div>
   );
 }
