@@ -1,34 +1,64 @@
 "use client";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Input, Select, Checkbox, Form } from "antd";
 
 const { Option } = Select;
 
+const dummyCategories = [
+  { _id: "681d9cd4746549d2adc71353", catName: "Casual Cafes" },
+  { _id: "681d9cd4746549d2adc71354", catName: "Fine Dining" },
+  { _id: "681d9cd4746549d2adc71355", catName: "Fast Food" },
+];
+
+const dummyCuisines = ["Indian", "Chinese", "Italian", "Mexican", "Thai"];
+
 const RestaurantDetails = ({ onBoardingData, setOnboardingData }) => {
-  if (!onBoardingData) return null;
+  const [categoryOptions, setCategoryOptions] = useState([]);
+  const [cuisineOptions, setCuisineOptions] = useState([]);
+
+  useEffect(() => {
+    setCategoryOptions(dummyCategories);
+
+    // Combine dummyCuisines with any previously selected ones (to persist display options)
+    const combinedCuisines = Array.from(
+      new Set([...dummyCuisines, ...(onBoardingData?.cuisines || [])])
+    );
+    setCuisineOptions(combinedCuisines);
+
+    // Ensure state doesn't auto-select cuisines
+    if (!Array.isArray(onBoardingData?.cuisines)) {
+      setOnboardingData((prev) => ({
+        ...prev,
+        cuisines: [], // ✅ no default selection
+      }));
+    }
+
+    // Optionally reset category if needed (your logic sets it to empty)
+    if (!Array.isArray(onBoardingData?.category)) {
+      setOnboardingData((prev) => ({
+        ...prev,
+        category: [],
+      }));
+    }
+  }, []);
 
   const handleChange = (key, value) => {
     setOnboardingData((prev) => ({ ...prev, [key]: value }));
   };
 
   const handleCuisineToggle = (cuisine) => {
-    const current = onBoardingData.cuisines || [];
-    const updated = current.includes(cuisine)
-      ? current.filter((c) => c !== cuisine)
-      : [...current, cuisine];
-    setOnboardingData((prev) => ({ ...prev, cuisines: updated }));
+    const isSelected = onBoardingData?.cuisines.includes(cuisine);
+    const updatedCuisines = isSelected
+      ? onBoardingData?.cuisines.filter((c) => c !== cuisine)
+      : [...onBoardingData?.cuisines, cuisine];
+
+    setOnboardingData((prev) => ({ ...prev, cuisines: updatedCuisines }));
   };
 
-  // Dummy categories for now
-  const categories = [
-    { _id: "1", name: "Cafe" },
-    { _id: "2", name: "Fine Dining" },
-    { _id: "3", name: "Fast Food" },
-  ];
+  if (!onBoardingData) return null;
 
   return (
     <Form layout="vertical">
-      {/* Restaurant Name */}
       <Form.Item
         label={
           <span className="font-medium text-[#121613] text-[16px]">
@@ -44,12 +74,11 @@ const RestaurantDetails = ({ onBoardingData, setOnboardingData }) => {
         />
       </Form.Item>
 
-      {/* Landline */}
       <Form.Item
         label={
           <span className="font-medium text-[#121613] text-[16px]">
-            Land-line Number
-            <span className="ml-1 text-[16px] text-[#858585]">(Optional)</span>
+            Land-line Number{" "}
+            <span className="ml-1 text-[#858585] text-[16px]">(Optional)</span>
           </span>
         }
       >
@@ -61,7 +90,6 @@ const RestaurantDetails = ({ onBoardingData, setOnboardingData }) => {
         />
       </Form.Item>
 
-      {/* Category */}
       <Form.Item
         label={
           <span className="font-medium text-[#121613] text-[16px]">
@@ -71,28 +99,23 @@ const RestaurantDetails = ({ onBoardingData, setOnboardingData }) => {
       >
         <Select
           mode="multiple"
-          value={
-            Array.isArray(onBoardingData.category)
-              ? onBoardingData.category
-              : [onBoardingData.category]
-          }
+          value={onBoardingData.category || []}
           onChange={(value) => handleChange("category", value)}
           placeholder="Multi-select Dropdown"
           className="font-medium text-[#858585] h-[3.2rem] text-[16px]"
         >
-          {categories.map((category) => (
+          {categoryOptions.map((cat) => (
             <Option
-              key={category._id}
-              value={category._id}
+              key={cat._id}
+              value={cat._id}
               className="!font-medium !text-[#151515] !text-[16px]"
             >
-              {category.name}
+              {cat.catName}
             </Option>
           ))}
         </Select>
       </Form.Item>
 
-      {/* Cuisines */}
       <Form.Item
         label={
           <span className="font-medium text-[#121613] text-[16px]">
@@ -103,10 +126,10 @@ const RestaurantDetails = ({ onBoardingData, setOnboardingData }) => {
         <p className="font-medium text-[#858585] text-[16px] mb-1">
           Select the Cuisines your restaurant serves
         </p>
-        {(onBoardingData.cuisines || []).map((cuisine) => (
+        {cuisineOptions.map((cuisine) => (
           <Checkbox
             key={cuisine}
-            checked={onBoardingData.cuisines?.includes(cuisine)}
+            checked={onBoardingData.cuisines.includes(cuisine)}
             onChange={() => handleCuisineToggle(cuisine)}
             className="font-medium text-[#151515] text-[16px] p-1 flex mb-2 border-b-2"
           >

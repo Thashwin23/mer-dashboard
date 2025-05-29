@@ -6,6 +6,7 @@ import {
   Drawer,
   Form,
   Input,
+  message,
   Slider,
   Switch,
   TimePicker,
@@ -19,6 +20,12 @@ import { Calendar } from "iconsax-react";
 import SliderWithValueBox from "@/app/ui/Slider";
 
 export default function CreateOfferDrawer({ open, onClose }) {
+  const days = ["Mon", "Tue", "Wed", "Thur", "Fri", "Sat", "Sun"];
+
+  const labelStyle = "font-medium text-[#121613] text-[16px]";
+  const inputStyle =
+    "font-medium text-[#858585] text-[16px] border-[#e6e6e6] h-[2.5rem] rounded-lg";
+
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     budget: "",
@@ -43,60 +50,71 @@ export default function CreateOfferDrawer({ open, onClose }) {
     setLoading(true);
 
     // Prepare final data (adjust keys/naming as per your form)
-    const finalData = {
-      budget: Number(formData.budget),
-      offerCode: formData.offerCode,
-      offerType: formData.offerType,
-      isPercent: formData.offerType === "percentage",
-      discAmount: Number(formData.discAmount),
-      minAmount: Number(formData.minAmount),
-      maxOffer: Number(formData.maxOffer),
-      activeDays: formData.activeDays,
-      validFrom: formData.validFrom,
-      validTo: formData.validTo,
-      activeHours: formData.activeHours,
-      firstTimeCustomerOnly: formData.firstTimeCustomerOnly,
-      isActive: formData.usageRestrictionsEnabled,
-      timesPerUser: formData.timesPerUser,
-      timesRedeemable: formData.timesRedeemable,
+    const updatedFormData = {
+      ...formData,
+      timesPerUser: formData.firstTimeCustomerOnly ? 1 : formData.timesPerUser,
       terms: formData.terms
-        ? formData.terms.split(",").map((t) => t.trim())
+        ? formData.terms
+            .split(/\r?\n/)
+            .map((t) => t.trim())
+            .filter(Boolean)
         : [],
     };
-    console.log(finalData, "fffff");
     try {
-      const response = await clientApi.post("/offer/add-offersss", finalData);
-      message.success("Offer created successfully!");
+      const response = await clientApi.post(
+        "/offer/add-offer",
+        updatedFormData
+      );
+      message.success(response?.data?.message);
       // Optionally do something with response
       onClose(); // close drawer/modal after success
+      setFormData({});
     } catch (error) {
+      console.log(error, "error");
       handleApiError(error);
     } finally {
       setLoading(false);
     }
   };
 
-  const days = ["Mon", "Tue", "Wed", "Thur", "Fri", "Sat", "Sun"];
-
-  const labelStyle = "font-medium text-[#121613] text-[16px]";
-  const inputStyle =
-    "font-medium text-[#858585] text-[16px] border-[#e6e6e6] h-[2.5rem] rounded-lg";
-
   // update formData helper
   const handleChange = (key, value) => {
-    // Special validation for percentage limit max 100
-    if (key === "discAmount" && formData.offerType === "percentage") {
-      if (value === "") {
-        setFormData((prev) => ({ ...prev, [key]: "" }));
-        return;
+    setFormData((prev) => {
+      let updated = { ...prev, [key]: value };
+
+      // Special validation for discAmount if offerType is percentage
+      if (key === "discAmount" && prev.offerType === "percentage") {
+        if (value === "") {
+          updated[key] = "";
+        } else {
+          let num = Number(value);
+          if (num > 100) num = 100;
+          if (num < 0) num = 0;
+          updated[key] = num.toString();
+        }
+        return updated;
       }
-      let num = Number(value);
-      if (num > 100) num = 100;
-      if (num < 0) num = 0;
-      setFormData((prev) => ({ ...prev, [key]: num.toString() }));
-      return;
-    }
-    setFormData((prev) => ({ ...prev, [key]: value }));
+
+      // Auto-calculate maxOffer based on budget and timesRedeemable
+      if (key === "budget" || key === "timesRedeemable") {
+        const budget = parseFloat(key === "budget" ? value : prev.budget);
+        const redemptions = parseFloat(
+          key === "timesRedeemable" ? value : prev.timesRedeemable
+        );
+        if (!isNaN(budget) && !isNaN(redemptions) && redemptions > 0) {
+          updated.maxOffer = (budget / redemptions).toFixed(2);
+        } else {
+          updated.maxOffer = "";
+        }
+      }
+
+      // Lock timesPerUser to 1 if firstTimeCustomerOnly is enabled
+      if (key === "firstTimeCustomerOnly" && value === true) {
+        updated.timesPerUser = 1;
+      }
+
+      return updated;
+    });
   };
 
   // toggle day selection
@@ -105,27 +123,6 @@ export default function CreateOfferDrawer({ open, onClose }) {
       ? formData.activeDays.filter((d) => d !== day)
       : [...formData.activeDays, day];
     handleChange("activeDays", updatedDays);
-  };
-
-  // handle date changes (validFrom, validTo)
-  const onValidFromChange = (date, dateString) => {
-    handleChange("validFrom", dateString);
-  };
-
-  const onValidToChange = (date, dateString) => {
-    handleChange("validTo", dateString);
-  };
-
-  // handle activeHours time range change
-  const onActiveHoursChange = (times) => {
-    if (!times || times.length !== 2) {
-      handleChange("activeHours", { from: null, to: null });
-      return;
-    }
-    handleChange("activeHours", {
-      from: times[0].format("HH:mm"),
-      to: times[1].format("HH:mm"),
-    });
   };
 
   return (
@@ -472,10 +469,11 @@ export default function CreateOfferDrawer({ open, onClose }) {
                 }
               >
                 <SliderWithValueBox
+                  value={formData.timesPerUser}
+                  onChange={(value) => handleChange("timesPerUser", value)}
                   min={1}
                   max={10}
-                  value={formData.timesPerUser}
-                  onChange={(val) => handleChange("timesPerUser", val)}
+                  disabled={formData.firstTimeCustomerOnly}
                 />
               </Form.Item>
 

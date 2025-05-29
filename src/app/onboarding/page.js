@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Button } from "antd";
+import { Button, message } from "antd";
 import { ArrowLeft2 } from "iconsax-reactjs";
 import RestaurantDetails from "../components/onBoarding/RestaurantDetails";
 import LocationDetails from "../components/onBoarding/LocationDetails";
@@ -17,6 +17,7 @@ import Step4 from "../components/onBoarding/steps/step4";
 import Step5 from "../components/onBoarding/steps/step5";
 import Step6 from "../components/onBoarding/steps/step6";
 import clientApi from "../helpers/ClientApi";
+import { handleApiError } from "../helpers/ErrorHandling";
 
 export default function OnboardingPage() {
   const router = useRouter();
@@ -34,12 +35,23 @@ export default function OnboardingPage() {
         const response = await clientApi.get("/merchant/onboarding"); // Adjust path if needed
         setOnboardingData(response.data);
       } catch (error) {
-        console.error("Failed to fetch onboarding data", error);
+        handleApiError(error);
       }
     };
 
     fetchOnboardingData();
   }, []);
+
+  const handleSave = async () => {
+    try {
+      const res = await clientApi.put("/merchant/onboarding", onboardingData);
+      message.success(res?.data?.message);
+      router.push("/dashboard/home");
+    } catch (error) {
+      console.log(error, "rreeee");
+      handleApiError(error);
+    }
+  };
 
   const updateStep = (newStep) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -130,13 +142,23 @@ export default function OnboardingPage() {
         >
           Skip
         </span>
-        <Button
-          type="primary"
-          className="h-[2.84rem] w-[9.5rem] rounded-2xl"
-          onClick={handleNext}
-        >
-          Next
-        </Button>
+        {step === 6 ? (
+          <Button
+            type="primary"
+            className="h-[2.84rem] w-[9.5rem] rounded-2xl"
+            onClick={handleSave}
+          >
+            Save
+          </Button>
+        ) : (
+          <Button
+            type="primary"
+            className="h-[2.84rem] w-[9.5rem] rounded-2xl"
+            onClick={handleNext}
+          >
+            Next
+          </Button>
+        )}
       </div>
     </div>
   );

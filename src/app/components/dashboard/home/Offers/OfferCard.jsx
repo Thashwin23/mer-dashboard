@@ -1,75 +1,92 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import { Card, Tag } from "antd";
 import { Pause } from "iconsax-reactjs";
 import dayjs from "dayjs";
 import { Edit2 } from "iconsax-react";
+import EditOfferDrawer from "./EditOfferDrawer";
 
-const OfferCard = ({}) => {
-  const data = [];
+const OfferCard = ({ data }) => {
   const offers = data?.offers || [];
+
+  const [open, setOpen] = useState(false);
+
+  const showDrawer = () => {
+    setOpen(true);
+  };
+
+  const onClose = () => {
+    setOpen(false);
+  };
 
   return (
     <div className="flex flex-wrap gap-4 p-6 px-6 mx-8">
       {offers.length > 0 ? (
         offers.map((item) => (
-          <Card
-            key={item?._id}
-            className="w-[20.7rem] min-h-[9rem] rounded-[12px] shadow-sm border border-gray-200 relative"
-            bodyStyle={{ padding: "16px" }}
-          >
-            <div className="flex justify-between mb-2">
-              <p className="text-[#36bc69] font-bold">{item?.offerCode}</p>
-              <p className="text-[#979797] text-[14px] font-medium">
-                valid till
-                <span className="font-medium text-[#5a5a5a] ml-1 text-[14px]">
-                  {item?.validTo
-                    ? dayjs(item?.validTo).format("MMM D, YYYY")
-                    : "-"}
-                </span>
-              </p>
-            </div>
-
-            {item?.description?.length > 0 ? (
-              item?.description.map((line, index) => (
-                <p
-                  key={index}
-                  className="text-[14px] text-[#5a5a5a] font-normal"
-                >
-                  {line}
+          <>
+            {" "}
+            <Card
+              key={item?._id}
+              className="w-[20.7rem] min-h-[9rem] rounded-[12px] shadow-sm border border-gray-200 relative"
+              bodyStyle={{ padding: "16px" }}
+            >
+              <div className="flex justify-between mb-2">
+                <p className="text-[#36bc69] font-bold">{item?.offerCode}</p>
+                <p className="text-[#979797] text-[14px] font-medium">
+                  valid till
+                  <span className="font-medium text-[#5a5a5a] ml-1 text-[14px]">
+                    {item?.validTo
+                      ? dayjs(item?.validTo).format("MMM D, YYYY")
+                      : "-"}
+                  </span>
                 </p>
-              ))
-            ) : (
-              <p className="text-[14px] text-[#a0a0a0] italic">
-                No description provided.
-              </p>
-            )}
+              </div>
 
-            <div className=" flex w-full absolute bottom-2 left-0 justify-between items-center mt-2 px-[1rem]">
-              <div>
-                {item?.isActive ? (
-                  <Tag
-                    color="green"
-                    className="font-semibold rounded-[8px] px-2 py-1"
+              {item?.description?.length > 0 ? (
+                item?.description.map((line, index) => (
+                  <p
+                    key={index}
+                    className="text-[14px] text-[#5a5a5a] font-normal"
                   >
-                    Offer Active
-                  </Tag>
-                ) : (
-                  <Tag
-                    color="gold"
-                    className="flex items-center font-semibold rounded-[8px] px-2 py-1"
-                  >
-                    <Pause variant="Bold" size={14} className="mr-1" />
-                    <span>Offer Paused</span>
-                  </Tag>
-                )}
+                    {line}
+                  </p>
+                ))
+              ) : (
+                <p className="text-[14px] text-[#a0a0a0] italic">
+                  No description provided.
+                </p>
+              )}
+
+              <div className=" flex w-full absolute bottom-2 left-0 justify-between items-center mt-2 px-[1rem]">
+                <div>
+                  {item?.isActive ? (
+                    <Tag
+                      color="green"
+                      className="font-semibold rounded-[8px] px-2 py-1"
+                    >
+                      Offer Active
+                    </Tag>
+                  ) : (
+                    <Tag
+                      color="gold"
+                      className="flex items-center font-semibold rounded-[8px] px-2 py-1"
+                    >
+                      <Pause variant="Bold" size={14} className="mr-1" />
+                      <span>Offer Paused</span>
+                    </Tag>
+                  )}
+                </div>
+                <div
+                  onClick={showDrawer}
+                  className="mt-2 text-[#858585] text-[14px] flex justify-center items-center font-normal"
+                >
+                  <Edit2 size={16} variant="Bold" />
+                  <span className="ml-1">Edit</span>
+                </div>
               </div>
-              <div className="mt-2 text-[#858585] text-[14px] flex justify-center items-center font-normal">
-                <Edit2 size={16} variant="Bold" />
-                <span className="ml-1">Edit</span>
-              </div>
-            </div>
-          </Card>
+            </Card>
+            <EditOfferDrawer open={open} onClose={onClose} />
+          </>
         ))
       ) : (
         <Card className="w-full text-center text-gray-500 mt-4">

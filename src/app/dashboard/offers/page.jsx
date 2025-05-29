@@ -5,14 +5,14 @@ import OfferCard from "@/app/components/dashboard/home/Offers/OfferCard";
 
 export default async function CreateOfferLayout() {
   try {
-    // const [offerData] = await Promise.all([serverApi.get("/offer/offers")]);
+    const [offerData] = await Promise.all([serverApi.get("/offer/offers")]);
 
     return (
       <>
         <div className="bg-[#f9f9f9] w-full min-h-[100vh]">
           <OffersHeader />
           <div>
-            <OfferCard />
+            <OfferCard data={offerData?.data} />
           </div>
         </div>
       </>

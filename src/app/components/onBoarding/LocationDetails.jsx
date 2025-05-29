@@ -1,12 +1,17 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
 import { Form, Input } from "antd";
+import mbxGeocoding from "@mapbox/mapbox-sdk/services/geocoding";
 
-const MAPBOX_TOKEN = "pk.dummy_token_for_demo_purposes";
+const MAPBOX_TOKEN =
+  "pk.eyJ1IjoiYW1ydXRociIsImEiOiJja241aWc4cWwwNGhlMnZzNmg1MnVjZXc5In0.IPxiyz2hzZXY5RZIWc40nA";
+const geocodingClient = mbxGeocoding({ accessToken: MAPBOX_TOKEN });
 
 const LocationDetails = ({ onBoardingData, setOnboardingData }) => {
   const [mapLoaded, setMapLoaded] = useState(false);
   const mapContainerRef = useRef(null);
+  const markerRef = useRef(null);
+  const mapRef = useRef(null);
 
   useEffect(() => {
     if (!window.mapboxgl) {
@@ -30,7 +35,20 @@ const LocationDetails = ({ onBoardingData, setOnboardingData }) => {
       const mapboxgl = window.mapboxgl;
       mapboxgl.accessToken = MAPBOX_TOKEN;
 
-      const [lat, lng] = onBoardingData?.latLong || [12.9, 77.6];
+      const isValidLatLong =
+        Array.isArray(onBoardingData?.latLong) &&
+        onBoardingData.latLong.length === 2 &&
+        typeof onBoardingData.latLong[0] === "number" &&
+        typeof onBoardingData.latLong[1] === "number" &&
+        !isNaN(onBoardingData.latLong[0]) &&
+        !isNaN(onBoardingData.latLong[1]);
+
+      const [lat, lng] = isValidLatLong ? onBoardingData.latLong : [12.9, 77.6];
+
+      if (!isValidLatLong) {
+        setOnboardingData((prev) => ({ ...prev, latLong: [12.9, 77.6] }));
+      }
+
       const map = new mapboxgl.Map({
         container: mapContainerRef.current,
         style: "mapbox://styles/mapbox/streets-v12",
@@ -38,40 +56,79 @@ const LocationDetails = ({ onBoardingData, setOnboardingData }) => {
         zoom: 14,
       });
 
+      mapRef.current = map;
+
       const marker = new mapboxgl.Marker({ draggable: true })
         .setLngLat([lng, lat])
         .addTo(map);
 
+      markerRef.current = marker;
+
       marker.on("dragend", () => {
         const newLngLat = marker.getLngLat();
-        setOnboardingData((prev) => ({
-          ...prev,
-          latLong: [newLngLat.lat, newLngLat.lng],
-        }));
+        updateLocation(newLngLat.lat, newLngLat.lng);
       });
 
       map.on("click", (e) => {
         marker.setLngLat(e.lngLat);
-        setOnboardingData((prev) => ({
-          ...prev,
-          latLong: [e.lngLat.lat, e.lngLat.lng],
-        }));
+        updateLocation(e.lngLat.lat, e.lngLat.lng);
       });
 
       return () => map.remove();
     }
-  }, [mapLoaded, onBoardingData?.latLong, setOnboardingData]);
+  }, [mapLoaded]);
+
+  const updateLocation = async (lat, lng) => {
+    try {
+      const response = await geocodingClient
+        .reverseGeocode({
+          query: [lng, lat],
+          limit: 1,
+        })
+        .send();
+
+      const address = response.body.features[0]?.place_name || "";
+
+      setOnboardingData((prev) => ({
+        ...prev,
+        latLong: [lat, lng],
+        address,
+      }));
+    } catch (error) {
+      console.error("Reverse geocoding failed:", error);
+    }
+  };
+
+  const handleSearch = async (value) => {
+    try {
+      const response = await geocodingClient
+        .forwardGeocode({
+          query: value,
+          limit: 1,
+        })
+        .send();
+      console.log(response?.body?.features);
+      const feature = response.body.features[0];
+      if (feature) {
+        const [lng, lat] = feature.center;
+        if (markerRef.current && mapRef.current) {
+          markerRef.current.setLngLat([lng, lat]);
+          mapRef.current.flyTo({ center: [lng, lat], zoom: 15 });
+        }
+        updateLocation(lat, lng);
+      }
+    } catch (error) {
+      console.error("Geocoding failed:", error);
+    }
+  };
 
   const handleChange = (key, value) => {
-    setOnboardingData((prev) => ({
-      ...prev,
-      [key]: value,
-    }));
+    setOnboardingData((prev) => ({ ...prev, [key]: value }));
   };
 
   return (
     <Form layout="vertical">
-      {/* Landmark (you said to ignore functionality, keep display) */}
+      {/* Landmark Search (global) */}
       <Form.Item
         label={
           <span className="font-medium text-[#121613] text-[16px]">
@@ -82,7 +139,10 @@ const LocationDetails = ({ onBoardingData, setOnboardingData }) => {
         <Input
           placeholder="Search for Landmark / Area Reference"
           value={onBoardingData?.landmark || ""}
-          onChange={(e) => handleChange("landmark", e.target.value)}
+          onChange={(e) => {
+            handleChange("landmark", e.target.value);
+            handleSearch(e.target.value);
+          }}
           className="font-medium text-[#858585] text-[16px] border border-[#e6e6e6] h-[3.2rem] rounded-xl"
         />
       </Form.Item>

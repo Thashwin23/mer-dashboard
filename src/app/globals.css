@@ -113,3 +113,13 @@ body {
   border-color: #36bc69 !important;
   box-shadow: none !important;
 }
+
+/* Antd mask  */
+
+.custom-mask {
+  background: rgb(0 0 0 / 3%) !important;
+}
+
+.removeShadow {
+  box-shadow: none !important;
+}
