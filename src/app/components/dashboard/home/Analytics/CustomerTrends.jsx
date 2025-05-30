@@ -1,19 +1,19 @@
 "use client";
 import ChangeIndicator from "@/app/helpers/ChangeIndicators";
 
-export default function CustomerTrends() {
+export default function CustomerTrends({ data }) {
   const trends = [
     {
       label: "Weekdays",
-      value: 379,
-      change: "-2.6%",
+      value: data?.weekdayClaims ?? 0,
+      change: null,
       bg: "bg-red-50",
       color: "text-red-500",
     },
     {
       label: "Weekends",
-      value: 479,
-      change: "20.6%",
+      value: data?.weekendClaims ?? 0,
+      change: null,
       bg: "bg-green-50",
       color: "text-green-600",
     },

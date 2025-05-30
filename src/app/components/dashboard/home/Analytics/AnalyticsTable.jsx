@@ -1,7 +1,7 @@
 "use client";
 import { Table } from "antd";
 
-const AnalyticsTableSection = ({ data = [] }) => {
+const AnalyticsTableSection = ({ data }) => {
   const columns = [
     {
       title: "Offer name",
@@ -25,7 +25,7 @@ const AnalyticsTableSection = ({ data = [] }) => {
     },
   ];
 
-  return <Table columns={columns} dataSource={data} pagination={false} />;
+  return <Table columns={columns} dataSource={data} pagination={10} />;
 };
 
 export default AnalyticsTableSection;

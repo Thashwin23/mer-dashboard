@@ -18,95 +18,87 @@ import clientApi from "@/app/helpers/ClientApi";
 import { handleApiError } from "@/app/helpers/ErrorHandling";
 import { Calendar } from "iconsax-react";
 import SliderWithValueBox from "@/app/ui/Slider";
+import clearCachesByServerAction from "@/app/helpers/RefreshPage";
 
-export default function EditOfferDrawer({ open, onClose }) {
-  const data = [];
+export default function EditOfferDrawer({ open, onClose, offerId }) {
   const [loading, setLoading] = useState(false);
-  const [formData, setFormData] = useState({
-    budget: "",
-    offerCode: "",
-    offerType: "", // percentage or amount
-    isPercent: true,
-    discAmount: "",
-    minAmount: "",
-    maxOffer: "",
-    activeDays: [],
-    validFrom: null,
-    validTo: null,
-    activeHours: { from: null, to: null },
-    firstTimeCustomerOnly: false,
-    usageRestrictionsEnabled: true, // controls isActive
-    timesPerUser: 1,
-    timesRedeemable: 1,
-    terms: "",
-  });
+  const [formData, setFormData] = useState({});
 
-  // Assume `data` is your API response object
+  console.log(formData, "formdata");
+
   useEffect(() => {
-    if (!data) return;
+    if (offerId && open) {
+      fetchOfferData(offerId);
+    }
+  }, [offerId, open]);
 
-    setFormData({
-      budget: data?.budget || "",
-      offerCode: data?.offerCode || "",
-      offerType: data?.offerType || "percentage",
-      isPercent: data?.isPercent ?? true,
-      discAmount: data?.discAmount || "",
-      minAmount: data?.minAmount || "",
-      maxOffer: data?.maxOffer || "",
-      activeDays: data?.activeDays || [],
-      validFrom: data?.validFrom ? dayjs(data?.validFrom) : null,
-      validTo: data?.validTo ? dayjs(data?.validTo) : null,
-      activeHours: {
-        from: data?.activeHours?.from || null,
-        to: data?.activeHours?.to || null,
-      },
-      firstTimeCustomerOnly: data?.firstTimeCustomerOnly ?? false,
-      usageRestrictionsEnabled:
-        data?.hasOwnProperty("timesPerUser") ||
-        data?.hasOwnProperty("timesRedeemable"),
-      timesPerUser: data?.timesPerUser ?? 1,
-      timesRedeemable: data?.timesRedeemable ?? 1,
-      terms: Array.isArray(data?.terms) ? data.terms.join("\n") : "",
-    });
-  }, [data]);
+  const fetchOfferData = async (id) => {
+    try {
+      setLoading(true);
+      const res = await clientApi.get(`/offer/offers/${id}`);
+      const offerData = res.data;
+      setFormData(offerData);
+    } catch (err) {
+      console.error("Failed to load offer", err);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleCreateOffer = async () => {
     setLoading(true);
 
     // Prepare final data (adjust keys/naming as per your form)
-    const finalData = {
-      budget: Number(formData.budget),
-      offerCode: formData.offerCode,
-      offerType: formData.offerType,
-      isPercent: formData.offerType === "percentage",
-      discAmount: Number(formData.discAmount),
-      minAmount: Number(formData.minAmount),
-      maxOffer: Number(formData.maxOffer),
-      activeDays: formData.activeDays,
-      validFrom: formData.validFrom,
-      validTo: formData.validTo,
-      activeHours: formData.activeHours,
-      firstTimeCustomerOnly: formData.firstTimeCustomerOnly,
-      isActive: formData.usageRestrictionsEnabled,
+    const updatedFormData = {
+      ...formData,
       timesPerUser: formData.firstTimeCustomerOnly ? 1 : formData.timesPerUser,
-      timesRedeemable: formData.timesRedeemable,
-      terms: formData.terms
-        ? formData.terms.split(",").map((t) => t.trim())
-        : [],
     };
-    console.log(finalData, "fffff");
+    console.log(updatedFormData, "fffff");
     try {
-      const response = await clientApi.post(
+      const response = await clientApi.put(
         `/offer/offers/${offerId}`,
-        formData
+        updatedFormData
       );
       message.success(response?.data?.message);
-      // Optionally do something with response
-      onClose(); // close drawer/modal after success
+      clearCachesByServerAction("/dashboard/offers");
+      onClose();
       setFormData({});
     } catch (error) {
       console.log(error, "error");
       handleApiError(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const deleteOffer = async (id) => {
+    console.log(id, "id");
+    try {
+      setLoading(true);
+      const res = await clientApi.delete(`/offer/offers/${id}`);
+      console.log(res, "res");
+      message.success(res?.data?.message || "Offer deleted successfully!");
+      clearCachesByServerAction("/dashboard/offers");
+      onClose();
+      setFormData({});
+    } catch (err) {
+      console.error("Failed to load offer", err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const toggleOffer = async (id) => {
+    console.log(id, "id");
+    try {
+      setLoading(true);
+      const res = await clientApi.get(`/offer/toggle/${id}`);
+      console.log(res, "res");
+      message.success(res?.data?.message);
+      onClose();
+      setFormData({});
+    } catch (err) {
+      console.error("Failed to load offer", err);
     } finally {
       setLoading(false);
     }
@@ -133,6 +125,13 @@ export default function EditOfferDrawer({ open, onClose }) {
           if (num < 0) num = 0;
           updated[key] = num.toString();
         }
+        return updated;
+      }
+      if (key === "description") {
+        updated.description = value
+          .split(/\r?\n/)
+          .map((t) => t.trim())
+          .filter(Boolean);
         return updated;
       }
 
@@ -170,16 +169,18 @@ export default function EditOfferDrawer({ open, onClose }) {
     <Drawer
       title={
         <div className="w-full text-center font-semibold text-[18px]">
-          Create offer
+          Edit offer
         </div>
       }
       placement="right"
+      loading={loading}
       onClose={onClose}
       open={open}
       closeIcon={<CloseOutlined style={{ fontSize: "16px", color: "#444" }} />}
       extra={
         <div className="flex gap-2 justify-end items-center ">
           <Button
+            onClick={() => toggleOffer(offerId)}
             icon={<Pause variant="Bold" size={19} color="#ffbb00" />}
             style={{
               backgroundColor: "#FEF3D6",
@@ -190,6 +191,7 @@ export default function EditOfferDrawer({ open, onClose }) {
             Pause offer
           </Button>
           <Button
+            onClick={() => deleteOffer(offerId)}
             icon={<Trash variant="Bold" size={19} color="#CC0D0D" />}
             style={{
               backgroundColor: "#F6EBEB",
@@ -372,7 +374,7 @@ export default function EditOfferDrawer({ open, onClose }) {
                     suffixIcon={<Calendar variant="Linear" size={20} />}
                     className="w-full"
                     format="MMM D, YYYY"
-                    disabled={!formData.durationEnabled}
+                    disabled={!formData?.durationEnabled}
                     value={formData.validTo ? dayjs(formData.validTo) : null}
                     onChange={(date) =>
                       setFormData((prev) => ({
@@ -397,7 +399,7 @@ export default function EditOfferDrawer({ open, onClose }) {
                     key={day}
                     onClick={() => toggleDay(day)}
                     className={` ${
-                      formData.activeDays.includes(day)
+                      formData?.activeDays?.includes(day)
                         ? "bg-[#c2ead1]  text-black"
                         : "text-black bg-[fff]"
                     } rounded-lg px-3  hover:!text-black `}
@@ -411,7 +413,7 @@ export default function EditOfferDrawer({ open, onClose }) {
               <Form.Item>
                 <div className="flex items-center gap-2 mb-2">
                   <Switch
-                    checked={formData.activeHours.enabled}
+                    checked={formData?.activeHours?.enabled}
                     onChange={(val) => {
                       setFormData((prev) => ({
                         ...prev,
@@ -437,9 +439,9 @@ export default function EditOfferDrawer({ open, onClose }) {
                       use12Hours
                       format="hh:mm A"
                       className="w-full"
-                      disabled={!formData.activeHours.enabled}
+                      disabled={!formData.activeHours?.enabled}
                       value={
-                        formData.activeHours.from
+                        formData?.activeHours?.from
                           ? dayjs(formData.activeHours.from, "hh:mm A")
                           : null
                       }
@@ -463,10 +465,10 @@ export default function EditOfferDrawer({ open, onClose }) {
                       use12Hours
                       format="hh:mm A"
                       className="w-full"
-                      disabled={!formData.activeHours.enabled}
+                      disabled={!formData?.activeHours?.enabled}
                       value={
-                        formData.activeHours.to
-                          ? dayjs(formData.activeHours.to, "hh:mm A")
+                        formData?.activeHours?.to
+                          ? dayjs(formData?.activeHours?.to, "hh:mm A")
                           : null
                       }
                       onChange={(value) =>
@@ -543,8 +545,8 @@ export default function EditOfferDrawer({ open, onClose }) {
               rows={4}
               placeholder="Enter terms separated by commas"
               style={{ resize: "none" }}
-              value={formData.terms}
-              onChange={(e) => handleChange("terms", e.target.value)}
+              value={formData.description}
+              onChange={(e) => handleChange("description", e.target.value)}
             />
           </Form.Item>
         </Form>

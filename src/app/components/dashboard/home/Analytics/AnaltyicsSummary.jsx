@@ -4,7 +4,7 @@ import ChangeIndicator from "@/app/helpers/ChangeIndicators";
 
 const { Text } = Typography;
 
-const AnalyticsSummaryCards = ({ data = {} }) => {
+const AnalyticsSummaryCards = ({ data }) => {
   const summary = data?.summaryStats || {};
 
   return (

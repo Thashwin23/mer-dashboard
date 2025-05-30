@@ -4,56 +4,77 @@ import { Input, Select, Checkbox, Form } from "antd";
 
 const { Option } = Select;
 
-const dummyCategories = [
-  { _id: "681d9cd4746549d2adc71353", catName: "Casual Cafes" },
-  { _id: "681d9cd4746549d2adc71354", catName: "Fine Dining" },
-  { _id: "681d9cd4746549d2adc71355", catName: "Fast Food" },
-];
-
-const dummyCuisines = ["Indian", "Chinese", "Italian", "Mexican", "Thai"];
-
-const RestaurantDetails = ({ onBoardingData, setOnboardingData }) => {
+const RestaurantDetails = ({
+  onBoardingData,
+  setOnboardingData,
+  categoryData,
+  cuisinesData,
+}) => {
   const [categoryOptions, setCategoryOptions] = useState([]);
   const [cuisineOptions, setCuisineOptions] = useState([]);
-
+  console.log(onBoardingData, "onboardingData");
   useEffect(() => {
-    setCategoryOptions(dummyCategories);
+    setCategoryOptions(categoryData || []);
 
-    // Combine dummyCuisines with any previously selected ones (to persist display options)
+    const onboardingCuisines = Array.isArray(onBoardingData?.cuisines)
+      ? onBoardingData.cuisines
+      : [];
+
     const combinedCuisines = Array.from(
-      new Set([...dummyCuisines, ...(onBoardingData?.cuisines || [])])
+      new Set([...(cuisinesData || []), ...onboardingCuisines])
     );
+
     setCuisineOptions(combinedCuisines);
 
-    // Ensure state doesn't auto-select cuisines
     if (!Array.isArray(onBoardingData?.cuisines)) {
       setOnboardingData((prev) => ({
         ...prev,
-        cuisines: [], // ✅ no default selection
+        cuisines: [],
       }));
     }
 
-    // Optionally reset category if needed (your logic sets it to empty)
     if (!Array.isArray(onBoardingData?.category)) {
       setOnboardingData((prev) => ({
         ...prev,
         category: [],
       }));
     }
-  }, []);
+  }, [categoryData, cuisinesData]);
 
   const handleChange = (key, value) => {
-    setOnboardingData((prev) => ({ ...prev, [key]: value }));
+    setOnboardingData((prev) => ({
+      ...prev,
+      [key]: value,
+    }));
   };
 
   const handleCuisineToggle = (cuisine) => {
-    const isSelected = onBoardingData?.cuisines.includes(cuisine);
-    const updatedCuisines = isSelected
-      ? onBoardingData?.cuisines.filter((c) => c !== cuisine)
-      : [...onBoardingData?.cuisines, cuisine];
+    const selected = Array.isArray(onBoardingData?.cuisines)
+      ? onBoardingData.cuisines
+      : [];
 
-    setOnboardingData((prev) => ({ ...prev, cuisines: updatedCuisines }));
+    const isSelected = selected.includes(cuisine);
+    const updatedCuisines = isSelected
+      ? selected.filter((c) => c !== cuisine)
+      : [...selected, cuisine];
+
+    setOnboardingData((prev) => ({
+      ...prev,
+      cuisines: updatedCuisines,
+    }));
   };
+
+  const handleCategorySelect = (selectedIds) => {
+    // Store only the _id array to onboardingData
+    setOnboardingData((prev) => ({
+      ...prev,
+      category: selectedIds,
+    }));
+  };
+
+  const selectedCategoryIds = Array.isArray(onBoardingData?.category)
+    ? onBoardingData.category
+    : [];
 
   if (!onBoardingData) return null;
 
@@ -67,7 +88,7 @@ const RestaurantDetails = ({ onBoardingData, setOnboardingData }) => {
         }
       >
         <Input
-          value={onBoardingData.name || ""}
+          value={onBoardingData?.name || ""}
           onChange={(e) => handleChange("name", e.target.value)}
           placeholder="Enter Restaurant Name"
           className="font-medium text-[#858585] text-[16px] border-color-[#e6e6e6] border-1 h-[3.2rem] rounded-xl"
@@ -83,7 +104,7 @@ const RestaurantDetails = ({ onBoardingData, setOnboardingData }) => {
         }
       >
         <Input
-          value={onBoardingData.landline || ""}
+          value={onBoardingData?.landline || ""}
           onChange={(e) => handleChange("landline", e.target.value)}
           placeholder="Enter Land-line Number"
           className="font-medium text-[#858585] text-[16px] border-color-[#e6e6e6] border-1 h-[3.2rem] rounded-xl"
@@ -99,12 +120,12 @@ const RestaurantDetails = ({ onBoardingData, setOnboardingData }) => {
       >
         <Select
           mode="multiple"
-          value={onBoardingData.category || []}
-          onChange={(value) => handleChange("category", value)}
+          value={onBoardingData?.category?.catName}
+          onChange={handleCategorySelect}
           placeholder="Multi-select Dropdown"
           className="font-medium text-[#858585] h-[3.2rem] text-[16px]"
         >
-          {categoryOptions.map((cat) => (
+          {(categoryOptions || []).map((cat) => (
             <Option
               key={cat._id}
               value={cat._id}
@@ -126,10 +147,13 @@ const RestaurantDetails = ({ onBoardingData, setOnboardingData }) => {
         <p className="font-medium text-[#858585] text-[16px] mb-1">
           Select the Cuisines your restaurant serves
         </p>
-        {cuisineOptions.map((cuisine) => (
+        {(cuisineOptions || []).map((cuisine) => (
           <Checkbox
             key={cuisine}
-            checked={onBoardingData.cuisines.includes(cuisine)}
+            checked={
+              Array.isArray(onBoardingData?.cuisines) &&
+              onBoardingData.cuisines.includes(cuisine)
+            }
             onChange={() => handleCuisineToggle(cuisine)}
             className="font-medium text-[#151515] text-[16px] p-1 flex mb-2 border-b-2"
           >

@@ -23,12 +23,51 @@ export default function OnboardingPage() {
   const router = useRouter();
 
   const [onboardingData, setOnboardingData] = useState(null);
+  const [categoryData, setCategoryData] = useState(null);
+  const [cuisinesData, setCuisinesData] = useState(null);
   const searchParams = useSearchParams();
-  console.log(onboardingData, "onboardingData");
 
   const step = parseInt(searchParams.get("step")) || 1;
 
   // ✅ Fetch onboarding data from API on mount
+  useEffect(() => {
+    const fetchOnboardingData = async () => {
+      try {
+        const response = await clientApi.get("/merchant/onboarding"); // Adjust path if needed
+        setOnboardingData(response.data);
+      } catch (error) {
+        handleApiError(error);
+      }
+    };
+
+    fetchOnboardingData();
+  }, []);
+
+  useEffect(() => {
+    const fetchCategoryData = async () => {
+      try {
+        const response = await clientApi.get("/merchant/categories"); // Adjust path if needed
+        setCategoryData(response.data);
+      } catch (error) {
+        handleApiError(error);
+      }
+    };
+
+    fetchCategoryData();
+  }, []);
+
+  useEffect(() => {
+    const fetchCuisinesData = async () => {
+      try {
+        const response = await clientApi.get("/merchant/cuisines"); // Adjust path if needed
+        setCuisinesData(response.data);
+      } catch (error) {
+        handleApiError(error);
+      }
+    };
+
+    fetchCuisinesData();
+  }, []);
   useEffect(() => {
     const fetchOnboardingData = async () => {
       try {
@@ -90,6 +129,8 @@ export default function OnboardingPage() {
             <RestaurantDetails
               onBoardingData={onboardingData}
               setOnboardingData={setOnboardingData}
+              categoryData={categoryData?.categories}
+              cuisinesData={cuisinesData?.cuisines}
             />
           )}
           {step === 2 && (

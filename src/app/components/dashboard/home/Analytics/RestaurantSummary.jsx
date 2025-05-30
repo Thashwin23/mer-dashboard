@@ -41,17 +41,18 @@ const initialStats = [
 ];
 3;
 
-export default function RestaurantSummary() {
+export default function RestaurantSummary({ data }) {
+  console.log(data, "data");
   const [stats, setStats] = useState(initialStats);
 
   useEffect(() => {
     // Simulated API call
     const fetchStats = async () => {
       const response = {
-        customers: { value: 122, change: "20.6%" },
-        stars: { value: 4.2, change: "12.3%" },
-        views: { value: 1279, change: "15.1%" },
-        clicks: { value: 300, change: "9.8%" },
+        customers: { value: data?.customers, change: "20.6%" },
+        stars: { value: data?.totalStarReviews, change: "12.3%" },
+        views: { value: data?.totalViews, change: "15.1%" },
+        clicks: { value: data?.totalClicks, change: "9.8%" },
       };
 
       const updated = stats.map((item) => ({

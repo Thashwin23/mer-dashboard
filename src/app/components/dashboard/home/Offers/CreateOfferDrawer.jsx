@@ -43,7 +43,7 @@ export default function CreateOfferDrawer({ open, onClose }) {
     usageRestrictionsEnabled: true, // controls isActive
     timesPerUser: 1,
     timesRedeemable: 1,
-    terms: "",
+    description: "",
   });
 
   const handleCreateOffer = async () => {
@@ -53,8 +53,8 @@ export default function CreateOfferDrawer({ open, onClose }) {
     const updatedFormData = {
       ...formData,
       timesPerUser: formData.firstTimeCustomerOnly ? 1 : formData.timesPerUser,
-      terms: formData.terms
-        ? formData.terms
+      description: formData.description
+        ? formData.description
             .split(/\r?\n/)
             .map((t) => t.trim())
             .filter(Boolean)
@@ -136,30 +136,6 @@ export default function CreateOfferDrawer({ open, onClose }) {
       onClose={onClose}
       open={open}
       closeIcon={<CloseOutlined style={{ fontSize: "16px", color: "#444" }} />}
-      extra={
-        <div className="flex gap-2 justify-end items-center">
-          <Button
-            icon={<Pause variant="Bold" size={19} color="#ffbb00" />}
-            style={{
-              backgroundColor: "#FEF3D6",
-              color: "#FFBB00",
-              border: "none",
-            }}
-          >
-            Pause offer
-          </Button>
-          <Button
-            icon={<Trash variant="Bold" size={19} color="#CC0D0D" />}
-            style={{
-              backgroundColor: "#F6EBEB",
-              color: "#CC0D0D",
-              border: "none",
-            }}
-          >
-            Delete offer
-          </Button>
-        </div>
-      }
       classNames={{ wrapper: "!w-fit" }}
     >
       <div className=" w-[27rem] justify-center flex flex-col items-center  mx-4 ">
@@ -502,7 +478,7 @@ export default function CreateOfferDrawer({ open, onClose }) {
               rows={4}
               placeholder="Enter terms separated by commas"
               style={{ resize: "none" }}
-              value={formData.terms}
+              value={formData?.description}
               onChange={(e) => handleChange("terms", e.target.value)}
             />
           </Form.Item>

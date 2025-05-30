@@ -1,7 +1,9 @@
 "use client";
 import { Segmented } from "antd";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
+import clientApi from "@/app/helpers/ClientApi";
+import { handleApiError } from "@/app/helpers/ErrorHandling";
 
 // Lazy load client components
 const ChartComponent = dynamic(
@@ -26,14 +28,30 @@ const CustomerTrends = dynamic(
 );
 
 export default function AnalyticsLayout() {
+  const [summaryData, setSummaryData] = useState({});
   const [leftValue, setLeftValue] = useState("Total Orders");
   const [rightValue, setRightValue] = useState("1M");
+
+  console.log(summaryData, "summaryData");
 
   const leftOptions = ["Total Orders", "Avg Order Value", "Offers redeemed"];
   const rightOptions = ["1W", "1M", "ALL"];
 
+  useEffect(() => {
+    const fetchSummary = async () => {
+      try {
+        const response = await clientApi.get("/merchant/summary");
+        setSummaryData(response.data);
+      } catch (error) {
+        handleApiError(error);
+      }
+    };
+
+    fetchSummary();
+  }, []);
+
   return (
-    <div className="w-full min-h-[100vh] bg-[#f9f9f9]">
+    <div className="w-full bg-[#f9f9f9]">
       <div className="w-full max-w-[78rem] mx-auto pt-4">
         <div className="flex justify-between items-center p-2 bg-[#f9f9f9] rounded-md">
           {/* Left Segment Group */}
@@ -85,28 +103,28 @@ export default function AnalyticsLayout() {
           <AnalyticsSummaryCards />
         </div>
 
-        <div className="flex mt-[4rem] gap-[1rem] h-[50vh]">
+        <div className="flex mt-[4rem] gap-[1rem] min-h-[50vh]">
           <div className="w-[50%]">
             <div className="text-[#636363] text-[24px] font-bold mb-[1rem]">
               Restaurant summary
             </div>
-            <RestaurantSummary />
+            <RestaurantSummary data={summaryData?.restaurantSummary} />
+
+            <div className="mt-[4rem]">
+              <div className="text-[#636363] text-[24px] font-bold mb-[1rem]">
+                Customer trends
+              </div>
+              <CustomerTrends data={summaryData?.trends} />
+            </div>
           </div>
           <div className="w-[50%]">
             <div className="text-[#636363] text-[24px] font-bold mb-[1rem]">
               Active offers summary
             </div>
             <div className="rounded-lg shadow-sm analytics-table">
-              <AnalyticsTableSection />
+              <AnalyticsTableSection data={summaryData?.activeOffers} />
             </div>
           </div>
-        </div>
-
-        <div className="mt-[4rem]">
-          <div className="text-[#636363] text-[24px] font-bold mb-[1rem]">
-            Customer trends
-          </div>
-          <CustomerTrends />
         </div>
       </div>
     </div>
