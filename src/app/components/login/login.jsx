@@ -41,7 +41,7 @@ const LoginPage = () => {
         password,
       });
       const { token, isOnboardingDone } = res.data;
-      console.log(res.data, "login data");
+
       Cookies.set("token", token);
       message.success("Login successful!");
       if (isOnboardingDone) {

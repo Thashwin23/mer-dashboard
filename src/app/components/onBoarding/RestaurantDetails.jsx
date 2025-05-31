@@ -65,10 +65,26 @@ const RestaurantDetails = ({
   };
 
   const handleCategorySelect = (selectedIds) => {
+    console.log("Selected Id:", selectedIds);
+
+    console.log(
+      "I am category",
+      selectedIds.map((item) => {
+        return {
+          _id: item,
+          catName: categoryData.filter((item) => item._id == item)[0],
+        };
+      })
+    );
     // Store only the _id array to onboardingData
     setOnboardingData((prev) => ({
       ...prev,
-      category: selectedIds,
+      category: selectedIds.map((item) => {
+        return {
+          _id: item,
+          catName: categoryData.filter((item) => item._id == item)[0],
+        };
+      }),
     }));
   };
 
@@ -120,7 +136,9 @@ const RestaurantDetails = ({
       >
         <Select
           mode="multiple"
-          value={onBoardingData?.category?.catName}
+          showSearch
+          optionFilterProp="children"
+          value={onBoardingData?.category?.map((item) => item._id)}
           onChange={handleCategorySelect}
           placeholder="Multi-select Dropdown"
           className="font-medium text-[#858585] h-[3.2rem] text-[16px]"

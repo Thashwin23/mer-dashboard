@@ -89,10 +89,9 @@ export default function EditOfferDrawer({ open, onClose, offerId }) {
   };
 
   const toggleOffer = async (id) => {
-    console.log(id, "id");
     try {
       setLoading(true);
-      const res = await clientApi.get(`/offer/toggle/${id}`);
+      const res = await clientApi.patch(`/offer/toggle/${id}`);
       console.log(res, "res");
       message.success(res?.data?.message);
       onClose();

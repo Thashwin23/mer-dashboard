@@ -4,7 +4,7 @@ import { Switch } from "antd";
 import { Scanning } from "iconsax-reactjs"; // You can change this icon if needed
 import QRPosterDrawer from "./QrCodeDrawer";
 
-const CounterStatusCard = () => {
+const CounterStatusCard = ({ data }) => {
   const [isActive, setIsActive] = useState(true);
   const [open, setOpen] = useState(false);
 
@@ -21,9 +21,9 @@ const CounterStatusCard = () => {
       {/* Left Section: Title & Location */}
       <div>
         <h3 className="text-[16px] font-semibold text-black mb-0">
-          Velvet & Saffron
+          {data?.name}
         </h3>
-        <p className="text-sm text-gray-500 mt-[-2px]">Ontario, Canada</p>
+        <p className="text-sm text-gray-500 mt-[-2px]">{data?.address}</p>
       </div>
 
       {/* Right Section: Switch and QR */}

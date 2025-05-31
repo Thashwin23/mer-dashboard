@@ -26,6 +26,7 @@ export default function OnboardingPage() {
   const [categoryData, setCategoryData] = useState(null);
   const [cuisinesData, setCuisinesData] = useState(null);
   const searchParams = useSearchParams();
+  console.log(onboardingData, "onboardingData");
 
   const step = parseInt(searchParams.get("step")) || 1;
 
@@ -86,6 +87,7 @@ export default function OnboardingPage() {
       const res = await clientApi.put("/merchant/onboarding", onboardingData);
       message.success(res?.data?.message);
       router.push("/dashboard/home");
+      setOnboardingData(null);
     } catch (error) {
       console.log(error, "rreeee");
       handleApiError(error);

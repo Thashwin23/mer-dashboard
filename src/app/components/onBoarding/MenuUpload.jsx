@@ -60,13 +60,13 @@ const MenuUpload = ({ onboardingData, setOnboardingData }) => {
       if (file.originFileObj) {
         // Append new files as file objects
         formData.append(
-          "menuFiles",
+          "menu[]",
           file.originFileObj,
           file.name || `menu-${index}`
         );
       } else if (file.url) {
         // For existing files (URLs), append the URL string or handle separately
-        formData.append("existingMenuUrls", file.url);
+        formData.append("menu[]", file.url);
       }
     });
 
@@ -74,8 +74,6 @@ const MenuUpload = ({ onboardingData, setOnboardingData }) => {
 
     return formData;
   };
-
-  // For testing, you can expose getFormData or call it on a button click
 
   return (
     <div className="space-y-4">
@@ -89,12 +87,12 @@ const MenuUpload = ({ onboardingData, setOnboardingData }) => {
         showUploadList={false}
         className="!p-6 !border-dashed !rounded-xl"
       >
-        <p className="text-center text-gray-500">
+        <div className="text-center text-gray-500">
           <InboxOutlined className="text-xl mb-2" />
           <div>
             Drag & drop or <span className="underline">choose a file</span>
           </div>
-        </p>
+        </div>
       </Dragger>
 
       <div className="grid grid-cols-3 gap-4">

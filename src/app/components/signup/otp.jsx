@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Form, Button, message, Input } from "antd";
 import { useGeneralContext } from "@/app/context/GeneralContextProvider";
 import clientApi from "@/app/helpers/ClientApi";
+import Cookies from "js-cookie";
 import { handleApiError } from "@/app/helpers/ErrorHandling";
 import { useRouter } from "next/navigation";
 
@@ -33,6 +34,8 @@ const OTPPage = () => {
         sessionID: sessionId,
         otp,
       });
+      const { token } = response.data;
+      Cookies.set("token", token);
       message.success("Verification successful!");
       setUserId(response?.data?.userId);
       router.push("/signup/createpassword");

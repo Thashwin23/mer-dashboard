@@ -3,19 +3,22 @@ import React from "react";
 import TransactionTablePanel from "@/app/components/dashboard/home/Home/restaurantHomepage";
 import CustomerInteractionPanel from "@/app/components/dashboard/home/Home/customerBilling";
 import CounterStatusCard from "@/app/components/dashboard/home/Home/header";
-import serverApi from "@/app/helpers/ServerApi";
+import { serverApi } from "@/app/helpers/ServerApi";
+
+export const dynamic = "force-dynamic";
 
 export default async function DashboardLayout() {
   try {
+    const api = serverApi();
     const [overviewData] = await Promise.all([
-      serverApi.get("dashboard/merchantDetails"),
+      api.get("dashboard/merchantDetails"),
     ]);
 
     return (
       <>
         <div className="bg-white">
           {/* Header */}
-          <CounterStatusCard />
+          <CounterStatusCard data={overviewData?.data?.merchantDetails} />
 
           {/* Grid layout for main content */}
           <div className="grid grid-cols-12 min-h-screen bg-[#F9F9F9]  pl-[5rem] gap-1 relative">

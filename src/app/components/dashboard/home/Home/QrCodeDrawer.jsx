@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Drawer } from "antd";
+import url from "@/app/api/api";
 
 const QRPosterDrawer = ({ open, onClose }) => {
   return (
@@ -16,7 +17,7 @@ const QRPosterDrawer = ({ open, onClose }) => {
     >
       <img
         className="w-full h-[92vh] object-contain  pb-4"
-        src="http://192.168.1.12:3131/dashboard/qrPosterPdf"
+        src={`${url}dashboard/qrPosterPdf`}
         title="QR Poster"
       />
     </Drawer>

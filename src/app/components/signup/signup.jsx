@@ -36,6 +36,7 @@ const SignUpPage = () => {
       router.push("/signup/verify");
     } catch (error) {
       handleApiError(error);
+      router.push("/signup/verify");
     } finally {
       setLoading(false);
     }

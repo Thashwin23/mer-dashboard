@@ -9,6 +9,7 @@ import {
 } from "iconsax-reactjs";
 import clientApi from "@/app/helpers/ClientApi";
 import { handleApiError } from "@/app/helpers/ErrorHandling";
+import clearCachesByServerAction from "@/app/helpers/RefreshPage";
 
 const { Text } = Typography;
 
@@ -51,6 +52,7 @@ const CustomerInteractionPanel = () => {
 
   const handleProceed = async () => {
     if (!amount || isNaN(amount)) return;
+    console.log(amount, offerId, "amount");
 
     setLoading(true);
     try {
@@ -64,6 +66,7 @@ const CustomerInteractionPanel = () => {
 
       setStep(2);
     } catch (error) {
+      console.log(error, "error");
       handleApiError(error);
     } finally {
       setLoading(false);
@@ -106,19 +109,23 @@ const CustomerInteractionPanel = () => {
   }, [selectedOffer, amount]);
 
   const handleConfirm = async () => {
+    console.log(CouponId, amount, offerId, "response");
     try {
       const response = await clientApi.post(`/offers/accept`, {
         status: CouponId ? "granted" : "noOffer",
         amount,
         offerId: CouponId,
-        id: offerId,
+        id: offerId ? offerId : "",
       });
 
       message.success(
         response?.data?.message || "Offer accepted successfully!"
       );
+
       resetPanel();
+      clearCachesByServerAction("/dashboard/offers");
     } catch (error) {
+      console.log(error, "error");
       handleApiError(error);
     }
   };

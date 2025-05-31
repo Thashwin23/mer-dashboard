@@ -5,6 +5,7 @@ import { Form, Input, Button, message } from "antd";
 import clientApi from "@/app/helpers/ClientApi";
 import { handleApiError } from "@/app/helpers/ErrorHandling";
 import { useRouter } from "next/navigation";
+import Cookies from "js-cookie";
 import { useGeneralContext } from "@/app/context/GeneralContextProvider";
 
 const CreatePasswordPage = () => {
@@ -41,11 +42,12 @@ const CreatePasswordPage = () => {
 
     try {
       setLoading(true);
-      await clientApi.post("/merchant/set-password", {
+      const response = await clientApi.post("/merchant/set-password", {
         password,
         userId,
       });
-
+      const { token } = response.data;
+      Cookies.set("token", token);
       message.success("Password set successfully!");
       // Redirect to dashboard or wherever needed
       router.push("/onboarding");

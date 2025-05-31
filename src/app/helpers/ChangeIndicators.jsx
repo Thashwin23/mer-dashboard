@@ -4,7 +4,6 @@ import { Typography } from "antd";
 const { Text } = Typography;
 
 const ChangeIndicator = ({ change }) => {
-  console.log(change, "cheee");
   const isPositive = Number(change) >= 0;
   const color = isPositive ? "text-green-600" : "text-red-500";
   const Icon = isPositive ? TrendUp : TrendDown;

@@ -65,12 +65,12 @@ const GalleryUpload = ({ onboardingData, setOnboardingData }) => {
         showUploadList={false}
         className="!p-6 !border-dashed !rounded-xl"
       >
-        <p className="text-center text-gray-500">
+        <div className="text-center text-gray-500">
           <InboxOutlined className="text-xl mb-2" />
           <div>
             Drag & drop or <span className="underline">choose a file</span>
           </div>
-        </p>
+        </div>
       </Dragger>
 
       <div className="grid grid-cols-3 gap-4">

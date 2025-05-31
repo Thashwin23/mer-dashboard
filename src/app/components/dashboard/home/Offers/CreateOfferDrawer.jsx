@@ -52,6 +52,7 @@ export default function CreateOfferDrawer({ open, onClose }) {
     // Prepare final data (adjust keys/naming as per your form)
     const updatedFormData = {
       ...formData,
+      discAmount: Number(formData.discAmount),
       timesPerUser: formData.firstTimeCustomerOnly ? 1 : formData.timesPerUser,
       description: formData.description
         ? formData.description
@@ -60,6 +61,7 @@ export default function CreateOfferDrawer({ open, onClose }) {
             .filter(Boolean)
         : [],
     };
+    console.log(updatedFormData, "fffff");
     try {
       const response = await clientApi.post(
         "/offer/add-offer",
@@ -68,7 +70,6 @@ export default function CreateOfferDrawer({ open, onClose }) {
       message.success(response?.data?.message);
       // Optionally do something with response
       onClose(); // close drawer/modal after success
-      setFormData({});
     } catch (error) {
       console.log(error, "error");
       handleApiError(error);
@@ -332,7 +333,7 @@ export default function CreateOfferDrawer({ open, onClose }) {
                     key={day}
                     onClick={() => toggleDay(day)}
                     className={` ${
-                      formData.activeDays.includes(day)
+                      formData.activeDays?.includes(day)
                         ? "bg-[#c2ead1]  text-black"
                         : "text-black bg-[fff]"
                     } rounded-lg px-3  hover:!text-black `}
@@ -346,7 +347,7 @@ export default function CreateOfferDrawer({ open, onClose }) {
               <Form.Item>
                 <div className="flex items-center gap-2 mb-2">
                   <Switch
-                    checked={formData.activeHours.enabled}
+                    checked={formData?.activeHours?.enabled}
                     onChange={(val) => {
                       setFormData((prev) => ({
                         ...prev,
@@ -372,10 +373,10 @@ export default function CreateOfferDrawer({ open, onClose }) {
                       use12Hours
                       format="hh:mm A"
                       className="w-full"
-                      disabled={!formData.activeHours.enabled}
+                      disabled={!formData?.activeHours?.enabled ?? false}
                       value={
-                        formData.activeHours.from
-                          ? dayjs(formData.activeHours.from, "hh:mm A")
+                        formData?.activeHours?.from
+                          ? dayjs(formData?.activeHours?.from, "hh:mm A")
                           : null
                       }
                       onChange={(value) =>
@@ -398,10 +399,10 @@ export default function CreateOfferDrawer({ open, onClose }) {
                       use12Hours
                       format="hh:mm A"
                       className="w-full"
-                      disabled={!formData.activeHours.enabled}
+                      disabled={!formData?.activeHours?.enabled}
                       value={
-                        formData.activeHours.to
-                          ? dayjs(formData.activeHours.to, "hh:mm A")
+                        formData?.activeHours?.to
+                          ? dayjs(formData?.activeHours?.to, "hh:mm A")
                           : null
                       }
                       onChange={(value) =>
@@ -429,7 +430,7 @@ export default function CreateOfferDrawer({ open, onClose }) {
               <div className="flex items-center gap-2 mb-3">
                 <Switch
                   size="medium"
-                  checked={formData.firstTimeCustomerOnly}
+                  checked={formData?.firstTimeCustomerOnly}
                   onChange={(val) => handleChange("firstTimeCustomerOnly", val)}
                 />
                 <span className="text-[#000]  font-medium">
@@ -445,11 +446,11 @@ export default function CreateOfferDrawer({ open, onClose }) {
                 }
               >
                 <SliderWithValueBox
-                  value={formData.timesPerUser}
+                  value={formData?.timesPerUser}
                   onChange={(value) => handleChange("timesPerUser", value)}
                   min={1}
                   max={10}
-                  disabled={formData.firstTimeCustomerOnly}
+                  disabled={formData?.firstTimeCustomerOnly}
                 />
               </Form.Item>
 
@@ -463,7 +464,7 @@ export default function CreateOfferDrawer({ open, onClose }) {
                 <SliderWithValueBox
                   min={1}
                   max={10}
-                  value={formData.timesRedeemable}
+                  value={formData?.timesRedeemable}
                   onChange={(val) => handleChange("timesRedeemable", val)}
                 />
               </Form.Item>
