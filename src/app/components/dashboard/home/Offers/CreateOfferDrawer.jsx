@@ -30,7 +30,7 @@ export default function CreateOfferDrawer({ open, onClose }) {
   const [formData, setFormData] = useState({
     budget: "",
     offerCode: "",
-    offerType: "percentage", // percentage or amount
+    offerType: "", // percentage or amount
     isPercent: true,
     discAmount: "",
     minAmount: "",
@@ -45,6 +45,7 @@ export default function CreateOfferDrawer({ open, onClose }) {
     timesRedeemable: 1,
     description: "",
   });
+  console.log(formData, "formData");
 
   const handleCreateOffer = async () => {
     setLoading(true);
@@ -56,9 +57,9 @@ export default function CreateOfferDrawer({ open, onClose }) {
       timesPerUser: formData.firstTimeCustomerOnly ? 1 : formData.timesPerUser,
       description: formData.description
         ? formData.description
-          .split(/\r?\n/)
-          .map((t) => t.trim())
-          .filter(Boolean)
+            .split(/\r?\n/)
+            .map((t) => t.trim())
+            .filter(Boolean)
         : [],
     };
     console.log(updatedFormData, "fffff");
@@ -96,20 +97,6 @@ export default function CreateOfferDrawer({ open, onClose }) {
         return updated;
       }
 
-      // Auto-calculate maxOffer based on budget and timesRedeemable
-      // if (key === "budget" || key === "timesRedeemable") {
-      //   const budget = parseFloat(key === "budget" ? value : prev.budget);
-      //   const redemptions = parseFloat(
-      //     key === "timesRedeemable" ? value : prev.timesRedeemable
-      //   );
-      //   if (!isNaN(budget) && !isNaN(redemptions) && redemptions > 0) {
-      //     updated.maxOffer = (budget / redemptions).toFixed(2);
-      //   } else {
-      //     updated.maxOffer = "";
-      //   }
-      // }
-
-      // Lock timesPerUser to 1 if firstTimeCustomerOnly is enabled
       if (key === "firstTimeCustomerOnly" && value === true) {
         updated.timesPerUser = 1;
       }
@@ -142,13 +129,24 @@ export default function CreateOfferDrawer({ open, onClose }) {
       <div className="relative">
         <div className="fixed left-[10vw] top-[100px]w-[250px] flex gap-5 flex-col">
           <div className=" bg-white border border-gray-300 rounded-xl p-3 w-full flex flex-col gap-2">
-          <span>{formData.offerCode?.toUpperCase()}</span>
-          <span>Get {formData.offerType == "percentage" ? formData.discAmount + "%" : "$" + formData.discAmount} off upto ${formData.maxOffer} on min. purchase of {formData.minAmount}</span>
-        </div>
-        <div className=" bg-white border border-gray-300 rounded-xl p-3 w-full flex flex-col">
-          <span>Estimated Offer Value:</span>
-          <span>{formData.offerType=="percentage"? parseFloat(formData.maxOffer * formData.timesRedeemable) : formData.discAmount * formData.timesRedeemable}</span>
-        </div>
+            <span>{formData.offerCode?.toUpperCase()}</span>
+            <span>
+              Get{" "}
+              {formData.offerType == "percentage"
+                ? formData.discAmount + "%"
+                : "$" + formData.discAmount}{" "}
+              off upto ${formData.maxOffer} on min. purchase of{" "}
+              {formData.minAmount}
+            </span>
+          </div>
+          <div className=" bg-white border border-gray-300 rounded-xl p-3 w-full flex flex-col">
+            <span>Estimated Offer Value:</span>
+            <span>
+              {formData.offerType == "percentage"
+                ? parseFloat(formData.maxOffer * formData.timesRedeemable)
+                : formData.discAmount * formData.timesRedeemable}
+            </span>
+          </div>
         </div>
         <div className=" w-[27rem] justify-center flex flex-col items-center  mx-4 ">
           <Form layout="vertical" className="flex flex-col gap-[1.5rem]">
@@ -182,7 +180,9 @@ export default function CreateOfferDrawer({ open, onClose }) {
               </p>
 
               <div className="border rounded-lg px-4 mt-3">
-                <Form.Item label={<span className={labelStyle}>Offer Type</span>}>
+                <Form.Item
+                  label={<span className={labelStyle}>Offer Type</span>}
+                >
                   <div className="flex gap-2 px-2 ">
                     {[
                       { label: "Percentage Discount", value: "percentage" },
@@ -202,10 +202,11 @@ export default function CreateOfferDrawer({ open, onClose }) {
                             handleChange("discAmount", ""); // reset discount amount on type change
                           }}
                           className={`flex-1 rounded-lg h-[2.5rem] text-[16px] font-medium transition 
-            ${isSelected
-                              ? "bg-green-600 text-white"
-                              : "bg-gray-100 text-gray-700"
-                            }`}
+            ${
+              isSelected
+                ? "bg-green-600 text-white"
+                : "bg-gray-100 text-gray-700"
+            }`}
                         >
                           {option.label}
                         </button>
@@ -225,7 +226,9 @@ export default function CreateOfferDrawer({ open, onClose }) {
                         placeholder="Enter percentage"
                         className={inputStyle}
                         value={formData.discAmount}
-                        onChange={(e) => handleChange("discAmount", e.target.value)}
+                        onChange={(e) =>
+                          handleChange("discAmount", e.target.value)
+                        }
                       />
                     </Form.Item>
                     {/* Max discount */}
@@ -237,7 +240,9 @@ export default function CreateOfferDrawer({ open, onClose }) {
                         placeholder="Enter maximum discount amount"
                         className={inputStyle}
                         value={formData.maxOffer}
-                        onChange={(e) => handleChange("maxOffer", e.target.value)}
+                        onChange={(e) =>
+                          handleChange("maxOffer", e.target.value)
+                        }
                       />
                     </Form.Item>
                   </div>
@@ -250,7 +255,9 @@ export default function CreateOfferDrawer({ open, onClose }) {
                       placeholder="Enter flat discount amount"
                       className={inputStyle}
                       value={formData.discAmount}
-                      onChange={(e) => handleChange("discAmount", e.target.value)}
+                      onChange={(e) =>
+                        handleChange("discAmount", e.target.value)
+                      }
                     />
                   </Form.Item>
                 )}
@@ -269,8 +276,6 @@ export default function CreateOfferDrawer({ open, onClose }) {
                     onChange={(e) => handleChange("minAmount", e.target.value)}
                   />
                 </Form.Item>
-
-
               </div>
             </div>
             <div>
@@ -288,7 +293,9 @@ export default function CreateOfferDrawer({ open, onClose }) {
                     }
                   />
 
-                  <span className="text-sm font-medium text-black">Duration</span>
+                  <span className="text-sm font-medium text-black">
+                    Duration
+                  </span>
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -328,7 +335,9 @@ export default function CreateOfferDrawer({ open, onClose }) {
                       onChange={(date) =>
                         setFormData((prev) => ({
                           ...prev,
-                          validTo: date ? dayjs(date).format("YYYY-MM-DD") : null,
+                          validTo: date
+                            ? dayjs(date).format("YYYY-MM-DD")
+                            : null,
                         }))
                       }
                     />
@@ -347,10 +356,11 @@ export default function CreateOfferDrawer({ open, onClose }) {
                     <Button
                       key={day}
                       onClick={() => toggleDay(day)}
-                      className={` ${formData.activeDays?.includes(day)
-                        ? "bg-[#c2ead1]  text-black"
-                        : "text-black bg-[fff]"
-                        } rounded-lg px-3  hover:!text-black `}
+                      className={` ${
+                        formData.activeDays?.includes(day)
+                          ? "bg-[#c2ead1]  text-black"
+                          : "text-black bg-[fff]"
+                      } rounded-lg px-3  hover:!text-black `}
                     >
                       {day}
                     </Button>
@@ -445,7 +455,9 @@ export default function CreateOfferDrawer({ open, onClose }) {
                   <Switch
                     size="medium"
                     checked={formData?.firstTimeCustomerOnly}
-                    onChange={(val) => handleChange("firstTimeCustomerOnly", val)}
+                    onChange={(val) =>
+                      handleChange("firstTimeCustomerOnly", val)
+                    }
                   />
                   <span className="text-[#000]  font-medium">
                     First time Customers only

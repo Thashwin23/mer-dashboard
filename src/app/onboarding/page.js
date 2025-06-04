@@ -18,6 +18,7 @@ import Step5 from "../components/onBoarding/steps/step5";
 import Step6 from "../components/onBoarding/steps/step6";
 import clientApi from "../helpers/ClientApi";
 import { handleApiError } from "../helpers/ErrorHandling";
+import clearCachesByServerAction from "../helpers/RefreshPage";
 
 export default function OnboardingPage() {
   const router = useRouter();
@@ -69,6 +70,7 @@ export default function OnboardingPage() {
 
     fetchCuisinesData();
   }, []);
+
   useEffect(() => {
     const fetchOnboardingData = async () => {
       try {
@@ -85,9 +87,10 @@ export default function OnboardingPage() {
   const handleSave = async () => {
     try {
       const res = await clientApi.put("/merchant/onboarding", onboardingData);
-      message.success(res?.data?.message);
+      if (step === 6) {
+        message.success(res?.data?.message);
+      }
       router.push("/dashboard/home");
-      setOnboardingData(null);
     } catch (error) {
       console.log(error, "rreeee");
       handleApiError(error);
@@ -106,6 +109,13 @@ export default function OnboardingPage() {
 
   const handleBack = () => {
     if (step > 1) updateStep(step - 1);
+  };
+
+  const handleSaveThenNext = () => {
+    handleSave().then(() => {
+      handleNext();
+      clearCachesByServerAction("/onboarding");
+    });
   };
 
   return (
@@ -197,7 +207,7 @@ export default function OnboardingPage() {
           <Button
             type="primary"
             className="h-[2.84rem] w-[9.5rem] rounded-2xl"
-            onClick={handleNext}
+            onClick={handleSaveThenNext}
           >
             Next
           </Button>

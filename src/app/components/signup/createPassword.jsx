@@ -46,9 +46,8 @@ const CreatePasswordPage = () => {
         password,
         userId,
       });
-      const { token } = response.data;
-      Cookies.set("token", token);
-      message.success("Password set successfully!");
+
+      message.success(response?.data?.message || "Password set successfully!");
       // Redirect to dashboard or wherever needed
       router.push("/onboarding");
     } catch (error) {

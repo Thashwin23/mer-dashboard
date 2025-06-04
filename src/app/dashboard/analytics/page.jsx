@@ -29,10 +29,11 @@ const CustomerTrends = dynamic(
 
 export default function AnalyticsLayout() {
   const [summaryData, setSummaryData] = useState({});
+  const [filterData, setFilterData] = useState([]);
   const [leftValue, setLeftValue] = useState("Total Orders");
   const [rightValue, setRightValue] = useState("1M");
 
-  console.log(summaryData, "summaryData");
+  console.log(filterData, "filterData");
 
   const leftOptions = ["Total Orders", "Avg Order Value", "Offers redeemed"];
   const rightOptions = ["1W", "1M", "ALL"];
@@ -48,6 +49,19 @@ export default function AnalyticsLayout() {
     };
 
     fetchSummary();
+  }, []);
+
+  useEffect(() => {
+    const fetchFilterData = async () => {
+      try {
+        const response = await clientApi.get("/merchant/orders");
+        setFilterData(response.data);
+      } catch (error) {
+        handleApiError(error);
+      }
+    };
+
+    fetchFilterData();
   }, []);
 
   return (
@@ -100,7 +114,7 @@ export default function AnalyticsLayout() {
         </div>
 
         <div>
-          <AnalyticsSummaryCards />
+          <AnalyticsSummaryCards data={filterData?.summary} />
         </div>
 
         <div className="flex mt-[4rem] gap-[1rem] min-h-[50vh]">

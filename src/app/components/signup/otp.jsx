@@ -64,7 +64,7 @@ const OTPPage = () => {
 
           <p className="pt-[22px] text-[16px] text-[#121613] font-medium">
             Already have an account?{" "}
-            <Link href="/register" className="text-[#36BC69] hover:underline">
+            <Link href="/login" className="text-[#36BC69] hover:underline">
               Go to Login
             </Link>
           </p>

@@ -65,34 +65,15 @@ const RestaurantDetails = ({
   };
 
   const handleCategorySelect = (selectedIds) => {
-    console.log("Selected Id:", selectedIds);
-
-    console.log(
-      "I am category",
-      selectedIds.map((item) => {
-        return {
-          _id: item,
-          catName: categoryData.filter((item) => item._id == item)[0],
-        };
-      })
-    );
-    // Store only the _id array to onboardingData
     setOnboardingData((prev) => ({
       ...prev,
       category: selectedIds.map((item) => {
         return {
           _id: item,
-          catName: categoryData.filter((item) => item._id == item)[0],
         };
       }),
     }));
   };
-
-  const selectedCategoryIds = Array.isArray(onBoardingData?.category)
-    ? onBoardingData.category
-    : [];
-
-  if (!onBoardingData) return null;
 
   return (
     <Form layout="vertical">

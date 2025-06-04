@@ -16,12 +16,14 @@ import { useEffect, useState } from "react";
 import dayjs from "dayjs";
 import clientApi from "@/app/helpers/ClientApi";
 import { handleApiError } from "@/app/helpers/ErrorHandling";
-import { Calendar } from "iconsax-react";
+import { Calendar, Play } from "iconsax-react";
 import SliderWithValueBox from "@/app/ui/Slider";
 import clearCachesByServerAction from "@/app/helpers/RefreshPage";
 
 export default function EditOfferDrawer({ open, onClose, offerId }) {
   const [loading, setLoading] = useState(false);
+  const [editLoading, setEditLoading] = useState(false);
+  const [delLoading, setDelLoading] = useState(false);
   const [formData, setFormData] = useState({});
 
   console.log(formData, "formdata");
@@ -74,7 +76,7 @@ export default function EditOfferDrawer({ open, onClose, offerId }) {
   const deleteOffer = async (id) => {
     console.log(id, "id");
     try {
-      setLoading(true);
+      setDelLoading(true);
       const res = await clientApi.delete(`/offer/offers/${id}`);
       console.log(res, "res");
       message.success(res?.data?.message || "Offer deleted successfully!");
@@ -84,13 +86,13 @@ export default function EditOfferDrawer({ open, onClose, offerId }) {
     } catch (err) {
       console.error("Failed to load offer", err);
     } finally {
-      setLoading(false);
+      setDelLoading(false);
     }
   };
 
   const toggleOffer = async (id) => {
     try {
-      setLoading(true);
+      setEditLoading(true);
       const res = await clientApi.patch(`/offer/toggle/${id}`);
       console.log(res, "res");
       message.success(res?.data?.message);
@@ -99,7 +101,7 @@ export default function EditOfferDrawer({ open, onClose, offerId }) {
     } catch (err) {
       console.error("Failed to load offer", err);
     } finally {
-      setLoading(false);
+      setEditLoading(false);
     }
   };
 
@@ -178,18 +180,38 @@ export default function EditOfferDrawer({ open, onClose, offerId }) {
       closeIcon={<CloseOutlined style={{ fontSize: "16px", color: "#444" }} />}
       extra={
         <div className="flex gap-2 justify-end items-center ">
+          <div>
+            {formData.isActive ? (
+              <Button
+                loading={editLoading}
+                onClick={() => toggleOffer(offerId)}
+                icon={<Pause variant="Bold" size={19} color="#ffbb00" />}
+                style={{
+                  backgroundColor: "#FEF3D6",
+                  color: "#FFBB00",
+                  border: "none",
+                }}
+              >
+                Pause offer
+              </Button>
+            ) : (
+              <Button
+                onClick={() => toggleOffer(offerId)}
+                loading={editLoading}
+                icon={<Play variant="Bold" size={19} color="#ffffff" />}
+                style={{
+                  backgroundColor: "#36BC69",
+                  color: "#ffffff",
+                  border: "none",
+                }}
+              >
+                Resume offer
+              </Button>
+            )}
+          </div>
+
           <Button
-            onClick={() => toggleOffer(offerId)}
-            icon={<Pause variant="Bold" size={19} color="#ffbb00" />}
-            style={{
-              backgroundColor: "#FEF3D6",
-              color: "#FFBB00",
-              border: "none",
-            }}
-          >
-            Pause offer
-          </Button>
-          <Button
+            loading={delLoading}
             onClick={() => deleteOffer(offerId)}
             icon={<Trash variant="Bold" size={19} color="#CC0D0D" />}
             style={{

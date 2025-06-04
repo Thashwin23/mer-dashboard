@@ -11,6 +11,8 @@ import { useRouter } from "next/navigation";
 const SignUpPage = () => {
   const { setSessionId } = useGeneralContext();
   const [phoneNumber, setPhoneNumber] = useState("");
+  const [name, setName] = useState("");
+
   const [isEnabled, setIsEnabled] = useState(false);
   const [loading, setLoading] = useState(false);
   const [form] = Form.useForm();
@@ -30,13 +32,13 @@ const SignUpPage = () => {
       setLoading(true);
       const response = await clientApi.post("/merchant/sendOTP", {
         phone: phoneNumber,
+        name,
       });
       message.success("OTP sent successfully");
       setSessionId(response.data.sessionID);
       router.push("/signup/verify");
     } catch (error) {
       handleApiError(error);
-      router.push("/signup/verify");
     } finally {
       setLoading(false);
     }
@@ -92,6 +94,20 @@ const SignUpPage = () => {
                   maxLength={10}
                   className="h-[3.12rem] w-[26rem] rounded-[12px] !select-none"
                   placeholder="Enter Phone Number"
+                />
+              </Form.Item>
+              <Form.Item
+                label={
+                  <span className="font-medium text-[#121613] text-[16px]">
+                    Restaurant Name
+                  </span>
+                }
+              >
+                <Input
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Enter Restaurant Name"
+                  className="font-medium text-[#858585] text-[16px] border-color-[#e6e6e6] border-1 h-[3.2rem] rounded-xl"
                 />
               </Form.Item>
             </div>

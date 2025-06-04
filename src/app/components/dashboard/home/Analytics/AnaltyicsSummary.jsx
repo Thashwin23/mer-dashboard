@@ -5,7 +5,7 @@ import ChangeIndicator from "@/app/helpers/ChangeIndicators";
 const { Text } = Typography;
 
 const AnalyticsSummaryCards = ({ data }) => {
-  const summary = data?.summaryStats || {};
+  const summary = data || {};
 
   return (
     <div className="flex gap-4 h-[6.25rem] mt-[1rem]">
@@ -20,14 +20,14 @@ const AnalyticsSummaryCards = ({ data }) => {
         <div className="text-[#36BC69] text-[2rem] font-bold m-0">
           $
           {
-            Number(summary.totalOrderValue || 0)
+            Number(summary?.totalOrderValue?.$numberDecimal || 0)
               .toFixed(2)
               .split(".")[0]
           }
           .
           <span className="text-[#73A485] font-medium">
             {
-              Number(summary.totalOrderValue || 0)
+              Number(summary?.totalOrderValue?.$numberDecimal || 0)
                 .toFixed(2)
                 .split(".")[1]
             }

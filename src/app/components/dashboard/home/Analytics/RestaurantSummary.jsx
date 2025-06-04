@@ -42,7 +42,6 @@ const initialStats = [
 3;
 
 export default function RestaurantSummary({ data }) {
-  console.log(data, "data");
   const [stats, setStats] = useState(initialStats);
 
   useEffect(() => {

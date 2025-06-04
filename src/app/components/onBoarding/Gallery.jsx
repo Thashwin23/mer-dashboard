@@ -1,14 +1,14 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { Upload } from "antd";
+import { Upload, message } from "antd";
 import { InboxOutlined } from "@ant-design/icons";
+import { uploadImages } from "@/app/helpers/UploadImages";
 
 const { Dragger } = Upload;
 
 const GalleryUpload = ({ onboardingData, setOnboardingData }) => {
   const [fileList, setFileList] = useState([]);
 
-  // Initialize fileList from onboardingData.images
   useEffect(() => {
     const initialFiles = (onboardingData?.images || []).map((url, index) => ({
       uid: `${index}`,
@@ -20,26 +20,30 @@ const GalleryUpload = ({ onboardingData, setOnboardingData }) => {
     setFileList(initialFiles);
   }, [onboardingData?.images]);
 
-  const handleChange = (info) => {
-    const newFiles = info.fileList.map((file) => {
-      if (file.originFileObj) {
-        return {
-          ...file,
-          preview: URL.createObjectURL(file.originFileObj),
-        };
-      }
-      return file;
-    });
+  const handleChange = async (info) => {
+    const newFiles = info.fileList.filter((file) => file.originFileObj);
+    console.log(newFiles, "newFiles");
 
-    setFileList(newFiles);
+    if (newFiles.length === 0) return;
 
-    const updatedImages = newFiles.map((file) =>
-      file.originFileObj ? URL.createObjectURL(file.originFileObj) : file.url
-    );
+    const filesToUpload = newFiles.map((f) => f.originFileObj);
+    console.log(filesToUpload, "filesToUpload");
+    const uploadedUrls = await uploadImages(filesToUpload);
+
+    const newFileItems = uploadedUrls.map((url, index) => ({
+      uid: `${Date.now()}-${index}`,
+      name: `image-${index}`,
+      status: "done",
+      url,
+      preview: url,
+    }));
+
+    const updatedFileList = [...fileList, ...newFileItems];
+    setFileList(updatedFileList);
 
     setOnboardingData((prev) => ({
       ...prev,
-      images: updatedImages,
+      images: updatedFileList.map((f) => f.url),
     }));
   };
 
@@ -49,7 +53,7 @@ const GalleryUpload = ({ onboardingData, setOnboardingData }) => {
 
     setOnboardingData((prev) => ({
       ...prev,
-      images: updated.map((f) => f.preview || f.url),
+      images: updated.map((f) => f.url),
     }));
   };
 

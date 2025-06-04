@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { Upload, message } from "antd";
 import { InboxOutlined } from "@ant-design/icons";
+import { uploadImages } from "@/app/helpers/UploadImages";
 
 const { Dragger } = Upload;
 
@@ -20,26 +21,30 @@ const MenuUpload = ({ onboardingData, setOnboardingData }) => {
     setFileList(initialFiles);
   }, [onboardingData?.menu]);
 
-  const handleChange = (info) => {
-    const newFiles = info.fileList.map((file) => {
-      if (file.originFileObj && !file.preview) {
-        // Create preview URL only for new local files
-        return {
-          ...file,
-          preview: URL.createObjectURL(file.originFileObj),
-        };
-      }
-      return file;
-    });
-    setFileList(newFiles);
+  const handleChange = async (info) => {
+    const newFiles = info.fileList.filter((file) => file.originFileObj);
+    console.log(newFiles, "newFiles");
 
-    // Update onboardingData.menu with urls or previews
-    const updatedMenu = newFiles.map((file) =>
-      file.originFileObj ? file.preview : file.url
-    );
+    if (newFiles.length === 0) return;
+
+    const filesToUpload = newFiles.map((f) => f.originFileObj);
+    console.log(filesToUpload, "filesToUpload");
+    const uploadedUrls = await uploadImages(filesToUpload);
+
+    const newFileItems = uploadedUrls.map((url, index) => ({
+      uid: `${Date.now()}-${index}`,
+      name: `image-${index}`,
+      status: "done",
+      url,
+      preview: url,
+    }));
+
+    const updatedFileList = [...fileList, ...newFileItems];
+    setFileList(updatedFileList);
+
     setOnboardingData((prev) => ({
       ...prev,
-      menu: updatedMenu,
+      menu: updatedFileList.map((f) => f.url),
     }));
   };
 
@@ -51,30 +56,6 @@ const MenuUpload = ({ onboardingData, setOnboardingData }) => {
       menu: updated.map((f) => f.preview || f.url),
     }));
   };
-
-  // Prepare FormData for submission (call this on form submit)
-  const getFormData = () => {
-    const formData = new FormData();
-
-    fileList.forEach((file, index) => {
-      if (file.originFileObj) {
-        // Append new files as file objects
-        formData.append(
-          "menu[]",
-          file.originFileObj,
-          file.name || `menu-${index}`
-        );
-      } else if (file.url) {
-        // For existing files (URLs), append the URL string or handle separately
-        formData.append("menu[]", file.url);
-      }
-    });
-
-    // Append other onboardingData fields if needed here
-
-    return formData;
-  };
-
   return (
     <div className="space-y-4">
       <Dragger
