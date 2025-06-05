@@ -30,17 +30,6 @@ const TransactionTablePanel = ({ data }) => {
 
   const counters = ["All counters", "Counter 1", "Counter 2", "Counter 3"];
 
-  const counterMenu = {
-    items: counters.map((counter) => ({
-      key: counter,
-      label: counter,
-    })),
-    onClick: ({ key }) => {
-      console.log("Selected counter:", key);
-      // You can add state update logic here
-    },
-  };
-
   return (
     <div className="space-y-4 mt-[2rem]">
       <p level={4} className="font-bold text-[#636363] text-[24px]">

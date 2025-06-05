@@ -52,7 +52,6 @@ const CustomerInteractionPanel = () => {
 
   const handleProceed = async () => {
     if (!amount || isNaN(amount)) return;
-    console.log(amount, offerId, "amount");
 
     setLoading(true);
     try {
@@ -82,7 +81,7 @@ const CustomerInteractionPanel = () => {
       setToPay(parseFloat(amtVal || 0).toFixed(2));
       return;
     }
-    console.log(offer, amtVal);
+
     setCouponId(offer._id);
     setSelectedOffer(offer);
 
@@ -109,7 +108,6 @@ const CustomerInteractionPanel = () => {
   }, [selectedOffer, amount]);
 
   const handleConfirm = async () => {
-    console.log(CouponId, amount, offerId, "response");
     try {
       const response = await clientApi.post(`/offers/accept`, {
         status: CouponId ? "granted" : "noOffer",

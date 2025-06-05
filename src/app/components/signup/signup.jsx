@@ -31,7 +31,6 @@ const SignUpPage = () => {
   };
 
   const onFinish = async (values) => {
-    console.log(values, "values");
     const { phone, name } = values;
     try {
       setLoading(true);

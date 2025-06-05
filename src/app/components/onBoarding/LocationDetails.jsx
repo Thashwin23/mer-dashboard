@@ -96,7 +96,7 @@ const LocationDetails = ({ onBoardingData, setOnboardingData, cityData }) => {
         address,
       }));
     } catch (error) {
-      console.error("Reverse geocoding failed:", error);
+      console.error(error);
     }
   };
 
@@ -121,7 +121,7 @@ const LocationDetails = ({ onBoardingData, setOnboardingData, cityData }) => {
       }
       updateLocation(lat, lng);
     } catch (error) {
-      console.error("Landmark geocoding failed:", error);
+      console.error(error);
     }
   };
 
@@ -168,7 +168,7 @@ const LocationDetails = ({ onBoardingData, setOnboardingData, cityData }) => {
                 }));
               }
             } catch (err) {
-              console.error("City geocoding failed:", err);
+              console.error(err);
             }
           }}
           className="!font-medium !text-[#858585] !text-[16px] h-[3.2rem] rounded-xl"

@@ -26,8 +26,6 @@ export default function EditOfferDrawer({ open, onClose, offerId }) {
   const [delLoading, setDelLoading] = useState(false);
   const [formData, setFormData] = useState({});
 
-  console.log(formData, "formdata");
-
   useEffect(() => {
     if (offerId && open) {
       fetchOfferData(offerId);
@@ -55,7 +53,7 @@ export default function EditOfferDrawer({ open, onClose, offerId }) {
       ...formData,
       timesPerUser: formData.firstTimeCustomerOnly ? 1 : formData.timesPerUser,
     };
-    console.log(updatedFormData, "fffff");
+
     try {
       const response = await clientApi.put(
         `/offer/offers/${offerId}`,
@@ -74,17 +72,15 @@ export default function EditOfferDrawer({ open, onClose, offerId }) {
   };
 
   const deleteOffer = async (id) => {
-    console.log(id, "id");
     try {
       setDelLoading(true);
       const res = await clientApi.delete(`/offer/offers/${id}`);
-      console.log(res, "res");
       message.success(res?.data?.message || "Offer deleted successfully!");
       clearCachesByServerAction("/dashboard/offers");
       onClose();
       setFormData({});
     } catch (err) {
-      console.error("Failed to load offer", err);
+      console.error(err);
     } finally {
       setDelLoading(false);
     }
@@ -94,12 +90,11 @@ export default function EditOfferDrawer({ open, onClose, offerId }) {
     try {
       setEditLoading(true);
       const res = await clientApi.patch(`/offer/toggle/${id}`);
-      console.log(res, "res");
       message.success(res?.data?.message);
       onClose();
       setFormData({});
     } catch (err) {
-      console.error("Failed to load offer", err);
+      console.error(err);
     } finally {
       setEditLoading(false);
     }

@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import clientApi from "@/app/helpers/ClientApi";
 import { handleApiError } from "@/app/helpers/ErrorHandling";
+import getMetricKey from "@/app/components/dashboard/home/Analytics/helper/filterfunction";
 
-// Lazy load client components
+// Lazy load components
 const ChartComponent = dynamic(
   () => import("@/app/components/dashboard/home/Analytics/AnalyticsChart"),
   { ssr: false }
@@ -31,13 +32,18 @@ export default function AnalyticsLayout() {
   const [summaryData, setSummaryData] = useState({});
   const [filterData, setFilterData] = useState([]);
   const [leftValue, setLeftValue] = useState("Total Orders");
-  const [rightValue, setRightValue] = useState("1M");
-
-  console.log(filterData, "filterData");
+  const [rightValue, setRightValue] = useState("1W");
 
   const leftOptions = ["Total Orders", "Avg Order Value", "Offers redeemed"];
   const rightOptions = ["1W", "1M", "ALL"];
 
+  const filterMap = {
+    "1W": "week",
+    "1M": "month",
+    ALL: "all",
+  };
+
+  // 🔁 Fetch summary once
   useEffect(() => {
     const fetchSummary = async () => {
       try {
@@ -51,10 +57,14 @@ export default function AnalyticsLayout() {
     fetchSummary();
   }, []);
 
+  // 🔁 Fetch filterData every time `rightValue` changes
   useEffect(() => {
     const fetchFilterData = async () => {
       try {
-        const response = await clientApi.get("/merchant/orders");
+        const filterKey = filterMap[rightValue];
+        const response = await clientApi.get(
+          `/merchant/orders?filter=${filterKey}`
+        );
         setFilterData(response.data);
       } catch (error) {
         handleApiError(error);
@@ -62,55 +72,35 @@ export default function AnalyticsLayout() {
     };
 
     fetchFilterData();
-  }, []);
+  }, [rightValue]);
 
   return (
     <div className="w-full bg-[#f9f9f9]">
       <div className="w-full max-w-[78rem] mx-auto pt-4">
         <div className="flex justify-between items-center p-2 bg-[#f9f9f9] rounded-md">
-          {/* Left Segment Group */}
+          {/* Left Segment */}
           <Segmented
             options={leftOptions}
             value={leftValue}
             onChange={setLeftValue}
-            block
             size="middle"
-            className="bg-[#f9f9f9] text-sm"
-            renderItem={(label, { checked }) => (
-              <div
-                className={`px-3 py-1 rounded-md text-sm font-medium ${
-                  checked
-                    ? "bg-[#eaf4e7] text-[#36bc69]"
-                    : "bg-[#e6e6e6] text-[#6e6e6e]"
-                }`}
-              >
-                {label}
-              </div>
-            )}
+            className="custom-segment custom-left"
           />
 
-          {/* Right Segment Group */}
           <Segmented
             options={rightOptions}
             value={rightValue}
             onChange={setRightValue}
-            block
             size="middle"
-            className="bg-[#f9f9f9] text-sm"
-            renderItem={(label, { checked }) => (
-              <div
-                className={`px-3 py-1 rounded-full text-sm font-medium ${
-                  checked ? "bg-black text-white" : "bg-transparent text-black"
-                }`}
-              >
-                {label}
-              </div>
-            )}
+            className="custom-segment custom-right"
           />
         </div>
 
-        <div className="border rounded-lg shadow-sm mb-[2rem]">
-          <ChartComponent />
+        <div className="border rounded-lg shadow-sm mb-[2rem] mt-4">
+          <ChartComponent
+            data={filterData?.breakdown}
+            metric={getMetricKey(leftValue)}
+          />
         </div>
 
         <div>

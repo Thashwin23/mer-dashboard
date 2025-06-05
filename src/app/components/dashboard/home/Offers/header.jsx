@@ -1,22 +1,18 @@
 "use client";
-import React, { useState } from "react";
-import { Button, Popconfirm, Switch } from "antd";
-import { Pause, Scanning } from "iconsax-reactjs"; // You can change this icon if needed
-import CreateOfferDrawer from "./CreateOfferDrawer";
 import clientApi from "@/app/helpers/ClientApi";
 import { handleApiError } from "@/app/helpers/ErrorHandling";
+import { Button, Popconfirm } from "antd";
+import { Pause } from "iconsax-reactjs"; // You can change this icon if needed
+import { useState } from "react";
+import CreateOfferDrawer from "./CreateOfferDrawer";
 
 const OffersHeader = ({ data }) => {
-  const [isActive, setIsActive] = useState(true);
   const [open, setOpen] = useState(false);
-  console.log(data, "data");
 
   const pauseAllOffer = async (id) => {
-    console.log(id, "id");
     try {
       setLoading(true);
       const res = await clientApi.patch(`/offer//offer/pauseAll`);
-      console.log(res, "res");
       message.success(res?.data?.message);
     } catch (err) {
       console.error(err);

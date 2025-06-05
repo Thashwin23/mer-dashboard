@@ -18,16 +18,10 @@ const AnalyticsSummaryCards = ({ data }) => {
           <ChangeIndicator change={summary.totalOrderValueChange} />
         </div>
         <div className="text-[#36BC69] text-[2rem] font-bold m-0">
-          $
-          {
-            Number(summary?.totalOrderValue?.$numberDecimal || 0)
-              .toFixed(2)
-              .split(".")[0]
-          }
-          .
+          ${Number(summary?.totalOrderValue).toFixed(2).split(".")[0]}.
           <span className="text-[#73A485] font-medium">
             {
-              Number(summary?.totalOrderValue?.$numberDecimal || 0)
+              Number(summary?.totalOrderValue || 0)
                 .toFixed(2)
                 .split(".")[1]
             }
@@ -70,7 +64,7 @@ const AnalyticsSummaryCards = ({ data }) => {
           <ChangeIndicator change={summary.offersRedeemedChange} />
         </div>
         <div className="text-[#333] text-[2rem] font-bold m-0">
-          {summary.offersRedeemed || 0}
+          {summary.redeemedOffers || 0}
         </div>
       </div>
     </div>

@@ -22,12 +22,11 @@ const GalleryUpload = ({ onboardingData, setOnboardingData }) => {
 
   const handleChange = async (info) => {
     const newFiles = info.fileList.filter((file) => file.originFileObj);
-    console.log(newFiles, "newFiles");
 
     if (newFiles.length === 0) return;
 
     const filesToUpload = newFiles.map((f) => f.originFileObj);
-    console.log(filesToUpload, "filesToUpload");
+
     const uploadedUrls = await uploadImages(filesToUpload);
 
     const newFileItems = uploadedUrls.map((url, index) => ({

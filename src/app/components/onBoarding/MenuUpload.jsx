@@ -24,13 +24,11 @@ const MenuUpload = ({ onboardingData, setOnboardingData }) => {
 
   const handleChange = async (info) => {
     const newFiles = info.fileList.filter((file) => file.originFileObj);
-    console.log(newFiles, "newFiles");
 
     if (newFiles.length === 0) return;
 
     const filesToUpload = newFiles.map((f) => f.originFileObj);
-    console.log(filesToUpload, "filesToUpload");
-    setLoading(true);
+
     const uploadedUrls = await uploadImages(filesToUpload);
     setLoading(false);
     const newFileItems = uploadedUrls.map((url, index) => ({

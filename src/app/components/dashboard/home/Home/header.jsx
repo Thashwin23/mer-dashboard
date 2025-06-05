@@ -7,13 +7,11 @@ import { handleApiError } from "@/app/helpers/ErrorHandling";
 import clientApi from "@/app/helpers/ClientApi";
 
 const CounterStatusCard = ({ data }) => {
-  console.log(data, "data");
   const [isActive, setIsActive] = useState(data?.isActive ?? true);
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
 
   const toggleCounter = async () => {
-    console.log(data?.counterId, "counterId");
     try {
       setLoading(true);
       const res = await clientApi.patch(`dashboard/toggleCounter`, {

@@ -141,3 +141,38 @@ body {
   font-weight: 500 !important;
   color: #858585 !important;
 }
+
+/* styles.css or globals.css */
+
+/* Base segment group */
+.custom-segment .ant-segmented-group {
+  gap: 8px;
+}
+
+/* Left segment styles */
+.custom-left .ant-segmented-item {
+  background-color: #e6e6e6;
+  color: #6e6e6e;
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-weight: 500;
+}
+
+.custom-left .ant-segmented-item-selected {
+  background-color: #eaf4e7 !important;
+  color: #36bc69 !important;
+}
+
+/* Right segment styles */
+.custom-right .ant-segmented-item {
+  background-color: transparent;
+  color: black;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-weight: 500;
+}
+
+.custom-right .ant-segmented-item-selected {
+  background-color: black !important;
+  color: white !important;
+}

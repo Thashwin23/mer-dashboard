@@ -1,9 +1,8 @@
 // utils/uploadImages.js
 "use client";
 
-import { message } from "antd";
-import { handleApiError } from "./ErrorHandling";
 import url from "../api/api";
+import { handleApiError } from "./ErrorHandling";
 
 /**
  * Uploads images to backend and returns uploaded URLs
@@ -19,9 +18,7 @@ export const uploadImages = async (files) => {
       method: "POST",
       body: formData,
     });
-    console.log(res, "res");
     const { urls } = await res.json();
-    console.log(urls, "urls");
     return urls;
   } catch (err) {
     console.error(err);

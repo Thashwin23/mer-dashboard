@@ -35,7 +35,6 @@ const OTPPage = () => {
         otp,
       });
       const { token } = response.data;
-      console.log(response?.data, "response");
       Cookies.set("token", token);
       message.success("Verification successful!");
       setUserId(response?.data?.userId);

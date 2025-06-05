@@ -12,7 +12,7 @@ const RestaurantDetails = ({
 }) => {
   const [categoryOptions, setCategoryOptions] = useState([]);
   const [cuisineOptions, setCuisineOptions] = useState([]);
-  console.log(onBoardingData, "onboardingData");
+
   useEffect(() => {
     setCategoryOptions(categoryData || []);
 

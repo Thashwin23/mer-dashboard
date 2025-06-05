@@ -32,7 +32,6 @@ export default function OnboardingPage() {
 
   const [loading, setLoading] = useState(false);
   const searchParams = useSearchParams();
-  console.log(onboardingData, "onboardingData");
 
   const step = parseInt(searchParams.get("step")) || 1;
 

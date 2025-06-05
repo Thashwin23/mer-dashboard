@@ -45,7 +45,6 @@ export default function CreateOfferDrawer({ open, onClose }) {
     timesRedeemable: 1,
     description: "",
   });
-  console.log(formData, "formData");
 
   const handleCreateOffer = async () => {
     setLoading(true);
@@ -62,7 +61,7 @@ export default function CreateOfferDrawer({ open, onClose }) {
             .filter(Boolean)
         : [],
     };
-    console.log(updatedFormData, "fffff");
+
     try {
       const response = await clientApi.post(
         "/offer/add-offer",
