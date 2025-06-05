@@ -506,7 +506,7 @@ export default function CreateOfferDrawer({ open, onClose }) {
                 placeholder="Enter terms separated by commas"
                 style={{ resize: "none" }}
                 value={formData?.description}
-                onChange={(e) => handleChange("terms", e.target.value)}
+                onChange={(e) => handleChange("description", e.target.value)}
               />
             </Form.Item>
           </Form>

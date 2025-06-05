@@ -15,7 +15,7 @@ export const uploadImages = async (files) => {
   files.forEach((file) => formData.append("files", file));
 
   try {
-    const res = await fetch(`${url}/merchant/upload`, {
+    const res = await fetch(`${url}merchant/upload`, {
       method: "POST",
       body: formData,
     });

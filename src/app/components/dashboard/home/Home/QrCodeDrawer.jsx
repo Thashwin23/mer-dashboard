@@ -1,10 +1,9 @@
 "use client";
 
-import React from "react";
-import { Drawer } from "antd";
 import url from "@/app/api/api";
+import { Drawer } from "antd";
 
-const QRPosterDrawer = ({ open, onClose }) => {
+const QRPosterDrawer = ({ open, onClose, id }) => {
   return (
     <Drawer
       className="overflow-hidden"
@@ -17,7 +16,7 @@ const QRPosterDrawer = ({ open, onClose }) => {
     >
       <img
         className="w-full h-[92vh] object-contain  pb-4"
-        src={`${url}dashboard/qrPosterPdf`}
+        src={`${url}dashboard/qrPosterPdf/${id}`}
         title="QR Poster"
       />
     </Drawer>

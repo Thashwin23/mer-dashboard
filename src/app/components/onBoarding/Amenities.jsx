@@ -2,86 +2,78 @@
 import React, { useState } from "react";
 import { Input } from "antd";
 
-const Amenities = ({ onboardingData, setOnboardingData }) => {
-  // fallback empty arrays if missing
-  const allAmenities = onboardingData?.amenities || [];
-  const selectedAmenities = onboardingData?.selectedAmenities || [];
+const Amenities = ({ onboardingData, setOnboardingData, amenitiesData }) => {
+  const selectedAmenities = onboardingData?.amenities || [];
 
   const [adding, setAdding] = useState(false);
   const [newAmenity, setNewAmenity] = useState("");
 
-  // Toggle select/deselect an amenity
+  // All displayable amenities = predefined ones + added ones
+  const allAmenities = Array.from(
+    new Set([...(amenitiesData || []), ...selectedAmenities])
+  );
+
+  // Toggle select/deselect
   const toggleAmenity = (item) => {
     const isSelected = selectedAmenities.includes(item);
-    const updatedSelected = isSelected
+    const updated = isSelected
       ? selectedAmenities.filter((a) => a !== item)
       : [...selectedAmenities, item];
 
     setOnboardingData((prev) => ({
       ...prev,
-      selectedAmenities: updatedSelected,
+      amenities: updated,
     }));
   };
 
-  // Handle adding a new amenity from input
+  // Add new amenity and select it
   const handleAddAmenity = () => {
     const value = newAmenity.trim();
     if (!value) return;
 
-    // Add to amenities list if not present
-    const updatedAmenities = allAmenities.includes(value)
-      ? allAmenities
-      : [...allAmenities, value];
-
-    // Add to selected amenities if not already selected
-    const updatedSelected = selectedAmenities.includes(value)
+    const updated = selectedAmenities.includes(value)
       ? selectedAmenities
       : [...selectedAmenities, value];
 
     setOnboardingData((prev) => ({
       ...prev,
-      amenities: updatedAmenities,
-      selectedAmenities: updatedSelected,
+      amenities: updated,
     }));
 
-    // Reset input
     setNewAmenity("");
     setAdding(false);
   };
 
   return (
     <div className="flex flex-wrap gap-2">
-      {/* Render existing amenities if any */}
-      {allAmenities.length > 0 &&
-        allAmenities.map((item) => {
-          const selected = selectedAmenities.includes(item);
-          return (
-            <div
-              key={item}
-              className={`px-4 py-1 rounded-xl text-[14px] font-medium cursor-pointer flex items-center gap-2 border ${
-                selected
-                  ? "bg-[#D2F4DD] text-[#28C76F] border-transparent"
-                  : "bg-white text-black border-[#E0E0E0]"
-              }`}
-              onClick={() => toggleAmenity(item)}
-            >
-              {item}
-              {selected && (
-                <span
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    toggleAmenity(item);
-                  }}
-                  className="ml-1 text-[#28C76F] font-bold cursor-pointer"
-                >
-                  ×
-                </span>
-              )}
-            </div>
-          );
-        })}
+      {allAmenities.map((item) => {
+        const selected = selectedAmenities.includes(item);
+        return (
+          <div
+            key={item}
+            className={`px-4 py-1 rounded-xl text-[14px] font-medium cursor-pointer flex items-center gap-2 border ${
+              selected
+                ? "bg-[#D2F4DD] text-[#28C76F] border-transparent"
+                : "bg-white text-black border-[#E0E0E0]"
+            }`}
+            onClick={() => toggleAmenity(item)}
+          >
+            {item}
+            {selected && (
+              <span
+                onClick={(e) => {
+                  e.stopPropagation();
+                  toggleAmenity(item);
+                }}
+                className="ml-1 text-[#28C76F] font-bold cursor-pointer"
+              >
+                ×
+              </span>
+            )}
+          </div>
+        );
+      })}
 
-      {/* Always show the + Add input or button */}
       {adding ? (
         <Input
           autoFocus

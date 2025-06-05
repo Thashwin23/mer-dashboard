@@ -7,6 +7,7 @@ import { uploadImages } from "@/app/helpers/UploadImages";
 const { Dragger } = Upload;
 
 const MenuUpload = ({ onboardingData, setOnboardingData }) => {
+  const [loading, setLoading] = useState(false);
   const [fileList, setFileList] = useState([]);
 
   // Sync fileList with onboardingData.menu on mount or when menu changes
@@ -29,8 +30,9 @@ const MenuUpload = ({ onboardingData, setOnboardingData }) => {
 
     const filesToUpload = newFiles.map((f) => f.originFileObj);
     console.log(filesToUpload, "filesToUpload");
+    setLoading(true);
     const uploadedUrls = await uploadImages(filesToUpload);
-
+    setLoading(false);
     const newFileItems = uploadedUrls.map((url, index) => ({
       uid: `${Date.now()}-${index}`,
       name: `image-${index}`,
@@ -68,7 +70,15 @@ const MenuUpload = ({ onboardingData, setOnboardingData }) => {
         showUploadList={false}
         className="!p-6 !border-dashed !rounded-xl"
       >
-        <div className="text-center text-gray-500">
+        <div
+          className={`text-center ${
+            loading
+              ? " animate-pulse bg-gray-300 cursor-not-allowed text-gray-400"
+              : "text-gray-500"
+          } 
+                     
+`}
+        >
           <InboxOutlined className="text-xl mb-2" />
           <div>
             Drag & drop or <span className="underline">choose a file</span>

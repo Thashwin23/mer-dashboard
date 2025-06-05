@@ -19,6 +19,7 @@ import Step6 from "../components/onBoarding/steps/step6";
 import clientApi from "../helpers/ClientApi";
 import { handleApiError } from "../helpers/ErrorHandling";
 import clearCachesByServerAction from "../helpers/RefreshPage";
+import fetchData from "../helpers/fetchApiInClientSide";
 
 export default function OnboardingPage() {
   const router = useRouter();
@@ -26,65 +27,25 @@ export default function OnboardingPage() {
   const [onboardingData, setOnboardingData] = useState(null);
   const [categoryData, setCategoryData] = useState(null);
   const [cuisinesData, setCuisinesData] = useState(null);
+  const [amenitiesData, setAmenitiesData] = useState(null);
+  const [cityData, setCityData] = useState(null);
+
+  const [loading, setLoading] = useState(false);
   const searchParams = useSearchParams();
   console.log(onboardingData, "onboardingData");
 
   const step = parseInt(searchParams.get("step")) || 1;
 
-  // ✅ Fetch onboarding data from API on mount
   useEffect(() => {
-    const fetchOnboardingData = async () => {
-      try {
-        const response = await clientApi.get("/merchant/onboarding"); // Adjust path if needed
-        setOnboardingData(response.data);
-      } catch (error) {
-        handleApiError(error);
-      }
-    };
-
-    fetchOnboardingData();
-  }, []);
-
-  useEffect(() => {
-    const fetchCategoryData = async () => {
-      try {
-        const response = await clientApi.get("/merchant/categories"); // Adjust path if needed
-        setCategoryData(response.data);
-      } catch (error) {
-        handleApiError(error);
-      }
-    };
-
-    fetchCategoryData();
-  }, []);
-
-  useEffect(() => {
-    const fetchCuisinesData = async () => {
-      try {
-        const response = await clientApi.get("/merchant/cuisines"); // Adjust path if needed
-        setCuisinesData(response.data);
-      } catch (error) {
-        handleApiError(error);
-      }
-    };
-
-    fetchCuisinesData();
-  }, []);
-
-  useEffect(() => {
-    const fetchOnboardingData = async () => {
-      try {
-        const response = await clientApi.get("/merchant/onboarding"); // Adjust path if needed
-        setOnboardingData(response.data);
-      } catch (error) {
-        handleApiError(error);
-      }
-    };
-
-    fetchOnboardingData();
+    fetchData("/merchant/onboarding", setOnboardingData);
+    fetchData("/merchant/categories", setCategoryData);
+    fetchData("/merchant/cuisines", setCuisinesData);
+    fetchData("/merchant/amenities", setAmenitiesData);
+    fetchData("/dashboard/getAllCities", setCityData);
   }, []);
 
   const handleSave = async () => {
+    setLoading(true);
     try {
       const res = await clientApi.put("/merchant/onboarding", onboardingData);
       if (step === 6) {
@@ -94,6 +55,8 @@ export default function OnboardingPage() {
     } catch (error) {
       console.log(error, "rreeee");
       handleApiError(error);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -147,6 +110,7 @@ export default function OnboardingPage() {
           )}
           {step === 2 && (
             <LocationDetails
+              cityData={cityData}
               onBoardingData={onboardingData}
               setOnboardingData={setOnboardingData}
             />
@@ -161,6 +125,7 @@ export default function OnboardingPage() {
             <Amenities
               onboardingData={onboardingData}
               setOnboardingData={setOnboardingData}
+              amenitiesData={amenitiesData?.amenities}
             />
           )}
           {step === 5 && (
@@ -197,6 +162,7 @@ export default function OnboardingPage() {
         </span>
         {step === 6 ? (
           <Button
+            loading={loading}
             type="primary"
             className="h-[2.84rem] w-[9.5rem] rounded-2xl"
             onClick={handleSave}
@@ -205,6 +171,7 @@ export default function OnboardingPage() {
           </Button>
         ) : (
           <Button
+            loading={loading}
             type="primary"
             className="h-[2.84rem] w-[9.5rem] rounded-2xl"
             onClick={handleSaveThenNext}

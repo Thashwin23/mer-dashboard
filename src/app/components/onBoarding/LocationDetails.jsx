@@ -1,17 +1,28 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
-import { Form, Input } from "antd";
+import { Form, Input, Select } from "antd";
 import mbxGeocoding from "@mapbox/mapbox-sdk/services/geocoding";
 
 const MAPBOX_TOKEN =
   "pk.eyJ1IjoiYW1ydXRociIsImEiOiJja241aWc4cWwwNGhlMnZzNmg1MnVjZXc5In0.IPxiyz2hzZXY5RZIWc40nA";
 const geocodingClient = mbxGeocoding({ accessToken: MAPBOX_TOKEN });
 
-const LocationDetails = ({ onBoardingData, setOnboardingData }) => {
+const LocationDetails = ({ onBoardingData, setOnboardingData, cityData }) => {
   const [mapLoaded, setMapLoaded] = useState(false);
   const mapContainerRef = useRef(null);
   const markerRef = useRef(null);
   const mapRef = useRef(null);
+
+  const selectedCity = cityData?.find((c) => c._id === onBoardingData?.city);
+  const cityName = selectedCity?.name || "";
+
+  const isValidLatLong =
+    Array.isArray(onBoardingData?.latLong) &&
+    onBoardingData.latLong.length === 2 &&
+    typeof onBoardingData.latLong[0] === "number" &&
+    typeof onBoardingData.latLong[1] === "number" &&
+    !isNaN(onBoardingData.latLong[0]) &&
+    !isNaN(onBoardingData.latLong[1]);
 
   useEffect(() => {
     if (!window.mapboxgl) {
@@ -31,23 +42,16 @@ const LocationDetails = ({ onBoardingData, setOnboardingData }) => {
   }, []);
 
   useEffect(() => {
-    if (mapLoaded && mapContainerRef.current && window.mapboxgl) {
+    if (
+      mapLoaded &&
+      mapContainerRef.current &&
+      window.mapboxgl &&
+      isValidLatLong
+    ) {
       const mapboxgl = window.mapboxgl;
       mapboxgl.accessToken = MAPBOX_TOKEN;
 
-      const isValidLatLong =
-        Array.isArray(onBoardingData?.latLong) &&
-        onBoardingData.latLong.length === 2 &&
-        typeof onBoardingData.latLong[0] === "number" &&
-        typeof onBoardingData.latLong[1] === "number" &&
-        !isNaN(onBoardingData.latLong[0]) &&
-        !isNaN(onBoardingData.latLong[1]);
-
-      const [lat, lng] = isValidLatLong ? onBoardingData.latLong : [12.9, 77.6];
-
-      if (!isValidLatLong) {
-        setOnboardingData((prev) => ({ ...prev, latLong: [12.9, 77.6] }));
-      }
+      const [lat, lng] = onBoardingData.latLong;
 
       const map = new mapboxgl.Map({
         container: mapContainerRef.current,
@@ -76,15 +80,12 @@ const LocationDetails = ({ onBoardingData, setOnboardingData }) => {
 
       return () => map.remove();
     }
-  }, [mapLoaded]);
+  }, [mapLoaded, isValidLatLong]);
 
   const updateLocation = async (lat, lng) => {
     try {
       const response = await geocodingClient
-        .reverseGeocode({
-          query: [lng, lat],
-          limit: 1,
-        })
+        .reverseGeocode({ query: [lng, lat], limit: 1 })
         .send();
 
       const address = response.body.features[0]?.place_name || "";
@@ -100,25 +101,27 @@ const LocationDetails = ({ onBoardingData, setOnboardingData }) => {
   };
 
   const handleSearch = async (value) => {
+    if (!cityName) return;
+
     try {
+      const query = `${value}, ${cityName}`;
       const response = await geocodingClient
-        .forwardGeocode({
-          query: value,
-          limit: 1,
-        })
+        .forwardGeocode({ query, limit: 1 })
         .send();
-      console.log(response?.body?.features);
       const feature = response.body.features[0];
-      if (feature) {
-        const [lng, lat] = feature.center;
-        if (markerRef.current && mapRef.current) {
-          markerRef.current.setLngLat([lng, lat]);
-          mapRef.current.flyTo({ center: [lng, lat], zoom: 15 });
-        }
-        updateLocation(lat, lng);
+
+      if (!feature || !feature.place_name.includes(cityName)) {
+        return; // Don't render if not in selected city
       }
+
+      const [lng, lat] = feature.center;
+      if (markerRef.current && mapRef.current) {
+        markerRef.current.setLngLat([lng, lat]);
+        mapRef.current.flyTo({ center: [lng, lat], zoom: 15 });
+      }
+      updateLocation(lat, lng);
     } catch (error) {
-      console.error("Geocoding failed:", error);
+      console.error("Landmark geocoding failed:", error);
     }
   };
 
@@ -128,7 +131,62 @@ const LocationDetails = ({ onBoardingData, setOnboardingData }) => {
 
   return (
     <Form layout="vertical">
-      {/* Landmark Search (global) */}
+      {/* City Dropdown */}
+      <Form.Item
+        label={
+          <span className="font-medium text-[#121613] text-[16px]">City</span>
+        }
+      >
+        <Select
+          showSearch
+          placeholder="Select your city"
+          value={onBoardingData?.city || undefined}
+          onChange={async (_id) => {
+            const selected = cityData.find((c) => c._id === _id);
+            if (!selected) return;
+
+            handleChange("city", _id);
+
+            try {
+              const res = await geocodingClient
+                .forwardGeocode({ query: selected.name, limit: 1 })
+                .send();
+
+              const feature = res.body.features[0];
+              if (feature) {
+                const [lng, lat] = feature.center;
+
+                if (markerRef.current && mapRef.current) {
+                  markerRef.current.setLngLat([lng, lat]);
+                  mapRef.current.flyTo({ center: [lng, lat], zoom: 14 });
+                }
+
+                setOnboardingData((prev) => ({
+                  ...prev,
+                  latLong: [lat, lng],
+                  address: feature.place_name || "",
+                }));
+              }
+            } catch (err) {
+              console.error("City geocoding failed:", err);
+            }
+          }}
+          className="!font-medium !text-[#858585] !text-[16px] h-[3.2rem] rounded-xl"
+          optionFilterProp="children"
+        >
+          {cityData?.map((city) => (
+            <Select.Option
+              key={city._id}
+              value={city._id}
+              className="!font-medium !text-[#151515] !text-[14px]"
+            >
+              {city.name}
+            </Select.Option>
+          ))}
+        </Select>
+      </Form.Item>
+
+      {/* Landmark Input */}
       <Form.Item
         label={
           <span className="font-medium text-[#121613] text-[16px]">
@@ -153,11 +211,15 @@ const LocationDetails = ({ onBoardingData, setOnboardingData }) => {
         className="w-full h-48 rounded-xl mb-4"
         style={{ border: "1px solid #e6e6e6" }}
       >
-        {!mapLoaded && (
+        {!mapLoaded ? (
           <div className="flex items-center justify-center h-full text-gray-400">
             Loading map...
           </div>
-        )}
+        ) : !isValidLatLong ? (
+          <div className="flex items-center justify-center h-full text-gray-400">
+            Select a city or enter a landmark to view map
+          </div>
+        ) : null}
       </div>
 
       {/* Precise Address */}

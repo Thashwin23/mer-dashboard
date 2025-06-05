@@ -10,28 +10,33 @@ import { useRouter } from "next/navigation";
 
 const SignUpPage = () => {
   const { setSessionId } = useGeneralContext();
-  const [phoneNumber, setPhoneNumber] = useState("");
-  const [name, setName] = useState("");
-
-  const [isEnabled, setIsEnabled] = useState(false);
-  const [loading, setLoading] = useState(false);
   const [form] = Form.useForm();
+  const [loading, setLoading] = useState(false);
+  const [isEnabled, setIsEnabled] = useState(false);
   const router = useRouter();
 
-  const handleOnChange = (e) => {
-    const value = e.target.value.replace(/\D/g, ""); // remove non-digits
-    if (value.length <= 10) {
-      setPhoneNumber(value);
-      setIsEnabled(value.length === 10);
-      form.setFieldsValue({ phone: value }); // update form value for submission
+  const handlePhoneChange = (e) => {
+    const onlyDigits = e.target.value.replace(/\D/g, "");
+    if (onlyDigits.length <= 10) {
+      form.setFieldsValue({ phone: onlyDigits });
     }
   };
 
-  const onFinish = async () => {
+  const handleFormChange = () => {
+    const { phone, name } = form.getFieldsValue();
+    const hasErrors = form.getFieldsError().some(({ errors }) => errors.length);
+    const isValid =
+      phone?.length === 10 && name?.trim().length > 0 && !hasErrors;
+    setIsEnabled(isValid);
+  };
+
+  const onFinish = async (values) => {
+    console.log(values, "values");
+    const { phone, name } = values;
     try {
       setLoading(true);
       const response = await clientApi.post("/merchant/sendOTP", {
-        phone: phoneNumber,
+        phone,
         name,
       });
       message.success("OTP sent successfully");
@@ -50,7 +55,7 @@ const SignUpPage = () => {
       <div className="w-full bg-white hidden lg:block"></div>
 
       {/* Right login form */}
-      <div className="flex w-[40rem] items-start justify-start pl-[4.625rem] pt-[2.8rem] flex-shrink-0 bg-[#F9F9F9]">
+      <div className=" relative flex w-[40rem] items-start justify-start pl-[4.625rem] pt-[2.8rem] flex-shrink-0 bg-[#F9F9F9]">
         <div className="max-w-[30rem]">
           <div className="w-[18.25rem]">
             <h1 className="text-[24px] text-black font-bold mb-2">
@@ -73,15 +78,19 @@ const SignUpPage = () => {
             form={form}
             onFinish={onFinish}
             className="space-y-4"
-            initialValues={{ phone: "" }}
+            initialValues={{ phone: "", name: "" }}
+            onFieldsChange={handleFormChange}
           >
-            <div className="w-[26rem] mt-[5rem]">
+            <div className="w-[26rem] mt-[5.5rem] ">
               <Form.Item
                 className="text-[#121613] font-medium"
                 label="Phone Number"
                 name="phone"
                 rules={[
-                  { required: true, message: "Phone number is required" },
+                  {
+                    required: true,
+                    message: "Phone number is required",
+                  },
                   {
                     len: 10,
                     message: "Phone number must be exactly 10 digits",
@@ -89,29 +98,43 @@ const SignUpPage = () => {
                 ]}
               >
                 <Input
-                  value={phoneNumber}
-                  onChange={handleOnChange}
+                  onChange={handlePhoneChange}
                   maxLength={10}
                   className="h-[3.12rem] w-[26rem] rounded-[12px] !select-none"
                   placeholder="Enter Phone Number"
                 />
               </Form.Item>
+
               <Form.Item
+                name="name"
                 label={
-                  <span className="font-medium text-[#121613] text-[16px]">
+                  <span className="font-medium text-[#121613]">
                     Restaurant Name
                   </span>
                 }
+                rules={[
+                  {
+                    required: true,
+                    message: "Restaurant name is required",
+                  },
+                  {
+                    pattern: /^[A-Za-z ]+$/,
+                    message: "Only letters and spaces are allowed",
+                  },
+                ]}
               >
                 <Input
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
                   placeholder="Enter Restaurant Name"
-                  className="font-medium text-[#858585] text-[16px] border-color-[#e6e6e6] border-1 h-[3.2rem] rounded-xl"
+                  onChange={(e) => {
+                    const cleaned = e.target.value.replace(/[^A-Za-z ]/g, "");
+                    form.setFieldsValue({ name: cleaned });
+                  }}
+                  className="font-medium  text-[16px] border-color-[#e6e6e6] border-1 h-[3.2rem] rounded-xl"
                 />
               </Form.Item>
             </div>
-            <div className="pt-[14rem]">
+
+            <div className="pt-[14rem] absolute bottom-0 ">
               <Form.Item>
                 <Button
                   type="primary"

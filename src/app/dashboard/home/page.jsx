@@ -13,7 +13,7 @@ export default async function DashboardLayout() {
     const [overviewData] = await Promise.all([
       api.get("dashboard/merchantDetails"),
     ]);
-
+    console.log(overviewData, "overviewData");
     return (
       <>
         <div className="bg-white">

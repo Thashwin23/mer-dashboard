@@ -136,3 +136,8 @@ body {
   background-color: #ffffff !important;
   color: #000000 !important;
 }
+
+.selectionStyle .ant-select-selection-item {
+  font-weight: 500 !important;
+  color: #858585 !important;
+}
