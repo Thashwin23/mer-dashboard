@@ -154,8 +154,9 @@ body {
   background-color: #e6e6e6;
   color: #6e6e6e;
   border-radius: 6px;
-  padding: 4px 12px;
+  padding: 4px;
   font-weight: 500;
+  font-size: 16px;
 }
 
 .custom-left .ant-segmented-item-selected {
@@ -167,12 +168,22 @@ body {
 .custom-right .ant-segmented-item {
   background-color: transparent;
   color: black;
-  border-radius: 999px;
-  padding: 4px 12px;
+  font-weight: 400;
+  border-radius: 5px;
+  padding: 4px 5px;
   font-weight: 500;
 }
 
 .custom-right .ant-segmented-item-selected {
-  background-color: black !important;
+  background-color: #151515 !important;
   color: white !important;
+  font-weight: 400;
+}
+
+.g2-tooltip {
+  border-top: 2px solid #36bc69 !important;
+}
+
+.g2-tooltip-marker {
+  background-color: #36bc69 !important;
 }

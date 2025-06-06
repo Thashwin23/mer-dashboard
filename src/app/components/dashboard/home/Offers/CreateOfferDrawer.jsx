@@ -18,6 +18,7 @@ import clientApi from "@/app/helpers/ClientApi";
 import { handleApiError } from "@/app/helpers/ErrorHandling";
 import { Calendar } from "iconsax-react";
 import SliderWithValueBox from "@/app/ui/Slider";
+import clearCachesByServerAction from "@/app/helpers/RefreshPage";
 
 export default function CreateOfferDrawer({ open, onClose }) {
   const days = ["Mon", "Tue", "Wed", "Thur", "Fri", "Sat", "Sun"];
@@ -69,6 +70,7 @@ export default function CreateOfferDrawer({ open, onClose }) {
       );
       message.success(response?.data?.message);
       // Optionally do something with response
+      clearCachesByServerAction("/dashboard/offers");
       onClose(); // close drawer/modal after success
     } catch (error) {
       console.log(error, "error");

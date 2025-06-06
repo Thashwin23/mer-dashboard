@@ -45,7 +45,7 @@ export default function EditOfferDrawer({ open, onClose, offerId }) {
     }
   };
 
-  const handleCreateOffer = async () => {
+  const handleEditOffer = async () => {
     setLoading(true);
 
     // Prepare final data (adjust keys/naming as per your form)
@@ -92,7 +92,7 @@ export default function EditOfferDrawer({ open, onClose, offerId }) {
       const res = await clientApi.patch(`/offer/toggle/${id}`);
       message.success(res?.data?.message);
       onClose();
-      setFormData({});
+      clearCachesByServerAction("/dashboard/offers");
     } catch (err) {
       console.error(err);
     } finally {
@@ -576,7 +576,7 @@ export default function EditOfferDrawer({ open, onClose, offerId }) {
           </Button>
           <Button
             className="!bg-[#151515] !text-white !h-[2.5rem] !rounded-lg !font-medium"
-            onClick={handleCreateOffer}
+            onClick={handleEditOffer}
           >
             Update
           </Button>

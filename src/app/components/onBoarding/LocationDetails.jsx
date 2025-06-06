@@ -94,6 +94,7 @@ const LocationDetails = ({ onBoardingData, setOnboardingData, cityData }) => {
         ...prev,
         latLong: [lat, lng],
         address,
+        city: "",
       }));
     } catch (error) {
       console.error(error);

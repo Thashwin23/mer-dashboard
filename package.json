@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@ant-design/charts": "^2.3.0",
+    "@ant-design/plots": "^2.4.0",
     "@mapbox/mapbox-gl-geocoder": "^5.0.3",
     "@mapbox/mapbox-sdk": "^0.16.1",
     "antd": "^5.25.1",
@@ -22,7 +23,8 @@
     "next": "14.2.27",
     "react": "^18",
     "react-dom": "^18",
-    "react-loading": "^2.0.3"
+    "react-loading": "^2.0.3",
+    "recharts": "^2.15.3"
   },
   "devDependencies": {
     "postcss": "^8",

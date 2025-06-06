@@ -79,6 +79,7 @@ export default function OnboardingPage() {
       clearCachesByServerAction("/onboarding");
     });
   };
+  console.log("onboardingData", onboardingData);
 
   return (
     <div className="flex w-[70rem] h-[38rem] bg-[#fff] rounded-2xl shadow-sm p-2 relative">

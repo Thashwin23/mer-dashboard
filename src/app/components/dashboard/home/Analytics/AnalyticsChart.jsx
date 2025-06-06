@@ -1,70 +1,101 @@
 "use client";
-import { Line } from "@ant-design/plots";
+import React from "react";
+import {
+  AreaChart,
+  Area,
+  Line,
+  XAxis,
+  YAxis,
+  Tooltip,
+  ResponsiveContainer,
+} from "recharts";
+import Data from "@/app/helpers/dummyData";
 
-export default function ChartComponent({ data, metric = "totalOrderValue" }) {
-  const chartData = data?.map((item) => ({
-    date: item.date,
-    value: item[metric] || 0,
-  }));
+export default function ChartComponent({
+  data = [],
+  metric = "totalOrderValue",
+}) {
+  const chartData =
+    Data?.map((item) => ({
+      date: item.date,
+      value: typeof item[metric] === "number" ? item[metric] : 0,
+    })) || [];
 
-  const config = {
-    data: chartData,
-    xField: "date",
-    yField: "value",
-    smooth: true,
-    color: "#C2F3C9",
-    lineStyle: {
-      stroke: "#C2F3C9",
-      lineWidth: 3,
-      shadowColor: "#B5EBC0",
-      shadowBlur: 8,
-      shadowOffsetY: 4,
-    },
-    area: {
-      style: {
-        fill: "l(90) 0:#C2F3C9 1:#F9F9F9",
-        fillOpacity: 1,
-      },
-    },
-    point: {
-      size: 4,
-      shape: "circle",
-      style: {
-        fill: "#ffffff",
-        stroke: "#2ECE7E",
-        lineWidth: 2,
-      },
-    },
-    tooltip: {
-      showMarkers: true,
-      customContent: (title, items = []) => {
-        const item = items[0];
-        const value = item?.value;
+  return (
+    <ResponsiveContainer width="100%" height={250}>
+      <AreaChart
+        data={chartData}
+        margin={{ top: 20, right: 10, bottom: 10, left: 10 }}
+        padding={{ left: 10, right: 10 }}
+      >
+        <defs>
+          <linearGradient id="colorGradient" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="30%" stopColor="#9AEEA6" stopOpacity={1} />
+            <stop offset="90%" stopColor="#ffffff" stopOpacity={0.8} />
+          </linearGradient>
+        </defs>
 
-        return `
-      <div class="p-2">
-        <div class="text-xs text-[#333]">${title}</div>
-        <div class="font-bold text-sm">
-          ₹${typeof value === "number" ? value.toFixed(2) : "N/A"}
-        </div>
-      </div>
-    `;
-      },
-    },
+        <XAxis
+          dataKey="date"
+          stroke="#8c8c8c"
+          tickLine={false}
+          axisLine={false}
+          padding={{ right: 30 }}
+          tick={{ fontSize: 12, fill: "#818181" }}
+        />
 
-    xAxis: {
-      label: {
-        style: {
-          fill: "#8c8c8c",
-        },
-      },
-      line: null,
-      tickLine: null,
-    },
-    yAxis: false,
-    height: 250,
-    padding: [20, 20, 40, 20],
-  };
+        <YAxis hide />
 
-  return <Line {...config} />;
+        <Area
+          type="monotone"
+          dataKey="value"
+          stroke="#9AEEA6"
+          fill="url(#colorGradient)"
+          strokeWidth={2}
+          isAnimationActive={true} // Enable animation here
+          animationDuration={800} // Duration in ms, adjust as needed
+          animationEasing="ease-in-out"
+        />
+
+        <Line
+          type="monotone"
+          dataKey="value"
+          dot={{
+            r: 6,
+            fill: "#36BC69",
+            stroke: "#ffffff",
+            strokeWidth: 1,
+          }}
+          isAnimationActive={true} // Enable animation here
+          animationDuration={800}
+          animationEasing="ease-in-out"
+        />
+
+        <Tooltip
+          cursor={{ stroke: "#9AEEA6", strokeWidth: 1 }}
+          content={({ active, payload, label }) => {
+            if (active && payload && payload.length) {
+              return (
+                <div
+                  style={{
+                    backgroundColor: "#fff",
+                    border: "1px solid #e0e0e0",
+                    borderRadius: "8px",
+                    padding: "8px 12px",
+                    boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
+                  }}
+                >
+                  <div style={{ fontSize: 12, color: "#888" }}>{label}</div>
+                  <div style={{ fontWeight: "bold", color: "#000" }}>
+                    ${payload[0].value?.toFixed(2)}
+                  </div>
+                </div>
+              );
+            }
+            return null;
+          }}
+        />
+      </AreaChart>
+    </ResponsiveContainer>
+  );
 }
