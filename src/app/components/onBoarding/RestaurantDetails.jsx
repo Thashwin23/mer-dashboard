@@ -12,6 +12,7 @@ const RestaurantDetails = ({
 }) => {
   const [categoryOptions, setCategoryOptions] = useState([]);
   const [cuisineOptions, setCuisineOptions] = useState([]);
+  console.log("onBoardingData", onBoardingData);
 
   useEffect(() => {
     setCategoryOptions(categoryData || []);
@@ -32,11 +33,13 @@ const RestaurantDetails = ({
         cuisines: [],
       }));
     }
-
-    if (!Array.isArray(onBoardingData?.category)) {
+    if (
+      !onBoardingData?.category ||
+      typeof onBoardingData?.category !== "object"
+    ) {
       setOnboardingData((prev) => ({
         ...prev,
-        category: [],
+        category: null,
       }));
     }
   }, [categoryData, cuisinesData]);
@@ -63,15 +66,15 @@ const RestaurantDetails = ({
       cuisines: updatedCuisines,
     }));
   };
-
-  const handleCategorySelect = (selectedIds) => {
+  const handleCategorySelect = (selectedId) => {
+    const selectedCategory = categoryOptions.find(
+      (cat) => cat._id === selectedId
+    );
     setOnboardingData((prev) => ({
       ...prev,
-      category: selectedIds.map((item) => {
-        return {
-          _id: item,
-        };
-      }),
+      category: selectedCategory
+        ? [selectedCategory]
+        : [{ _id: selectedId, catName: "" }],
     }));
   };
 
@@ -116,13 +119,13 @@ const RestaurantDetails = ({
         }
       >
         <Select
-          mode="multiple"
           showSearch
           optionFilterProp="children"
-          value={onBoardingData?.category?.map((item) => item._id)}
+          value={onBoardingData?.category?.[0]?._id}
           onChange={handleCategorySelect}
-          placeholder="Multi-select Dropdown"
-          className="font-medium text-[#858585] h-[3.2rem] text-[16px]"
+          placeholder="Select Category"
+          className="!font-medium text-[#858585] h-[3.2rem] text-[16px]"
+          labelInValue={false}
         >
           {(categoryOptions || []).map((cat) => (
             <Option

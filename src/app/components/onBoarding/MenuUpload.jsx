@@ -1,8 +1,8 @@
 "use client";
-import React, { useEffect, useState } from "react";
-import { Upload, message } from "antd";
-import { InboxOutlined } from "@ant-design/icons";
 import { uploadImages } from "@/app/helpers/UploadImages";
+import { Upload } from "antd";
+import { DirectInbox } from "iconsax-react";
+import { useEffect, useState } from "react";
 
 const { Dragger } = Upload;
 
@@ -28,7 +28,7 @@ const MenuUpload = ({ onboardingData, setOnboardingData }) => {
     if (newFiles.length === 0) return;
 
     const filesToUpload = newFiles.map((f) => f.originFileObj);
-
+    setLoading(true);
     const uploadedUrls = await uploadImages(filesToUpload);
     setLoading(false);
     const newFileItems = uploadedUrls.map((url, index) => ({
@@ -66,18 +66,16 @@ const MenuUpload = ({ onboardingData, setOnboardingData }) => {
         onChange={handleChange}
         onRemove={handleRemove}
         showUploadList={false}
-        className="!p-6 !border-dashed !rounded-xl"
+        className="!p-0 !border-dashed !rounded-xl !overflow-hidden"
       >
         <div
-          className={`text-center ${
+          className={` w-full h-full text-center flex justify-center items-center flex-col p-6  ${
             loading
               ? " animate-pulse bg-gray-300 cursor-not-allowed text-gray-400"
               : "text-gray-500"
-          } 
-                     
-`}
+          }`}
         >
-          <InboxOutlined className="text-xl mb-2" />
+          <DirectInbox size={30} className=" flex-shrink-0" />
           <div>
             Drag & drop or <span className="underline">choose a file</span>
           </div>

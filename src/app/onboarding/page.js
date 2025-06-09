@@ -44,13 +44,18 @@ export default function OnboardingPage() {
   }, []);
 
   const handleSave = async () => {
+    const payload = {
+      ...onboardingData,
+      category: onboardingData?.category?.map((cat) => cat._id),
+    };
     setLoading(true);
+    console.log("payload", payload);
     try {
-      const res = await clientApi.put("/merchant/onboarding", onboardingData);
+      const res = await clientApi.put("/merchant/onboarding", payload);
       if (step === 6) {
         message.success(res?.data?.message);
+        router.push("/dashboard/home");
       }
-      router.push("/dashboard/home");
     } catch (error) {
       console.log(error, "rreeee");
       handleApiError(error);
@@ -79,7 +84,6 @@ export default function OnboardingPage() {
       clearCachesByServerAction("/onboarding");
     });
   };
-  console.log("onboardingData", onboardingData);
 
   return (
     <div className="flex w-[70rem] h-[38rem] bg-[#fff] rounded-2xl shadow-sm p-2 relative">

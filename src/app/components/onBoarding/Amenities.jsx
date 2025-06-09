@@ -51,7 +51,7 @@ const Amenities = ({ onboardingData, setOnboardingData, amenitiesData }) => {
         return (
           <div
             key={item}
-            className={`px-4 py-1 rounded-xl text-[14px] font-medium cursor-pointer flex items-center gap-2 border ${
+            className={`px-3 py-2 rounded-lg text-[14px] font-medium cursor-pointer flex items-center gap-2 border ${
               selected
                 ? "bg-[#D2F4DD] text-[#28C76F] border-transparent"
                 : "bg-white text-black border-[#E0E0E0]"
@@ -82,7 +82,7 @@ const Amenities = ({ onboardingData, setOnboardingData, amenitiesData }) => {
           onPressEnter={handleAddAmenity}
           onBlur={() => setAdding(false)}
           placeholder="Enter amenity"
-          className="w-[140px] h-[32px] text-[14px] font-medium rounded-xl"
+          className="w-[140px] h-[2.4rem] text-[14px] font-medium rounded-lg"
         />
       ) : (
         <div
@@ -93,6 +93,7 @@ const Amenities = ({ onboardingData, setOnboardingData, amenitiesData }) => {
             minHeight: "32px",
             display: "flex",
             alignItems: "center",
+            borderRadius: "8px",
             justifyContent: "center",
           }}
         >

@@ -8,6 +8,7 @@ const MAPBOX_TOKEN =
 const geocodingClient = mbxGeocoding({ accessToken: MAPBOX_TOKEN });
 
 const LocationDetails = ({ onBoardingData, setOnboardingData, cityData }) => {
+  console.log(onBoardingData, "onBoardingData");
   const [mapLoaded, setMapLoaded] = useState(false);
   const mapContainerRef = useRef(null);
   const markerRef = useRef(null);
@@ -141,7 +142,7 @@ const LocationDetails = ({ onBoardingData, setOnboardingData, cityData }) => {
         <Select
           showSearch
           placeholder="Select your city"
-          value={onBoardingData?.city || undefined}
+          value={onBoardingData?.city?.name || undefined}
           onChange={async (_id) => {
             const selected = cityData.find((c) => c._id === _id);
             if (!selected) return;

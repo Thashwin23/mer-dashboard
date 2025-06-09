@@ -11,7 +11,7 @@ export default async function CreateOfferLayout() {
 
     return (
       <>
-        <div className="bg-[#f9f9f9] w-full min-h-[100vh]">
+        <div id className="bg-[#f9f9f9] w-full min-h-[100vh]">
           <OffersHeader data={offerData?.data} />
           <div>
             <OfferCard data={offerData?.data} />

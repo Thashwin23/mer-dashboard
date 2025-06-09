@@ -187,3 +187,20 @@ body {
 .g2-tooltip-marker {
   background-color: #36bc69 !important;
 }
+
+/* Hide scrollbar but allow scrolling */
+.hide-scrollbar {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, and Opera */
+}
+
+/* Antd Upload drag and drop area  */
+.ant-upload.ant-upload-btn {
+  padding: 0px !important;
+  overflow: hidden !important;
+  height: 8rem !important;
+}
