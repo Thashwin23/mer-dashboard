@@ -104,7 +104,10 @@ export default function AnalyticsLayout() {
         </div>
 
         <div>
-          <AnalyticsSummaryCards data={filterData?.summary} />
+          <AnalyticsSummaryCards
+            data={filterData?.summary}
+            change={filterData?.summaryChange}
+          />
         </div>
 
         <div className="flex mt-[4rem] gap-[1rem] items-stretch">

@@ -36,7 +36,7 @@ export default function SettingsLayout({ children }) {
       </div>
 
       {/* Content */}
-      <div className="max-w-4xl mx-auto">{children}</div>
+      <div>{children}</div>
     </div>
   );
 }

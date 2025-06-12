@@ -4,9 +4,7 @@ import ChangeIndicator from "@/app/helpers/ChangeIndicators";
 
 const { Text } = Typography;
 
-const AnalyticsSummaryCards = ({ data }) => {
-  const summary = data || {};
-
+const AnalyticsSummaryCards = ({ data, change }) => {
   return (
     <div className="flex gap-4 h-[6.25rem] mt-[1rem]">
       {/* Total Orders */}
@@ -15,13 +13,13 @@ const AnalyticsSummaryCards = ({ data }) => {
           <Text className="text-gray-600 font-medium text-[1rem]">
             Total Orders
           </Text>
-          <ChangeIndicator change={summary.totalOrderValueChange} />
+          <ChangeIndicator change={change?.totalOrderValue} />
         </div>
         <div className="text-[#36BC69] text-[2rem] font-bold m-0">
-          ${Number(summary?.totalOrderValue).toFixed(2).split(".")[0]}.
+          ${Number(data?.totalOrderValue).toFixed(2).split(".")[0]}.
           <span className="text-[#73A485] font-medium">
             {
-              Number(summary?.totalOrderValue || 0)
+              Number(data?.totalOrderValue || 0)
                 .toFixed(2)
                 .split(".")[1]
             }
@@ -35,19 +33,19 @@ const AnalyticsSummaryCards = ({ data }) => {
           <Text className="text-gray-600 font-medium text-[1rem]">
             Avg Order Value
           </Text>
-          <ChangeIndicator change={summary.avgOrderValueChange} />
+          <ChangeIndicator change={change?.avgOrderValue} />
         </div>
         <div className="text-[#333] text-[2rem] font-bold m-0">
           $
           {
-            Number(summary.avgOrderValue || 0)
+            Number(data?.avgOrderValue || 0)
               .toFixed(2)
               .split(".")[0]
           }
           .
           <span className="text-[#8f8f8f] font-medium">
             {
-              Number(summary.avgOrderValue || 0)
+              Number(data?.avgOrderValue || 0)
                 .toFixed(2)
                 .split(".")[1]
             }
@@ -61,10 +59,10 @@ const AnalyticsSummaryCards = ({ data }) => {
           <Text className="text-gray-600 font-medium text-[1rem]">
             Offers Redeemed
           </Text>
-          <ChangeIndicator change={summary.offersRedeemedChange} />
+          <ChangeIndicator change={change?.redeemedOffers} />
         </div>
         <div className="text-[#333] text-[2rem] font-bold m-0">
-          {summary.redeemedOffers || 0}
+          {data?.redeemedOffers || 0}
         </div>
       </div>
     </div>

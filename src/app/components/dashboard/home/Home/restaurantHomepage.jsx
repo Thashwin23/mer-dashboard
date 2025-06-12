@@ -42,9 +42,7 @@ const TransactionTablePanel = ({ data }) => {
             <Text className="text-gray-600 font-medium text-[1rem]">
               Total Orders
             </Text>
-            <ChangeIndicator
-              change={data?.summaryStats?.totalOrderValueChange}
-            />
+            <ChangeIndicator change={data?.summaryChanges?.totalOrderValue} />
           </div>
           <div className="text-[#36BC69] text-[2rem] font-bold m-0">
             {
@@ -69,7 +67,7 @@ const TransactionTablePanel = ({ data }) => {
             <Text className="text-gray-600 font-medium text-[1rem]">
               Avg Order Value
             </Text>
-            <ChangeIndicator change={data?.summaryStats?.avgOrderValueChange} />
+            <ChangeIndicator change={data?.summaryChanges?.avgOrderValue} />
           </div>
           <div className="text-[#36BC69] text-[2rem] font-bold m-0">
             {
@@ -94,16 +92,14 @@ const TransactionTablePanel = ({ data }) => {
             <Text className="text-gray-600 font-medium text-[1rem]">
               Offers Redeemed
             </Text>
-            <ChangeIndicator
-              change={data?.summaryStats?.offersRedeemedChange}
-            />
+            <ChangeIndicator change={data?.summaryChanges?.offersRedeemed} />
           </div>
           <div className="text-[#333] text-[2rem] font-bold m-0">
             {data?.summaryStats?.offersRedeemed}
           </div>
         </div>
 
-        <div className="flex flex-col items-start p-3 px-[1rem] bg-[#f3f3f3] w-[20rem] rounded-[1rem] shadow-sm">
+        {/* <div className="flex flex-col items-start p-3 px-[1rem] bg-[#f3f3f3] w-[20rem] rounded-[1rem] shadow-sm">
           <div className="w-full flex justify-between items-start">
             <Text className="text-gray-600 font-medium text-[1rem]">
               Avg Order Value
@@ -125,7 +121,7 @@ const TransactionTablePanel = ({ data }) => {
               }
             </span>
           </div>
-        </div>
+        </div> */}
       </div>
 
       <OngoingOffers data={data?.ongoingOffers} />

@@ -63,12 +63,12 @@ const OngoingOffers = ({ data }) => {
                     </span>
                   </p>
                 </div>
-                {item.description?.length > 0 ? (
+                {data.description?.length > 0 ? (
                   <div className="text-[14px] text-[#5a5a5a] font-normal line-clamp-2">
-                    {item.description.map((line, index) => (
+                    {data.description.map((line, index) => (
                       <span key={index}>
                         {line}
-                        {index < item.description.length - 1 && " "}
+                        {index < data.description.length - 1 && " "}
                       </span>
                     ))}
                   </div>

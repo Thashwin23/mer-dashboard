@@ -7,6 +7,7 @@ import { Form, Input, Button, message } from "antd";
 import Cookies from "js-cookie";
 import clientApi from "@/app/helpers/ClientApi";
 import { handleApiError } from "@/app/helpers/ErrorHandling";
+import clearCachesByServerAction from "@/app/helpers/RefreshPage";
 
 const LoginPage = () => {
   const [form] = Form.useForm();
@@ -40,12 +41,14 @@ const LoginPage = () => {
         phone: phone,
         password,
       });
+      console.log("res", res);
       const { token, isOnboardingDone } = res.data;
 
       Cookies.set("token", token);
       message.success("Login successful!");
       if (isOnboardingDone) {
-        router.push("/onboarding");
+        router.push("/dashboard/home");
+        clearCachesByServerAction("/dashboard/home");
       } else {
         router.push("/onboarding");
       }
