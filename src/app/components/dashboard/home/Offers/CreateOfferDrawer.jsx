@@ -57,9 +57,9 @@ export default function CreateOfferDrawer({ open, onClose }) {
       timesPerUser: formData.firstTimeCustomerOnly ? 1 : formData.timesPerUser,
       description: formData.description
         ? formData.description
-            .split(/\r?\n/)
-            .map((t) => t.trim())
-            .filter(Boolean)
+            .split(",") // split at commas
+            .map((t) => t.trim()) // trim whitespace
+            .filter(Boolean) // remove empty strings
         : [],
     };
 

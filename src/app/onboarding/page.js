@@ -47,6 +47,7 @@ export default function OnboardingPage() {
     const payload = {
       ...onboardingData,
       category: onboardingData?.category?.map((cat) => cat._id),
+      city: onboardingData?.city?.cityId,
     };
     setLoading(true);
     console.log("payload", payload);
@@ -78,11 +79,10 @@ export default function OnboardingPage() {
     if (step > 1) updateStep(step - 1);
   };
 
-  const handleSaveThenNext = () => {
-    handleSave().then(() => {
-      handleNext();
-      clearCachesByServerAction("/onboarding");
-    });
+  const handleSaveThenNext = async () => {
+    await handleSave();
+    handleNext();
+    clearCachesByServerAction("/onboarding");
   };
 
   return (

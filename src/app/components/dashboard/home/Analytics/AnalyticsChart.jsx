@@ -11,12 +11,10 @@ import {
 } from "recharts";
 import Data from "@/app/helpers/dummyData";
 
-export default function ChartComponent({
-  data = [],
-  metric = "totalOrderValue",
-}) {
+export default function ChartComponent({ data, metric = "totalOrderValue" }) {
+  console.log(metric, "metric");
   const chartData =
-    Data?.map((item) => ({
+    data?.map((item) => ({
       date: item.date,
       value: typeof item[metric] === "number" ? item[metric] : 0,
     })) || [];
@@ -25,8 +23,7 @@ export default function ChartComponent({
     <ResponsiveContainer width="100%" height={250}>
       <AreaChart
         data={chartData}
-        margin={{ top: 20, right: 10, bottom: 10, left: 10 }}
-        padding={{ left: 10, right: 10 }}
+        margin={{ top: 20, right: 20, bottom: 10, left: 15 }}
       >
         <defs>
           <linearGradient id="colorGradient" x1="0" y1="0" x2="0" y2="1">
@@ -40,8 +37,9 @@ export default function ChartComponent({
           stroke="#8c8c8c"
           tickLine={false}
           axisLine={false}
-          padding={{ right: 30 }}
           tick={{ fontSize: 12, fill: "#818181" }}
+          padding={{ left: 20, right: 15 }}
+          scale="point" // ✅ Ensures first and last tick are visible
         />
 
         <YAxis hide />
@@ -52,8 +50,8 @@ export default function ChartComponent({
           stroke="#9AEEA6"
           fill="url(#colorGradient)"
           strokeWidth={2}
-          isAnimationActive={true} // Enable animation here
-          animationDuration={800} // Duration in ms, adjust as needed
+          isAnimationActive={true}
+          animationDuration={800}
           animationEasing="ease-in-out"
         />
 
@@ -66,7 +64,7 @@ export default function ChartComponent({
             stroke: "#ffffff",
             strokeWidth: 1,
           }}
-          isAnimationActive={true} // Enable animation here
+          isAnimationActive={true}
           animationDuration={800}
           animationEasing="ease-in-out"
         />
@@ -87,7 +85,9 @@ export default function ChartComponent({
                 >
                   <div style={{ fontSize: 12, color: "#888" }}>{label}</div>
                   <div style={{ fontWeight: "bold", color: "#000" }}>
-                    ${payload[0].value?.toFixed(2)}
+                    {metric === "redeemedOffers"
+                      ? payload[0].value
+                      : `$${payload[0].value?.toFixed(2)}`}
                   </div>
                 </div>
               );

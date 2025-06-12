@@ -107,25 +107,29 @@ export default function AnalyticsLayout() {
           <AnalyticsSummaryCards data={filterData?.summary} />
         </div>
 
-        <div className="flex mt-[4rem] gap-[1rem] min-h-[50vh]">
-          <div className="w-[50%]">
-            <div className="text-[#636363] text-[24px] font-bold mb-[1rem]">
-              Restaurant summary
+        <div className="flex mt-[4rem] gap-[1rem] items-stretch">
+          {/* LEFT COLUMN */}
+          <div className="w-1/2 flex flex-col gap-[2rem]">
+            <div>
+              <div className="text-[#636363] text-[24px] font-bold mb-[1rem]">
+                Restaurant summary
+              </div>
+              <RestaurantSummary data={summaryData?.restaurantSummary} />
             </div>
-            <RestaurantSummary data={summaryData?.restaurantSummary} />
-
-            <div className="mt-[4rem]">
+            <div>
               <div className="text-[#636363] text-[24px] font-bold mb-[1rem]">
                 Customer trends
               </div>
               <CustomerTrends data={summaryData?.trends} />
             </div>
           </div>
-          <div className="w-[50%]">
+
+          {/* RIGHT COLUMN */}
+          <div className="w-1/2 flex flex-col">
             <div className="text-[#636363] text-[24px] font-bold mb-[1rem]">
               Active offers summary
             </div>
-            <div className="rounded-lg shadow-sm analytics-table">
+            <div className="flex-grow h-full rounded-lg shadow-sm analytics-table">
               <AnalyticsTableSection data={summaryData?.activeOffers} />
             </div>
           </div>

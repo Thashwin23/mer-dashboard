@@ -101,22 +101,6 @@ const GalleryUpload = ({ onboardingData, setOnboardingData }) => {
             >
               −
             </button>
-            <div className="absolute bottom-1 right-1 bg-white rounded-full w-5 h-5 flex items-center justify-center border">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="w-3 h-3 text-gray-500"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M15.232 5.232l3.536 3.536M9 13h3l9-9a2.121 2.121 0 00-3-3l-9 9v3z"
-                />
-              </svg>
-            </div>
           </div>
         ))}
       </div>

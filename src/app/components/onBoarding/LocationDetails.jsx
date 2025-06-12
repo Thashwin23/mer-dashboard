@@ -14,7 +14,9 @@ const LocationDetails = ({ onBoardingData, setOnboardingData, cityData }) => {
   const markerRef = useRef(null);
   const mapRef = useRef(null);
 
-  const selectedCity = cityData?.find((c) => c._id === onBoardingData?.city);
+  const selectedCity = cityData?.find(
+    (c) => c._id === onBoardingData?.city?.cityId
+  );
   const cityName = selectedCity?.name || "";
 
   const isValidLatLong =
@@ -43,16 +45,34 @@ const LocationDetails = ({ onBoardingData, setOnboardingData, cityData }) => {
   }, []);
 
   useEffect(() => {
-    if (
-      mapLoaded &&
-      mapContainerRef.current &&
-      window.mapboxgl &&
-      isValidLatLong
-    ) {
+    const initializeMap = async () => {
+      if (!mapLoaded || !mapContainerRef.current || !window.mapboxgl) return;
       const mapboxgl = window.mapboxgl;
       mapboxgl.accessToken = MAPBOX_TOKEN;
 
-      const [lat, lng] = onBoardingData.latLong;
+      let lat = 19.076;
+      let lng = 72.8777; // Default to Mumbai
+
+      if (isValidLatLong) {
+        [lat, lng] = onBoardingData.latLong;
+      } else if (cityName) {
+        try {
+          const res = await geocodingClient
+            .forwardGeocode({ query: cityName, limit: 1 })
+            .send();
+          const feature = res.body.features[0];
+          if (feature) {
+            [lng, lat] = feature.center;
+            setOnboardingData((prev) => ({
+              ...prev,
+              latLong: [lat, lng],
+              address: feature.place_name || prev.address,
+            }));
+          }
+        } catch (err) {
+          console.error("Failed to fetch city location:", err);
+        }
+      }
 
       const map = new mapboxgl.Map({
         container: mapContainerRef.current,
@@ -78,10 +98,17 @@ const LocationDetails = ({ onBoardingData, setOnboardingData, cityData }) => {
         marker.setLngLat(e.lngLat);
         updateLocation(e.lngLat.lat, e.lngLat.lng);
       });
+    };
 
-      return () => map.remove();
-    }
-  }, [mapLoaded, isValidLatLong]);
+    initializeMap();
+
+    return () => {
+      if (mapRef.current) {
+        mapRef.current.remove();
+        mapRef.current = null;
+      }
+    };
+  }, [mapLoaded, isValidLatLong, cityName]);
 
   const updateLocation = async (lat, lng) => {
     try {
@@ -95,7 +122,7 @@ const LocationDetails = ({ onBoardingData, setOnboardingData, cityData }) => {
         ...prev,
         latLong: [lat, lng],
         address,
-        city: "",
+        city: prev.city,
       }));
     } catch (error) {
       console.error(error);
@@ -113,7 +140,7 @@ const LocationDetails = ({ onBoardingData, setOnboardingData, cityData }) => {
       const feature = response.body.features[0];
 
       if (!feature || !feature.place_name.includes(cityName)) {
-        return; // Don't render if not in selected city
+        return;
       }
 
       const [lng, lat] = feature.center;
@@ -142,12 +169,15 @@ const LocationDetails = ({ onBoardingData, setOnboardingData, cityData }) => {
         <Select
           showSearch
           placeholder="Select your city"
-          value={onBoardingData?.city?.name || undefined}
+          value={onBoardingData?.city?.cityName || undefined}
           onChange={async (_id) => {
             const selected = cityData.find((c) => c._id === _id);
             if (!selected) return;
 
-            handleChange("city", _id);
+            handleChange("city", {
+              cityId: selected._id,
+              cityName: selected.name,
+            });
 
             try {
               const res = await geocodingClient

@@ -1,0 +1,108 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
+import { Form, Input, Button } from "antd";
+
+export default function PasswordChange() {
+  const [form] = Form.useForm();
+  const [isPasswordValid, setIsPasswordValid] = useState(false);
+
+  const validatePassword = (password) =>
+    password?.length >= 8 &&
+    /[A-Z]/.test(password) &&
+    /[^A-Za-z0-9]/.test(password);
+
+  useEffect(() => {
+    const { password, confirm } = form.getFieldsValue();
+    setIsPasswordValid(
+      validatePassword(password) && password === confirm && confirm?.length > 0
+    );
+  }, [form]);
+
+  return (
+    <div id="password" className="pt-10">
+      <h2 className="text-[24px] font-bold mb-2">Password</h2>
+      <p className="text-[#808080] mb-6">
+        Set a strong password to protect your account.
+      </p>
+
+      <Form
+        form={form}
+        layout="vertical"
+        className="space-y-4 max-w-[30rem]"
+        onValuesChange={() => {
+          const { password, confirm } = form.getFieldsValue();
+          setIsPasswordValid(
+            validatePassword(password) &&
+              password === confirm &&
+              confirm?.length > 0
+          );
+        }}
+        onFinish={() => console.log("Password Changed")}
+      >
+        <Form.Item
+          label="Current Password"
+          name="current"
+          rules={[{ required: true, message: "Enter current password" }]}
+        >
+          <Input.Password className="h-[3.12rem] rounded-[12px]" />
+        </Form.Item>
+
+        <Form.Item
+          label="New Password"
+          name="password"
+          rules={[{ required: true, message: "Enter new password" }]}
+        >
+          <Input.Password
+            className="h-[3.12rem] rounded-[12px]"
+            placeholder="Enter New Password"
+          />
+        </Form.Item>
+
+        <div className="text-[16px] text-[#999999] leading-6 ml-1">
+          <p>Password must include:</p>
+          <ul className="list-disc pl-4">
+            <li>At least 8 characters</li>
+            <li>One uppercase letter</li>
+            <li>One special character</li>
+          </ul>
+        </div>
+
+        <Form.Item
+          label="Confirm Password"
+          name="confirm"
+          dependencies={["password"]}
+          rules={[
+            { required: true, message: "Please confirm your password" },
+            ({ getFieldValue }) => ({
+              validator(_, value) {
+                return value === getFieldValue("password")
+                  ? Promise.resolve()
+                  : Promise.reject("Passwords do not match");
+              },
+            }),
+          ]}
+        >
+          <Input.Password
+            className="h-[3.12rem] rounded-[12px]"
+            placeholder="Confirm Password"
+          />
+        </Form.Item>
+
+        <Form.Item>
+          <Button
+            htmlType="submit"
+            className={`rounded-[16px] w-full h-[3.375rem] ${
+              isPasswordValid
+                ? "bg-[#36BC69] text-white"
+                : "bg-[#B6B8B8] text-[#6B6E70]"
+            }`}
+            disabled={!isPasswordValid}
+          >
+            Change password
+          </Button>
+        </Form.Item>
+      </Form>
+    </div>
+  );
+}

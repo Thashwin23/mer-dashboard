@@ -63,13 +63,20 @@ const OngoingOffers = ({ data }) => {
                     </span>
                   </p>
                 </div>
-                <p className="text-[14px] text-[#5a5a5a] font-medium">
-                  {data?.description[0]}
-                </p>
-                <p className="text-[14px] text-[#5a5a5a] font-medium">
-                  {data?.description[1]}
-                </p>
-
+                {item.description?.length > 0 ? (
+                  <div className="text-[14px] text-[#5a5a5a] font-normal line-clamp-2">
+                    {item.description.map((line, index) => (
+                      <span key={index}>
+                        {line}
+                        {index < item.description.length - 1 && " "}
+                      </span>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-[14px] text-[#a0a0a0] italic">
+                    No description provided.
+                  </p>
+                )}
                 {data.status === "paused" ? (
                   <div className=" flex items-center absolute bottom-1 ">
                     <Tag

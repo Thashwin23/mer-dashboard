@@ -25,7 +25,14 @@ const AnalyticsTableSection = ({ data }) => {
     },
   ];
 
-  return <Table columns={columns} dataSource={data} pagination={10} />;
+  return (
+    <Table
+      columns={columns}
+      dataSource={data}
+      pagination={10}
+      style={{ height: "100%" }}
+    />
+  );
 };
 
 export default AnalyticsTableSection;

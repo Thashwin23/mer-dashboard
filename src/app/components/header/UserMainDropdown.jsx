@@ -32,6 +32,7 @@ const UserMenuPanel = ({ onClose }) => {
     Cookies.remove("userid");
     message.success("Logout successful");
     router.push("/login");
+    onClose?.();
   };
 
   if (!mounted) return null;
@@ -39,25 +40,23 @@ const UserMenuPanel = ({ onClose }) => {
   return (
     <div
       ref={panelRef}
-      className="fixed top-20 right-1  w-[18rem] rounded-xl bg-white shadow-xl border border-gray-200 "
+      className="w-[18rem] rounded-xl bg-white shadow-xl border border-gray-200 p-4"
     >
-      <div className="p-4">
-        <div className="flex items-center mb-3">
-          <div className="w-10 h-10 bg-gray-200 rounded-[10px] flex items-center justify-center mr-3">
-            <Monitor variant="Bold" color="#7e7e7e" />
-          </div>
-          <div className="text-sm font-semibold text-black">Cashcounter 1</div>
+      <div className="flex items-center mb-3">
+        <div className="w-10 h-10 bg-gray-200 rounded-[10px] flex items-center justify-center mr-3">
+          <Monitor variant="Bold" color="#7e7e7e" />
         </div>
-        <div
-          className="flex items-center justify-between pr-2 py-2 rounded-lg bg-[#fff0f0] border[#f3f3f3] text-[#eb2626] font-medium cursor-pointer hover:bg-red-100 transition"
-          onClick={handleLogout}
-        >
-          <div className="flex items-start p-1 gap-2">
-            <Logout size="24" variant="Bold" />
-            Logout
-          </div>
-          <ArrowRight2 size="16" />
+        <div className="text-sm font-semibold text-black">Cashcounter 1</div>
+      </div>
+      <div
+        className="flex items-center justify-between pr-2 py-2 rounded-lg bg-[#fff0f0] border border-[#f3f3f3] text-[#eb2626] font-medium cursor-pointer hover:bg-red-100 transition"
+        onClick={handleLogout}
+      >
+        <div className="flex items-start p-1 gap-2">
+          <Logout size="24" variant="Bold" />
+          Logout
         </div>
+        <ArrowRight2 size="16" />
       </div>
     </div>
   );

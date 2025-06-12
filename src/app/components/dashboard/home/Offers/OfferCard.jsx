@@ -7,7 +7,6 @@ import EditOfferDrawer from "./EditOfferDrawer";
 
 const OfferCard = ({ data }) => {
   const offers = data?.offers || [];
-
   const [open, setOpen] = useState(false);
   const [selectedOfferId, setSelectedOfferId] = useState(null);
 
@@ -43,14 +42,14 @@ const OfferCard = ({ data }) => {
             </div>
 
             {item.description?.length > 0 ? (
-              item.description.map((line, index) => (
-                <p
-                  key={index}
-                  className="text-[14px] text-[#5a5a5a] font-normal"
-                >
-                  {line}
-                </p>
-              ))
+              <div className="text-[14px] text-[#5a5a5a] font-normal line-clamp-2">
+                {item.description.map((line, index) => (
+                  <span key={index}>
+                    {line}
+                    {index < item.description.length - 1 && " "}
+                  </span>
+                ))}
+              </div>
             ) : (
               <p className="text-[14px] text-[#a0a0a0] italic">
                 No description provided.
