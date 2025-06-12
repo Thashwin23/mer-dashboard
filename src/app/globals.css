@@ -204,3 +204,37 @@ body {
   overflow: hidden !important;
   height: 8rem !important;
 }
+
+/* customer table */
+/* Scoped table body background */
+.custom-customer-table .ant-table-tbody > tr > td {
+  background-color: #f9f9f9; /* light gray or custom */
+}
+
+/* Pagination color customization */
+.custom-customer-table .ant-pagination-item a {
+  color: #fff; /* blue text */
+}
+
+.custom-customer-table .ant-pagination-item-active {
+  background-color: #535353;
+  border-color: #151515;
+}
+
+.custom-customer-table .ant-pagination-item-active a {
+  color: white;
+}
+
+.custom-customer-table .ant-table-tbody > tr:hover > td {
+  background-color: #e6f7ff;
+}
+
+.custom-checkbox .ant-checkbox-checked .ant-checkbox-inner {
+  background-color: #535353; /* Green (you can use any color) */
+  border-color: #151515;
+}
+
+/* Optional: change tick icon color */
+.custom-checkbox .ant-checkbox-checked .ant-checkbox-inner::after {
+  border-color: white; /* The checkmark/tick color */
+}

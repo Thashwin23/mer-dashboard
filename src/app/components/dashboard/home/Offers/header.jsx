@@ -48,7 +48,7 @@ const OffersHeader = ({ data }) => {
           okText="Yes"
           cancelText="No"
         >
-          <div className=" flex gap-2 p-2 pr-3 rounded-[10px]  cursor-pointer transition bg-white">
+          <div className=" flex gap-2 p-3  justify-between items-center rounded-lg h-[2rem]  cursor-pointer transition bg-white">
             <Pause size={24} color="#8F8F8F" variant="Bulk" className="" />
             <span className="text-black font-medium text-[14px]">
               Pause All
@@ -56,8 +56,12 @@ const OffersHeader = ({ data }) => {
           </div>
         </Popconfirm>
 
-        <div className="h-[2rem]">
-          <Button onClick={showDrawer} type="primary">
+        <div className="h-[2rem] rounded-lg">
+          <Button
+            onClick={showDrawer}
+            type="primary"
+            style={{ borderRadius: "8px" }}
+          >
             Create Offer
           </Button>
         </div>

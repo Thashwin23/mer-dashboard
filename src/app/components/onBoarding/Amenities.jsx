@@ -7,13 +7,13 @@ const Amenities = ({ onboardingData, setOnboardingData, amenitiesData }) => {
 
   const [adding, setAdding] = useState(false);
   const [newAmenity, setNewAmenity] = useState("");
+  const [customAmenities, setCustomAmenities] = useState([]); // Keep track of added ones
 
-  // All displayable amenities = predefined ones + added ones
+  // All displayable amenities = predefined + custom
   const allAmenities = Array.from(
-    new Set([...(amenitiesData || []), ...selectedAmenities])
+    new Set([...(amenitiesData || []), ...customAmenities])
   );
 
-  // Toggle select/deselect
   const toggleAmenity = (item) => {
     const isSelected = selectedAmenities.includes(item);
     const updated = isSelected
@@ -26,19 +26,22 @@ const Amenities = ({ onboardingData, setOnboardingData, amenitiesData }) => {
     }));
   };
 
-  // Add new amenity and select it
   const handleAddAmenity = () => {
     const value = newAmenity.trim();
     if (!value) return;
 
-    const updated = selectedAmenities.includes(value)
-      ? selectedAmenities
-      : [...selectedAmenities, value];
+    // Add to customAmenities if not present
+    setCustomAmenities((prev) =>
+      prev.includes(value) ? prev : [...prev, value]
+    );
 
-    setOnboardingData((prev) => ({
-      ...prev,
-      amenities: updated,
-    }));
+    // Select it by default
+    if (!selectedAmenities.includes(value)) {
+      setOnboardingData((prev) => ({
+        ...prev,
+        amenities: [...selectedAmenities, value],
+      }));
+    }
 
     setNewAmenity("");
     setAdding(false);
@@ -78,7 +81,11 @@ const Amenities = ({ onboardingData, setOnboardingData, amenitiesData }) => {
         <Input
           autoFocus
           value={newAmenity}
-          onChange={(e) => setNewAmenity(e.target.value)}
+          onChange={(e) => {
+            if (e.target.value.length <= 20) {
+              setNewAmenity(e.target.value);
+            }
+          }}
           onPressEnter={handleAddAmenity}
           onBlur={() => setAdding(false)}
           placeholder="Enter amenity"
