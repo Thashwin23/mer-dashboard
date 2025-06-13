@@ -30,7 +30,6 @@ export default function CustomerTrends({ data }) {
             <div className="text-[#838383] font-medium text-[1rem] mb-2">
               {trend.label}
             </div>
-            <ChangeIndicator change={trend.change} />
           </div>
           <div className="text-[2.5rem] font-bold text-[#242424]">
             {trend.value}

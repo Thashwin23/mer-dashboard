@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter } from "next/navigation"; // Correct for App Router
 import { Form, Input, Button, message } from "antd";
 import Cookies from "js-cookie";
 import clientApi from "@/app/helpers/ClientApi";
@@ -23,32 +23,28 @@ const LoginPage = () => {
     }
   }, [router]);
 
-  // Check form validity
-  useEffect(() => {
-    const unsubscribe = form.subscribe?.(() => {
-      const { phone, password } = form.getFieldsValue();
-      setIsFormValid(!!phone && !!password);
-    });
-
-    return () => unsubscribe?.();
-  }, [form]);
+  const onValuesChange = () => {
+    const { phone, password } = form.getFieldsValue();
+    setIsFormValid(!!phone && !!password);
+  };
 
   const onFinish = async (values) => {
     const { phone, password } = values;
     setLoading(true);
     try {
       const res = await clientApi.post("merchant/login", {
-        phone: phone,
+        phone,
         password,
       });
-      console.log("res", res);
+
       const { token, isOnboardingDone } = res.data;
 
       Cookies.set("token", token);
       message.success("Login successful!");
+
       if (isOnboardingDone) {
-        router.push("/dashboard/home");
         clearCachesByServerAction("/dashboard/home");
+        router.push("/dashboard/home");
       } else {
         router.push("/onboarding");
       }
@@ -64,8 +60,8 @@ const LoginPage = () => {
       <div className="w-full bg-white hidden lg:block"></div>
 
       <div className="flex w-[40rem] items-start justify-start pl-[4.625rem] pt-[2.8rem] flex-shrink-0 bg-[#F9F9F9]">
-        <div className=" max-w-[30rem]">
-          <div className="w-[18.25rem] ">
+        <div className="max-w-[30rem]">
+          <div className="w-[18.25rem]">
             <h1 className="text-[24px] text-black font-bold mb-2">Log-in</h1>
             <p className="mb-1 text-[16px] text-[#808080]">
               Enter your email or phone number and password to log in.
@@ -83,10 +79,7 @@ const LoginPage = () => {
             layout="vertical"
             form={form}
             className="space-y-4"
-            onValuesChange={() => {
-              const { phone, password } = form.getFieldsValue();
-              setIsFormValid(!!phone && !!password);
-            }}
+            onValuesChange={onValuesChange}
             onFinish={onFinish}
           >
             <div className="w-[26rem] mt-[5rem]">
@@ -118,7 +111,7 @@ const LoginPage = () => {
 
               <div className="text-left mt-[-20px]">
                 <Link
-                  href="/forgot-password"
+                  href="/signup/verify"
                   className="text-[#36BC69] text-[16px] hover:underline rounded-sm"
                 >
                   Forgot Password?

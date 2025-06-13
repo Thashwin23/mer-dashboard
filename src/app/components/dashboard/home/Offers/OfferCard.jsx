@@ -1,12 +1,13 @@
 "use client";
 import React, { useState } from "react";
-import { Card, Tag } from "antd";
+import { Card, Progress, Tag } from "antd";
 import { Pause, Edit2 } from "iconsax-react";
 import dayjs from "dayjs";
 import EditOfferDrawer from "./EditOfferDrawer";
 
 const OfferCard = ({ data }) => {
   const offers = data?.offers || [];
+  console.log("offers", offers);
   const [open, setOpen] = useState(false);
   const [selectedOfferId, setSelectedOfferId] = useState(null);
 
@@ -26,7 +27,7 @@ const OfferCard = ({ data }) => {
         offers.map((item) => (
           <Card
             key={item._id}
-            className="w-[20.7rem] min-h-[9rem] rounded-[12px] shadow-sm border border-gray-200 relative"
+            className="w-[20.7rem] min-h-[10rem] rounded-[12px] shadow-sm border border-gray-200 relative"
             bodyStyle={{ padding: "16px" }}
           >
             <div className="flex justify-between mb-2">
@@ -55,7 +56,17 @@ const OfferCard = ({ data }) => {
                 No description provided.
               </p>
             )}
-
+            <div className="mt-1">
+              <Progress
+                strokeColor="#36bc69"
+                percent={Math.min(
+                  100,
+                  Math.round((item.timesUsed / item.timesRedeemable) * 100)
+                )}
+                size="small"
+                showInfo
+              />
+            </div>
             <div className="flex w-full absolute bottom-2 left-0 justify-between items-center mt-2 px-[1rem]">
               <div>
                 {item.isActive ? (

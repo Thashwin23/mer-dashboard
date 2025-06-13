@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Form, Input, Button, Popconfirm } from "antd";
+import { Danger } from "iconsax-react";
 
 export default function AccountDeletion() {
   const [form] = Form.useForm();
@@ -13,12 +14,16 @@ export default function AccountDeletion() {
   };
 
   return (
-    <div id="delete-account" className="pt-10">
-      <h2 className="text-[24px] font-bold text-red-500 mb-2">
+    <div id="delete-account" className="pt-10 max-w-[30rem] mb-8">
+      <h2 className="text-[24px] font-bold text-[#e53434] mb-2">
         Delete Account
       </h2>
-      <p className="text-red-400 text-sm mb-6">
-        ⚠ Deleting your account is permanent. This action cannot be undone.
+      <p className="text-[#ff962d] flex gap-2  text-[16px] font-medium mb-6">
+        <Danger variant="Bold" color="#ff962d" />{" "}
+        <span>
+          Deleting your account is a permanent action. All your data will be
+          lost and cannot be recovered.
+        </span>
       </p>
 
       <Form
@@ -38,7 +43,7 @@ export default function AccountDeletion() {
           />
         </Form.Item>
 
-        <Form.Item>
+        <div className="flex justify-end">
           <Popconfirm
             title="Are you sure?"
             description="This will permanently delete your account."
@@ -46,14 +51,11 @@ export default function AccountDeletion() {
             cancelText="Cancel"
             onConfirm={handleDelete}
           >
-            <Button
-              danger
-              className="bg-red-500 text-white rounded-[16px] w-full h-[3.375rem]"
-            >
+            <div className="bg-red-500 mb p-2  text-white rounded-lg flex items-center justify-center w-[7rem] h-[2.1rem]">
               Delete account
-            </Button>
+            </div>
           </Popconfirm>
-        </Form.Item>
+        </div>
       </Form>
     </div>
   );

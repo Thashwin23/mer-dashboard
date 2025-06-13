@@ -1,0 +1,115 @@
+"use client";
+import React, { useState } from "react";
+import { Drawer, Form, Input, Button, Upload, message } from "antd";
+import { UploadOutlined } from "@ant-design/icons";
+import { uploadImages } from "@/app/helpers/UploadImages";
+
+const labelStyle = "font-medium text-[#121613] text-[16px]";
+const inputStyle =
+  "font-medium text-[#858585] text-[16px] border-[#e6e6e6] h-[2.5rem] rounded-lg";
+
+const SendMessageDrawer = ({ visible, onClose, recipients }) => {
+  const [formData, setFormData] = useState({
+    title: "",
+    message: "",
+    imageFile: null,
+  });
+  const [loading, setLoading] = useState(false);
+
+  const handleChange = (key, value) => {
+    setFormData((prev) => ({ ...prev, [key]: value }));
+  };
+
+  const handleImageUpload = (info) => {
+    if (info.file.status !== "removed") {
+      handleChange("imageFile", info.file);
+    } else {
+      handleChange("imageFile", null);
+    }
+  };
+
+  const handleSend = async () => {
+    setLoading(true);
+
+    let imageUrl = null;
+    if (formData.imageFile) {
+      const uploadedUrls = await uploadImages([formData.imageFile]);
+      imageUrl = uploadedUrls?.[0] || null;
+    }
+
+    const payload = {
+      title: formData.title,
+      message: formData.message,
+      image: imageUrl,
+      recipients,
+    };
+
+    console.log("Sending payload:", payload);
+    message.success("Message sent!");
+    setLoading(false);
+    onClose();
+  };
+
+  return (
+    <Drawer
+      title="Send Message"
+      placement="right"
+      width={480}
+      onClose={onClose}
+      open={visible}
+    >
+      <Form layout="vertical">
+        {/* Title */}
+        <Form.Item label={<span className={labelStyle}>Title</span>}>
+          <Input
+            placeholder="Enter title"
+            className={inputStyle}
+            value={formData.title}
+            onChange={(e) => handleChange("title", e.target.value)}
+          />
+        </Form.Item>
+
+        {/* Message */}
+        <Form.Item label={<span className={labelStyle}>Message</span>}>
+          <Input.TextArea
+            rows={4}
+            placeholder="Enter your message"
+            className={`${inputStyle} !h-auto`}
+            value={formData.message}
+            onChange={(e) => handleChange("message", e.target.value)}
+          />
+        </Form.Item>
+
+        {/* Image Upload */}
+        <Form.Item label={<span className={labelStyle}>Image</span>}>
+          <Upload
+            beforeUpload={() => false} // block auto-upload
+            onChange={handleImageUpload}
+            showUploadList={{ showRemoveIcon: true }}
+            maxCount={1}
+          >
+            <Button icon={<UploadOutlined />}>Click to Upload</Button>
+          </Upload>
+        </Form.Item>
+
+        {/* Recipients */}
+        <Form.Item label={<span className={labelStyle}>Recipients</span>}>
+          <div className="text-sm text-[#121613] font-medium bg-[#f5f5f5] p-2 rounded">
+            {recipients && recipients.length > 0
+              ? recipients.join(", ")
+              : "No recipients selected"}
+          </div>
+        </Form.Item>
+
+        {/* Actions */}
+        <div className="flex justify-end gap-2 mt-6">
+          <Button type="primary" onClick={handleSend} loading={loading}>
+            Approve
+          </Button>
+        </div>
+      </Form>
+    </Drawer>
+  );
+};
+
+export default SendMessageDrawer;

@@ -9,7 +9,6 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
-import Data from "@/app/helpers/dummyData";
 
 export default function ChartComponent({ data, metric = "totalOrderValue" }) {
   console.log(metric, "metric");

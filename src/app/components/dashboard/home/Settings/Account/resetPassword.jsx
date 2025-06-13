@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Form, Input, Button } from "antd";
+import { Form, Input, Button, Popconfirm } from "antd";
+import Link from "next/link";
 
 export default function PasswordChange() {
   const [form] = Form.useForm();
@@ -45,8 +46,18 @@ export default function PasswordChange() {
           name="current"
           rules={[{ required: true, message: "Enter current password" }]}
         >
-          <Input.Password className="h-[3.12rem] rounded-[12px]" />
+          <Input.Password
+            className="h-[3.12rem] rounded-[12px]"
+            placeholder="Enter Current Password"
+          />
         </Form.Item>
+
+        <Link
+          href="/signup/verify"
+          className="text-[#36BC69] text-left text-[16px] hover:underline hover:text-[#36BC69] rounded-sm"
+        >
+          Forgot Password?
+        </Link>
 
         <Form.Item
           label="New Password"
@@ -90,17 +101,30 @@ export default function PasswordChange() {
         </Form.Item>
 
         <Form.Item>
-          <Button
-            htmlType="submit"
-            className={`rounded-[16px] w-full h-[3.375rem] ${
-              isPasswordValid
-                ? "bg-[#36BC69] text-white"
-                : "bg-[#B6B8B8] text-[#6B6E70]"
-            }`}
-            disabled={!isPasswordValid}
-          >
-            Change password
-          </Button>
+          <div className="justify-end flex items-center gap-4 mt-6">
+            <Popconfirm
+              title="Are you sure you want to discard changes?"
+              onConfirm={() => form.resetFields()}
+              okText="Yes"
+              cancelText="No"
+            >
+              <div className="text-[16px] text-[#151515] bg-white h-[2.2rem] w-[8rem]">
+                Discard changes
+              </div>
+            </Popconfirm>
+
+            <Button
+              htmlType="submit"
+              className={`rounded-lg p-2 !w-[9rem] h-[2.1rem] ${
+                isPasswordValid
+                  ? "bg-[#36BC69] text-white"
+                  : "bg-[#B6B8B8] text-[#6B6E70]"
+              }`}
+              disabled={!isPasswordValid}
+            >
+              Change password
+            </Button>
+          </div>
         </Form.Item>
       </Form>
     </div>

@@ -1,15 +1,38 @@
 "use client";
 import React, { useState } from "react";
 import { Table, Checkbox, Button, Space } from "antd";
+import CustomerDrawer from "./singleCustomerDrawer";
+import SendMessageDrawer from "./sendMessageDrawer";
+import { Eye, Send2 } from "iconsax-react";
+import moment from "moment";
 
 const CustomerTable = ({ data }) => {
+  console.log(data, "ddd");
   const [selectedUserIds, setSelectedUserIds] = useState([]);
+  const [viewUserDrawerVisible, setViewUserDrawerVisible] = useState(false);
+  const [sendMessageDrawerVisible, setSendMessageDrawerVisible] =
+    useState(false);
+  const [drawerUserId, setDrawerUserId] = useState(null);
+  const [recipients, setRecipients] = useState([]);
 
-  console.log(selectedUserIds, "selectedUserIds");
   const handleCheckboxChange = (userId, checked) => {
     setSelectedUserIds((prev) =>
       checked ? [...prev, userId] : prev.filter((id) => id !== userId)
     );
+  };
+
+  const openViewUserDrawer = (userId) => {
+    setDrawerUserId(userId);
+    setViewUserDrawerVisible(true);
+  };
+
+  const openSendMessageDrawer = (userId = null) => {
+    if (userId) {
+      setRecipients([userId]);
+    } else {
+      setRecipients(selectedUserIds);
+    }
+    setSendMessageDrawerVisible(true);
   };
 
   const columns = [
@@ -46,25 +69,68 @@ const CustomerTable = ({ data }) => {
       key: "totalDiscount",
     },
     {
-      title: "Last Order Date",
+      title: "Last Visit",
       dataIndex: "lastOrderDate",
       key: "lastOrderDate",
-      render: (date) => new Date(date).toLocaleDateString(),
+      render: (date) => moment(date).fromNow(),
     },
     {
       title: "Action",
       key: "action",
+      render: (_, record) => (
+        <Space>
+          <div
+            onClick={() => openViewUserDrawer(record.userId)}
+            className="flex items-center gap-1 font-normal bg-[#36bc69] text-white px-3 py-1 rounded-md cursor-pointer"
+          >
+            <Eye variant="Linear" size={18} color="#fff" />
+            <span>View</span>
+          </div>
+
+          <div
+            onClick={() => openSendMessageDrawer(record.userId)}
+            className="flex items-center gap-1 font-normal bg-[#36bc69] text-white px-3 py-1 rounded-md cursor-pointer"
+          >
+            <Send2 variant="Linear" size={20} color="#fff" />
+            <span>Message</span>
+          </div>
+        </Space>
+      ),
     },
   ];
 
   return (
-    <div className=" ml-32 rounded-lg shadow w-[78rem] p-4 mt-6">
+    <div className="ml-32 rounded-lg shadow w-[78rem] p-4 mt-6">
+      <div className="mb-4 flex justify-end">
+        <Button
+          className="!py-3 !h-[2rem] "
+          type="primary"
+          onClick={() => openSendMessageDrawer()}
+          disabled={selectedUserIds.length === 0}
+        >
+          <Send2 variant="linear" size={20} /> Send Message
+        </Button>
+      </div>
+
       <Table
         className="custom-customer-table"
         columns={columns}
         dataSource={data}
         pagination={{ pageSize: 10 }}
         rowKey="userId"
+      />
+
+      {/* Drawers */}
+      <CustomerDrawer
+        visible={viewUserDrawerVisible}
+        onClose={() => setViewUserDrawerVisible(false)}
+        userId={drawerUserId}
+      />
+
+      <SendMessageDrawer
+        visible={sendMessageDrawerVisible}
+        onClose={() => setSendMessageDrawerVisible(false)}
+        recipients={recipients}
       />
     </div>
   );
