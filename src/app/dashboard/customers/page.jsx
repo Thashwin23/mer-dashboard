@@ -11,7 +11,10 @@ export default async function CustomersLayout() {
   return (
     <>
       <div className="bg-[#f9f9f9] w-full min-h-[100vh]">
-        <CustomerHeader totalCustomers={122} totalOffers={202} />
+        <CustomerHeader
+          totalCustomers={CustomerData?.data?.length}
+          // totalOffers={CustomerData?.data?.length}
+        />
         <div>
           <CustomerTable data={CustomerData?.data} />
         </div>

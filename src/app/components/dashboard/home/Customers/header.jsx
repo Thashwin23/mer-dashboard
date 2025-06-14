@@ -11,12 +11,12 @@ const CustomerHeader = ({ totalCustomers = 0, totalOffers = 0 }) => {
           </h3>
           <p className="text-sm text-gray-500 mt-[-2px]">Customers</p>
         </div>
-        <div>
+        {/* <div>
           <h3 className="text-[16px] font-semibold text-black mb-0">
             {totalOffers}
           </h3>
           <p className="text-sm text-gray-500 mt-[-2px]">Offers applied</p>
-        </div>
+        </div> */}
       </div>
 
       {/* Right Section: Status Tag */}
