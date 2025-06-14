@@ -7,7 +7,7 @@ import EditOfferDrawer from "./EditOfferDrawer";
 
 const OfferCard = ({ data }) => {
   const offers = data?.offers || [];
-  console.log("offers", offers);
+
   const [open, setOpen] = useState(false);
   const [selectedOfferId, setSelectedOfferId] = useState(null);
 

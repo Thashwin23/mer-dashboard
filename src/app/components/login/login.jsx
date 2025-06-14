@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation"; // Correct for App Router
+import { useRouter } from "next/navigation";
 import { Form, Input, Button, message } from "antd";
 import Cookies from "js-cookie";
 import clientApi from "@/app/helpers/ClientApi";
@@ -15,7 +15,8 @@ const LoginPage = () => {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
 
-  // Redirect to dashboard if token already exists
+  const passwordRef = useRef(null);
+
   useEffect(() => {
     const token = Cookies.get("token");
     if (token) {
@@ -28,17 +29,23 @@ const LoginPage = () => {
     setIsFormValid(!!phone && !!password);
   };
 
+  const handlePhoneChange = (e) => {
+    const onlyDigits = e.target.value.replace(/\D/g, "");
+    if (onlyDigits.length <= 10) {
+      form.setFieldsValue({ phone: onlyDigits });
+      if (onlyDigits.length === 10 && passwordRef.current) {
+        passwordRef.current.focus();
+      }
+    }
+  };
+
   const onFinish = async (values) => {
+    console.log(values);
     const { phone, password } = values;
     setLoading(true);
     try {
-      const res = await clientApi.post("merchant/login", {
-        phone,
-        password,
-      });
-
+      const res = await clientApi.post("merchant/login", { phone, password });
       const { token, isOnboardingDone } = res.data;
-
       Cookies.set("token", token);
       message.success("Login successful!");
 
@@ -81,6 +88,7 @@ const LoginPage = () => {
             className="space-y-4"
             onValuesChange={onValuesChange}
             onFinish={onFinish}
+            initialValues={{ phone: "", password: "" }}
           >
             <div className="w-[26rem] mt-[5rem]">
               <Form.Item
@@ -89,12 +97,24 @@ const LoginPage = () => {
                 name="phone"
                 rules={[
                   { required: true, message: "Phone number is required" },
+                  {
+                    len: 10,
+                    message: "Phone number must be exactly 10 digits",
+                  },
                 ]}
               >
-                <Input
-                  className="h-[3.12rem] w-[26rem] rounded-[12px] !select-none"
-                  placeholder="Enter Phone Number"
-                />
+                <div className="flex w-[26rem] h-[3.12rem] rounded-[12px] border border-[#d9d9d9] overflow-hidden">
+                  <div className="bg-[#f5f5f5] px-4 flex items-center justify-center text-[#121613] font-medium text-[16px]">
+                    +1
+                  </div>
+                  <input
+                    type="text"
+                    maxLength={10}
+                    onChange={handlePhoneChange}
+                    placeholder="Enter Phone Number"
+                    className="flex-1 px-4 text-[16px] font-medium  text-[#121613] placeholder-[#c2c2c2] placeholder:text-[15px] placeholder:font-normal outline-none border-none bg-white"
+                  />
+                </div>
               </Form.Item>
 
               <Form.Item
@@ -104,6 +124,7 @@ const LoginPage = () => {
                 rules={[{ required: true, message: "Password is required" }]}
               >
                 <Input.Password
+                  ref={passwordRef}
                   className="h-[3.12rem] w-[26rem] rounded-[12px] !select-none"
                   placeholder="Enter Password"
                 />

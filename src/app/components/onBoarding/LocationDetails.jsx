@@ -8,7 +8,6 @@ const MAPBOX_TOKEN =
 const geocodingClient = mbxGeocoding({ accessToken: MAPBOX_TOKEN });
 
 const LocationDetails = ({ onBoardingData, setOnboardingData, cityData }) => {
-  console.log(onBoardingData, "onBoardingData");
   const [mapLoaded, setMapLoaded] = useState(false);
   const mapContainerRef = useRef(null);
   const markerRef = useRef(null);

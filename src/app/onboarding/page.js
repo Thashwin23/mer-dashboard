@@ -50,7 +50,6 @@ export default function OnboardingPage() {
       city: onboardingData?.city?.cityId,
     };
     setLoading(true);
-    console.log("payload", payload);
     try {
       const res = await clientApi.put("/merchant/onboarding", payload);
       if (step === 6) {

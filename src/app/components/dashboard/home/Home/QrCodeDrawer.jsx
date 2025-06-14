@@ -1,6 +1,7 @@
 "use client";
 
 import url from "@/app/api/api";
+import { handleApiError } from "@/app/helpers/ErrorHandling";
 import { Drawer, Button } from "antd";
 import { useCallback, useState } from "react";
 
@@ -29,8 +30,7 @@ const QRPosterDrawer = ({ open, onClose, id }) => {
       document.body.removeChild(link);
       window.URL.revokeObjectURL(blobUrl);
     } catch (error) {
-      console.error("Download failed:", error);
-      alert("Download failed. File may not be a valid image.");
+      handleApiError(error);
     } finally {
       setLoading(false);
     }

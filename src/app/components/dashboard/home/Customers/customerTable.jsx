@@ -7,7 +7,6 @@ import { Eye, Send2 } from "iconsax-react";
 import moment from "moment";
 
 const CustomerTable = ({ data }) => {
-  console.log(data, "ddd");
   const [selectedUserIds, setSelectedUserIds] = useState([]);
   const [viewUserDrawerVisible, setViewUserDrawerVisible] = useState(false);
   const [sendMessageDrawerVisible, setSendMessageDrawerVisible] =

@@ -3,6 +3,8 @@ import React, { useState } from "react";
 import { Drawer, Form, Input, Button, Upload, message } from "antd";
 import { UploadOutlined } from "@ant-design/icons";
 import { uploadImages } from "@/app/helpers/UploadImages";
+import { handleApiError } from "@/app/helpers/ErrorHandling";
+import clientApi from "@/app/helpers/ClientApi";
 
 const labelStyle = "font-medium text-[#121613] text-[16px]";
 const inputStyle =
@@ -30,24 +32,26 @@ const SendMessageDrawer = ({ visible, onClose, recipients }) => {
 
   const handleSend = async () => {
     setLoading(true);
-
-    let imageUrl = null;
-    if (formData.imageFile) {
-      const uploadedUrls = await uploadImages([formData.imageFile]);
-      imageUrl = uploadedUrls?.[0] || null;
+    try {
+      let imageUrl = null;
+      if (formData.imageFile) {
+        const uploadedUrls = await uploadImages([formData.imageFile]);
+        imageUrl = uploadedUrls?.[0] || null;
+      }
+      const payload = {
+        title: formData.title,
+        message: formData.message,
+        image: imageUrl,
+        recipients,
+      };
+      await clientApi.post("/notifications/add", payload);
+      message.success(" Request to publish has been forwarded to the admin");
+      onClose();
+    } catch (error) {
+      handleApiError(error);
+    } finally {
+      setLoading(false);
     }
-
-    const payload = {
-      title: formData.title,
-      message: formData.message,
-      image: imageUrl,
-      recipients,
-    };
-
-    console.log("Sending payload:", payload);
-    message.success("Message sent!");
-    setLoading(false);
-    onClose();
   };
 
   return (
@@ -82,24 +86,34 @@ const SendMessageDrawer = ({ visible, onClose, recipients }) => {
 
         {/* Image Upload */}
         <Form.Item label={<span className={labelStyle}>Image</span>}>
-          <Upload
-            beforeUpload={() => false} // block auto-upload
-            onChange={handleImageUpload}
-            showUploadList={{ showRemoveIcon: true }}
-            maxCount={1}
-          >
-            <Button icon={<UploadOutlined />}>Click to Upload</Button>
-          </Upload>
+          <div className="flex items-start justify-start">
+            <Upload
+              beforeUpload={() => false}
+              onChange={handleImageUpload}
+              showUploadList={false}
+              maxCount={1}
+            >
+              <Button icon={<UploadOutlined />}>Click to Upload</Button>
+            </Upload>
+            {/* Show preview if imageFile is selected */}
+            {formData.imageFile && (
+              <img
+                src={URL.createObjectURL(formData.imageFile)}
+                alt="Preview"
+                className="mt-2 w-32 h-32 object-cover rounded-md border"
+              />
+            )}
+          </div>
         </Form.Item>
 
         {/* Recipients */}
-        <Form.Item label={<span className={labelStyle}>Recipients</span>}>
+        {/* <Form.Item label={<span className={labelStyle}>Recipients</span>}>
           <div className="text-sm text-[#121613] font-medium bg-[#f5f5f5] p-2 rounded">
             {recipients && recipients.length > 0
               ? recipients.join(", ")
               : "No recipients selected"}
           </div>
-        </Form.Item>
+        </Form.Item> */}
 
         {/* Actions */}
         <div className="flex justify-end gap-2 mt-6">

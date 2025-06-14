@@ -47,6 +47,10 @@ export default function CreateOfferDrawer({ open, onClose }) {
     description: "",
   });
 
+  const setNullFields = () => {
+    setFormData([]);
+  };
+
   const handleCreateOffer = async () => {
     setLoading(true);
 
@@ -122,13 +126,17 @@ export default function CreateOfferDrawer({ open, onClose }) {
         </div>
       }
       placement="right"
-      onClose={onClose}
+      onClose={() => {
+        onClose();
+        setNullFields();
+      }}
       open={open}
       closeIcon={<CloseOutlined style={{ fontSize: "16px", color: "#444" }} />}
       classNames={{ wrapper: "!w-fit" }}
     >
       <div className="relative">
-        <div className="fixed left-[10vw] top-[100px]w-[250px] flex gap-5 flex-col">
+        {/* logic not fully completed */}
+        {/* <div className="fixed left-[10vw] top-[100px]w-[250px] flex gap-5 flex-col">
           <div className=" bg-white border border-gray-300 rounded-xl p-3 w-full flex flex-col gap-2">
             <span>{formData.offerCode?.toUpperCase()}</span>
             <span>
@@ -148,7 +156,7 @@ export default function CreateOfferDrawer({ open, onClose }) {
                 : formData.discAmount * formData.timesRedeemable}
             </span>
           </div>
-        </div>
+        </div> */}
         <div className=" w-[27rem] justify-center flex flex-col items-center  mx-4 ">
           <Form layout="vertical" className="flex flex-col gap-[1.5rem]">
             {/* Budget */}

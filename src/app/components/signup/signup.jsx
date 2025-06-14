@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import Link from "next/link";
 import { Form, Input, Button, message } from "antd";
 import clientApi from "@/app/helpers/ClientApi";
@@ -14,11 +14,17 @@ const SignUpPage = () => {
   const [loading, setLoading] = useState(false);
   const [isEnabled, setIsEnabled] = useState(false);
   const router = useRouter();
+  const nameInputRef = useRef(null); // Ref for Restaurant Name input
 
   const handlePhoneChange = (e) => {
     const onlyDigits = e.target.value.replace(/\D/g, "");
     if (onlyDigits.length <= 10) {
       form.setFieldsValue({ phone: onlyDigits });
+
+      // Focus restaurant name field once phone is 10 digits
+      if (onlyDigits.length === 10 && nameInputRef.current) {
+        nameInputRef.current.focus();
+      }
     }
   };
 
@@ -53,8 +59,8 @@ const SignUpPage = () => {
       {/* Left blank space */}
       <div className="w-full bg-white hidden lg:block"></div>
 
-      {/* Right login form */}
-      <div className=" relative flex w-[40rem] items-start justify-start pl-[4.625rem] pt-[2.8rem] flex-shrink-0 bg-[#F9F9F9]">
+      {/* Right form section */}
+      <div className="relative flex w-[40rem] items-start justify-start pl-[4.625rem] pt-[2.8rem] flex-shrink-0 bg-[#F9F9F9]">
         <div className="max-w-[30rem]">
           <div className="w-[18.25rem]">
             <h1 className="text-[24px] text-black font-bold mb-2">
@@ -80,7 +86,7 @@ const SignUpPage = () => {
             initialValues={{ phone: "", name: "" }}
             onFieldsChange={handleFormChange}
           >
-            <div className="w-[26rem] mt-[5.5rem] ">
+            <div className="w-[26rem] mt-[5.5rem]">
               <Form.Item
                 className="text-[#121613] font-medium"
                 label="Phone Number"
@@ -96,12 +102,32 @@ const SignUpPage = () => {
                   },
                 ]}
               >
-                <Input
-                  onChange={handlePhoneChange}
-                  maxLength={10}
-                  className="h-[3.12rem] w-[26rem] rounded-[12px] !select-none"
-                  placeholder="Enter Phone Number"
-                />
+                <div className="flex w-[26rem] h-[3.12rem] rounded-[12px] border border-[#d9d9d9] overflow-hidden">
+                  <div className="bg-[#f5f5f5] px-4 flex items-center justify-center text-[#121613] font-medium text-[16px]">
+                    +1
+                  </div>{" "}
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    maxLength={10}
+                    onKeyDown={(e) => {
+                      const allowedKeys = [
+                        "Backspace",
+                        "ArrowLeft",
+                        "ArrowRight",
+                        "Delete",
+                        "Tab",
+                      ];
+                      if (!/^\d$/.test(e.key) && !allowedKeys.includes(e.key)) {
+                        e.preventDefault();
+                      }
+                    }}
+                    onChange={handlePhoneChange}
+                    placeholder="Enter Phone Number"
+                    className="flex-1 px-4 text-[16px] text-[#121613] placeholder-[#c2c2c2] outline-none border-none bg-white"
+                  />
+                </div>
               </Form.Item>
 
               <Form.Item
@@ -123,17 +149,18 @@ const SignUpPage = () => {
                 ]}
               >
                 <Input
+                  ref={nameInputRef}
                   placeholder="Enter Restaurant Name"
                   onChange={(e) => {
                     const cleaned = e.target.value.replace(/[^A-Za-z ]/g, "");
                     form.setFieldsValue({ name: cleaned });
                   }}
-                  className="font-medium  text-[16px] border-color-[#e6e6e6] border-1 h-[3.2rem] rounded-xl"
+                  className="font-medium text-[16px] border-color-[#e6e6e6] border-1 h-[3.2rem] rounded-xl placeholder-[#c2c2c2]"
                 />
               </Form.Item>
             </div>
 
-            <div className="pt-[14rem] absolute bottom-0 ">
+            <div className="pt-[14rem] absolute bottom-0">
               <Form.Item>
                 <Button
                   type="primary"

@@ -21,7 +21,6 @@ export const uploadImages = async (files) => {
     const { urls } = await res.json();
     return urls;
   } catch (err) {
-    console.error(err);
     handleApiError(err);
     return [];
   }

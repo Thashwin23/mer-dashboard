@@ -11,7 +11,6 @@ import {
 } from "recharts";
 
 export default function ChartComponent({ data, metric = "totalOrderValue" }) {
-  console.log(metric, "metric");
   const chartData =
     data?.map((item) => ({
       date: item.date,

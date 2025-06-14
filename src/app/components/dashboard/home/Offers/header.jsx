@@ -15,7 +15,6 @@ const OffersHeader = ({ data }) => {
       const res = await clientApi.patch(`/offer//offer/pauseAll`);
       message.success(res?.data?.message);
     } catch (err) {
-      console.error(err);
       handleApiError(err);
     } finally {
       setLoading(false);

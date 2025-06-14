@@ -8,7 +8,6 @@ import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 const { Dragger } = Upload;
 
 const MenuUpload = ({ onboardingData, setOnboardingData }) => {
-  console.log("onboardingData", onboardingData);
   const [loading, setLoading] = useState(false);
   const [fileList, setFileList] = useState([]);
   const [previewVisible, setPreviewVisible] = useState(false);

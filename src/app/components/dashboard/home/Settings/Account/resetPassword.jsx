@@ -1,12 +1,15 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Form, Input, Button, Popconfirm } from "antd";
+import { Form, Input, Button, Popconfirm, message } from "antd";
 import Link from "next/link";
+import clientApi from "@/app/helpers/ClientApi";
+import { handleApiError } from "@/app/helpers/ErrorHandling";
 
 export default function PasswordChange() {
   const [form] = Form.useForm();
   const [isPasswordValid, setIsPasswordValid] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const validatePassword = (password) =>
     password?.length >= 8 &&
@@ -19,6 +22,25 @@ export default function PasswordChange() {
       validatePassword(password) && password === confirm && confirm?.length > 0
     );
   }, [form]);
+
+  const handlePasswordChange = async (values) => {
+    setLoading(true);
+    try {
+      const payload = {
+        oldPassword: values.current,
+        newPassword: values.password,
+      };
+
+      await clientApi.post("/merchant/reset-password", payload);
+      message.success("Password changed successfully");
+      form.resetFields();
+      setIsPasswordValid(false);
+    } catch (err) {
+      handleApiError(err);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div id="password" className="pt-10">
@@ -39,7 +61,7 @@ export default function PasswordChange() {
               confirm?.length > 0
           );
         }}
-        onFinish={() => console.log("Password Changed")}
+        onFinish={handlePasswordChange}
       >
         <Form.Item
           label="Current Password"
@@ -114,8 +136,9 @@ export default function PasswordChange() {
             </Popconfirm>
 
             <Button
+              loading={loading}
               htmlType="submit"
-              className={`rounded-lg p-2 !w-[9rem] h-[2.1rem] ${
+              className={`rounded-lg p-2 !w-[9rem] h-[2.1rem] hover:!bg-[#36BC69] hover:!text-white ${
                 isPasswordValid
                   ? "bg-[#36BC69] text-white"
                   : "bg-[#B6B8B8] text-[#6B6E70]"

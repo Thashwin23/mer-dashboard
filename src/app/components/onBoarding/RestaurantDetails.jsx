@@ -12,7 +12,6 @@ const RestaurantDetails = ({
 }) => {
   const [categoryOptions, setCategoryOptions] = useState([]);
   const [cuisineOptions, setCuisineOptions] = useState([]);
-  console.log("onBoardingData", onBoardingData);
 
   useEffect(() => {
     setCategoryOptions(categoryData || []);
