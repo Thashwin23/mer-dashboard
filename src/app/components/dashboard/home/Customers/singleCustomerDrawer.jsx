@@ -8,6 +8,7 @@ import { handleApiError } from "@/app/helpers/ErrorHandling";
 const CustomerDrawer = ({ visible, onClose, userId }) => {
   const [customerData, setCustomerData] = useState(null);
   const [loading, setLoading] = useState(false);
+  console.log(customerData, "customerData");
 
   useEffect(() => {
     if (userId && visible) {

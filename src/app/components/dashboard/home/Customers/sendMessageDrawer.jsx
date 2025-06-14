@@ -22,6 +22,10 @@ const SendMessageDrawer = ({ visible, onClose, recipients }) => {
     setFormData((prev) => ({ ...prev, [key]: value }));
   };
 
+  const setNullFields = () => {
+    setFormData({});
+  };
+
   const handleImageUpload = (info) => {
     if (info.file.status !== "removed") {
       handleChange("imageFile", info.file);
@@ -59,7 +63,10 @@ const SendMessageDrawer = ({ visible, onClose, recipients }) => {
       title="Send Message"
       placement="right"
       width={480}
-      onClose={onClose}
+      onClose={() => {
+        onClose();
+        setNullFields();
+      }}
       open={visible}
     >
       <Form layout="vertical">
@@ -86,7 +93,7 @@ const SendMessageDrawer = ({ visible, onClose, recipients }) => {
 
         {/* Image Upload */}
         <Form.Item label={<span className={labelStyle}>Image</span>}>
-          <div className="flex items-start justify-start">
+          <div className="flex flex-col items-start justify-start">
             <Upload
               beforeUpload={() => false}
               onChange={handleImageUpload}
@@ -117,7 +124,12 @@ const SendMessageDrawer = ({ visible, onClose, recipients }) => {
 
         {/* Actions */}
         <div className="flex justify-end gap-2 mt-6">
-          <Button type="primary" onClick={handleSend} loading={loading}>
+          <Button
+            type="primary"
+            onClick={handleSend}
+            loading={loading}
+            className="w-[7rem]"
+          >
             Approve
           </Button>
         </div>

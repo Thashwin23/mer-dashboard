@@ -28,8 +28,14 @@ const CustomerTrends = dynamic(
   { ssr: false }
 );
 
+const DemoScatter = dynamic(() =>
+  import("@/app/components/dashboard/home/Analytics/chart")
+);
+
 export default function AnalyticsLayout() {
   const [summaryData, setSummaryData] = useState({});
+  const [loading, setLoading] = useState(false);
+  const [data, setData] = useState([]);
   const [filterData, setFilterData] = useState([]);
   const [leftValue, setLeftValue] = useState("Total Orders");
   const [rightValue, setRightValue] = useState("1W");
@@ -57,6 +63,21 @@ export default function AnalyticsLayout() {
     fetchSummary();
   }, []);
 
+  useEffect(() => {
+    const fetchScatterData = async () => {
+      setLoading(true);
+      try {
+        const response = await clientApi.get("/merchant/scatter");
+        setData(response.data);
+      } catch (error) {
+        handleApiError(error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchScatterData();
+  }, []);
+
   // 🔁 Fetch filterData every time `rightValue` changes
   useEffect(() => {
     const fetchFilterData = async () => {
@@ -75,7 +96,7 @@ export default function AnalyticsLayout() {
   }, [rightValue]);
 
   return (
-    <div className="w-full bg-[#f9f9f9]">
+    <div className="w-full bg-[#f9f9f9] h-auto">
       <div className="w-full max-w-[78rem] mx-auto pt-4">
         <div className="flex justify-between items-center p-2 bg-[#f9f9f9] rounded-md">
           {/* Left Segment */}
@@ -110,7 +131,7 @@ export default function AnalyticsLayout() {
           />
         </div>
 
-        <div className="flex mt-[4rem] gap-[1rem] items-stretch">
+        <div className="flex mt-[4rem] gap-[1.5rem] items-stretch">
           {/* LEFT COLUMN */}
           <div className="w-1/2 flex flex-col gap-[2rem]">
             <div>
@@ -128,12 +149,23 @@ export default function AnalyticsLayout() {
           </div>
 
           {/* RIGHT COLUMN */}
-          <div className="w-1/2 flex flex-col">
-            <div className="text-[#636363] text-[24px] font-bold mb-[1rem]">
-              Active offers summary
+          <div className="w-1/2 flex flex-col gap-[2rem] ">
+            <div className=" w-full flex flex-col">
+              <div className="text-[#636363] text-[24px] font-bold mb-[1rem]">
+                Active offers summary
+              </div>
+              <div className=" rounded-lg shadow-sm analytics-table">
+                <AnalyticsTableSection data={summaryData?.activeOffers} />
+              </div>
             </div>
-            <div className="flex-grow h-full rounded-lg shadow-sm analytics-table">
-              <AnalyticsTableSection data={summaryData?.activeOffers} />
+            <div className="w-full flex flex-col ">
+              <div className="text-[#636363] text-[24px] font-bold mb-[1rem]">
+                Week wise Offer claim
+              </div>
+              <div className="  rounded-lg shadow-sm bg-white min-h-[25rem] ">
+                <DemoScatter data={data} loading={loading} />
+              </div>
+              -
             </div>
           </div>
         </div>
