@@ -21,6 +21,12 @@ const OfferCard = ({ data }) => {
     setSelectedOfferId(null);
   };
 
+  const rvf = {
+    "repeat": 5,
+    "firstTime": 8
+  }
+  const total = rvf.firstTime + rvf.firstTime
+
   return (
     <div className="flex flex-wrap gap-4 p-6 px-6 mx-8">
       {offers.length > 0 ? (
@@ -107,6 +113,58 @@ const OfferCard = ({ data }) => {
         onClose={onClose}
         offerId={selectedOfferId}
       />
+
+      <div className="bg-white text-black p-4 rounded-lg flex w-full flex-col">
+        <div className="w-full flex justify-between">
+          <div className="flex flex-col">
+            <span className="text-gray-300 text-sm capitalize">Offer Analytics</span>
+            <div className="text-lg text-green-700 font-bold">WELCOME</div>
+          </div>
+          <div className="flex flex-col">
+            <span className="text-xs text-gray-300">Redemption Rate:</span>
+            <span className="text-lg font-semibold text-blue-500">100%</span>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 p-4 pl-0 gap-4 w-[50%]">
+          <div className="p-2 border border-gray-300 rounded flex flex-col">
+            <span className="text-xs text-gray-300">AVG ORDER VALUE</span>
+            <span className="tetx-lg text-gray-800">200</span>
+          </div>
+
+          <div className="p-2 border border-gray-300 rounded flex flex-col">
+            <span className="text-xs text-gray-300">AVG ORDER VALUE</span>
+            <span className="tetx-lg text-gray-800">200</span>
+          </div>
+
+          <div className="p-2 border border-gray-300 rounded flex flex-col">
+            <span className="text-xs text-gray-300">Total Discounts</span>
+            <span className="tetx-lg text-gray-800">200</span>
+          </div>
+
+          <div className="p-2 border border-gray-300 rounded flex flex-col">
+            <span className="text-xs text-gray-300">Total Claims</span>
+            <span className="tetx-lg text-gray-800">200</span>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2">
+          <div className="flex flex-col w-full p-3 border-gray-300 border rounded-lg">
+            <span className="text-sm pb-4">Repeat vs First time</span>
+            <div className="flex gap-1  w-[300px] justify-center items-center">
+
+              <div className={`h-2 rounded-l-full bg-green-400 `} style={{ width: `${((rvf.firstTime / total) * 100).toFixed(0) * 3}px` }} />
+
+              <div className={`h-2 rounded-r-full bg-blue-400 `} style={{ width: `${((rvf.repeat / total) * 100).toFixed(0) * 3}px` }} />
+            </div>
+            <div className="flex gap-1  w-[300px] justify-center items-center">
+
+              <div className={`h-2 rounded-l-full text-xs text-black text-right`} style={{ width: `${((rvf.firstTime / total) * 100).toFixed(0) * 3}px` }} >Repeat</div>
+              <div className="h-4 w-1 bg-gray-200" />
+              <div className={`h-2 rounded-r-full text-xs text-black `} style={{ width: `${((rvf.repeat / total) * 100).toFixed(0) * 3}px` }} >First time </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };
