@@ -1,40 +1,29 @@
 import { Scatter } from "@ant-design/plots";
 
 const DemoScatter = ({ data, loading }) => {
-  // Mapping numeric days to short names, starting from Monday
-  const dayMapping = {
-    1: "Mon",
-    2: "Tue",
-    3: "Wed",
-    4: "Thu",
-    5: "Fri",
-    6: "Sat",
-    0: "Sun",
-  };
+  if (loading) return <p>Loading scatter chart...</p>;
 
-  const dayOrder = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  // Transform [{ Sun: 0 }, ...] to [{ day: "Sun", value: 0 }, ...]
+  const formattedData = data.map((entry) => {
+    const [day, value] = Object.entries(entry)[0];
+    return { day, value };
+  });
 
-  // Convert day numbers to day names
-  const formattedData = data.map((item) => ({
-    ...item,
-    day: dayMapping[item.day], // Replace number with short name
-  }));
+  const dayOrder = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
   const config = {
     data: formattedData,
     xField: "day",
-    yField: "timeOfDay",
-    colorField: "status",
-    pointStyle: { fillOpacity: 0.7 },
-
+    yField: "value",
+    pointStyle: { fillOpacity: 0.8 },
     xAxis: {
-      title: { text: "Day" },
-      // Ensure ticks for all days in order, even if no data
+      title: { text: "Day of Week" },
       tickMethod: () => dayOrder,
     },
+    yAxis: {
+      title: { text: "Claims" },
+    },
   };
-
-  if (loading) return <p>Loading scatter chart...</p>;
 
   return <Scatter {...config} />;
 };
