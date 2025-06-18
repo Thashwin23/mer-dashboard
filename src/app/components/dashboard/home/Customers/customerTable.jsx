@@ -59,14 +59,18 @@ const CustomerTable = ({ data }) => {
     },
     {
       title: "Total Amount",
-      dataIndex: "totalOrderAmount",
-      key: "totalOrderAmount",
+      dataIndex: "totalDiscount",
+      key: "totalDiscount",
     },
     {
       title: "Total Discount",
       dataIndex: "totalDiscount",
       key: "totalDiscount",
+      render: (_, record) => (
+        <span>{record.totalOrderAmount - record.totalDiscount}</span>
+      ),
     },
+
     {
       title: "Last Visit",
       dataIndex: "lastOrderDate",

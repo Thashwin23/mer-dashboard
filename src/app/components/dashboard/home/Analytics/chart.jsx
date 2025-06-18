@@ -1,31 +1,82 @@
-import { Scatter } from "@ant-design/plots";
+"use client";
+import React from "react";
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  CartesianGrid,
+  ResponsiveContainer,
+} from "recharts";
 
-const DemoScatter = ({ data, loading }) => {
-  if (loading) return <p>Loading scatter chart...</p>;
+const DemoBarChart = () => {
+  const rawData = [
+    { Mon: 18 },
+    { Tue: 9 },
+    { Wed: 14 },
+    { Thu: 22 },
+    { Fri: 7 },
+    { Sat: 16 },
+    { Sun: 12 },
+  ];
 
-  // Transform [{ Sun: 0 }, ...] to [{ day: "Sun", value: 0 }, ...]
-  const formattedData = data.map((entry) => {
+  const data = rawData.map((entry) => {
     const [day, value] = Object.entries(entry)[0];
     return { day, value };
   });
 
-  const dayOrder = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-
-  const config = {
-    data: formattedData,
-    xField: "day",
-    yField: "value",
-    pointStyle: { fillOpacity: 0.8 },
-    xAxis: {
-      title: { text: "Day of Week" },
-      tickMethod: () => dayOrder,
-    },
-    yAxis: {
-      title: { text: "Claims" },
-    },
-  };
-
-  return <Scatter {...config} />;
+  return (
+    <ResponsiveContainer width="100%" height={300}>
+      <BarChart
+        data={data}
+        margin={{ top: 20, right: 30, left: 0, bottom: 20 }}
+      >
+        <defs>
+          <linearGradient id="greenGradient" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#36BC69" />
+            <stop offset="90%" stopColor="#A8E6A3" />
+          </linearGradient>
+        </defs>
+        <CartesianGrid strokeDasharray="3 3" />
+        <XAxis
+          dataKey="day"
+          tick={{ fontSize: 12, fill: "#666" }}
+          axisLine={{ stroke: "#ccc" }}
+          tickLine={false}
+        />
+        <YAxis
+          tick={{ fontSize: 12, fill: "#666" }}
+          axisLine={{ stroke: "#ccc" }}
+          tickLine={false}
+        />
+        <Tooltip
+          content={({ payload, active }) =>
+            active && payload && payload.length ? (
+              <div
+                style={{
+                  background: "#fff",
+                  border: "1px solid #ccc",
+                  padding: "6px 10px",
+                  fontSize: 13,
+                  color: "#000",
+                }}
+              >
+                {payload[0].value}
+              </div>
+            ) : null
+          }
+        />
+        <Bar
+          dataKey="value"
+          fill="url(#greenGradient)"
+          activeBar={{ fill: "url(#greenGradient)" }}
+          barSize={24}
+          radius={[6, 6, 0, 0]}
+        />
+      </BarChart>
+    </ResponsiveContainer>
+  );
 };
 
-export default DemoScatter;
+export default DemoBarChart;

@@ -5,32 +5,12 @@ import dynamic from "next/dynamic";
 import clientApi from "@/app/helpers/ClientApi";
 import { handleApiError } from "@/app/helpers/ErrorHandling";
 import getMetricKey from "@/app/components/dashboard/home/Analytics/helper/filterfunction";
-
-// Lazy load components
-const ChartComponent = dynamic(
-  () => import("@/app/components/dashboard/home/Analytics/AnalyticsChart"),
-  { ssr: false }
-);
-const AnalyticsSummaryCards = dynamic(
-  () => import("@/app/components/dashboard/home/Analytics/AnaltyicsSummary"),
-  { ssr: false }
-);
-const AnalyticsTableSection = dynamic(
-  () => import("@/app/components/dashboard/home/Analytics/AnalyticsTable"),
-  { ssr: false }
-);
-const RestaurantSummary = dynamic(
-  () => import("@/app/components/dashboard/home/Analytics/RestaurantSummary"),
-  { ssr: false }
-);
-const CustomerTrends = dynamic(
-  () => import("@/app/components/dashboard/home/Analytics/CustomerTrends"),
-  { ssr: false }
-);
-
-const DemoScatter = dynamic(() =>
-  import("@/app/components/dashboard/home/Analytics/chart")
-);
+import ChartComponent from "@/app/components/dashboard/home/Analytics/AnalyticsChart";
+import AnalyticsSummaryCards from "@/app/components/dashboard/home/Analytics/AnaltyicsSummary";
+import AnalyticsTableSection from "@/app/components/dashboard/home/Analytics/AnalyticsTable";
+import RestaurantSummary from "@/app/components/dashboard/home/Analytics/RestaurantSummary";
+import CustomerTrends from "@/app/components/dashboard/home/Analytics/CustomerTrends";
+import DemoBarChart from "@/app/components/dashboard/home/Analytics/chart";
 
 export default function AnalyticsLayout() {
   const [summaryData, setSummaryData] = useState({});
@@ -147,9 +127,18 @@ export default function AnalyticsLayout() {
               <CustomerTrends data={summaryData?.trends} />
             </div>
           </div>
-
+          +--
           {/* RIGHT COLUMN */}
-          <div className="w-1/2 flex flex-col gap-[2rem] ">
+          <div className="w-1/2 flex flex-col gap-[8px] ">
+            <div className="w-full flex flex-col ">
+              <div className="text-[#636363] text-[24px] font-bold mb-[1rem]">
+                Week wise Offer claim
+              </div>
+              <div className="  rounded-lg shadow-sm bg-white p-2">
+                <DemoBarChart data={data} loading={loading} />
+              </div>
+              -
+            </div>
             <div className=" w-full flex flex-col">
               <div className="text-[#636363] text-[24px] font-bold mb-[1rem]">
                 Active offers summary
@@ -157,15 +146,6 @@ export default function AnalyticsLayout() {
               <div className=" rounded-lg shadow-sm analytics-table">
                 <AnalyticsTableSection data={summaryData?.activeOffers} />
               </div>
-            </div>
-            <div className="w-full flex flex-col ">
-              <div className="text-[#636363] text-[24px] font-bold mb-[1rem]">
-                Week wise Offer claim
-              </div>
-              <div className="  rounded-lg shadow-sm bg-white min-h-[25rem] ">
-                <DemoScatter data={data} loading={loading} />
-              </div>
-              -
             </div>
           </div>
         </div>
