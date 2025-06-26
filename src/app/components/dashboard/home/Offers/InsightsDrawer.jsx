@@ -38,17 +38,16 @@ const OfferAnalyticsModal = ({ visible, onClose, offerId }) => {
           <Spin size="large" />
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-4 items-stretch p-2">
-          <div className="h-full">
+        <div className="grid grid-cols-12 gap-4 p-2 ">
+          <div className="h-full col-span-6 border rounded-lg shadow-sm">
             <OfferInsights data={offerInsightsData} />
           </div>
-          <div className="h-full">
-            <div className="rounded-lg shadow-sm bg-[#e4e4e4] h-full">
-              <DemoScatter
-                data={offerInsightsData?.claimDistributionByDay || []}
-                loading={loading}
-              />
-            </div>
+
+          <div className=" col-span-6 border rounded-lg shadow-sm ">
+            <DemoScatter
+              data={offerInsightsData?.claimDistributionByDay || []}
+              loading={loading}
+            />
           </div>
         </div>
       )}

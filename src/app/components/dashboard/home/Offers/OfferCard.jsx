@@ -106,7 +106,10 @@ const OfferCard = ({ data }) => {
                 )}
               </div>
               <div
-                onClick={() => showDrawer(item._id)}
+                onClick={(e) => {
+                  e.stopPropagation(); // ⛔ Prevent click bubbling to Card
+                  showDrawer(item._id);
+                }}
                 className="mt-2 text-[#858585] text-[14px] flex justify-center items-center font-normal cursor-pointer"
               >
                 <Edit2 size={16} variant="Bold" />
