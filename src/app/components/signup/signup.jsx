@@ -13,15 +13,15 @@ const SignUpPage = () => {
   const [form] = Form.useForm();
   const [loading, setLoading] = useState(false);
   const [isEnabled, setIsEnabled] = useState(false);
+  const [countryCode, setCountryCode] = useState("+1");
   const router = useRouter();
-  const nameInputRef = useRef(null); // Ref for Restaurant Name input
+  const nameInputRef = useRef(null);
 
   const handlePhoneChange = (e) => {
     const onlyDigits = e.target.value.replace(/\D/g, "");
     if (onlyDigits.length <= 10) {
       form.setFieldsValue({ phone: onlyDigits });
 
-      // Focus restaurant name field once phone is 10 digits
       if (onlyDigits.length === 10 && nameInputRef.current) {
         nameInputRef.current.focus();
       }
@@ -38,10 +38,13 @@ const SignUpPage = () => {
 
   const onFinish = async (values) => {
     const { phone, name } = values;
+
+    console.log(values, countryCode, "fffff");
     try {
       setLoading(true);
       const response = await clientApi.post("/merchant/sendOTP", {
-        phone,
+        phone: phone,
+        countryCode: countryCode,
         name,
       });
       message.success("OTP sent successfully");
@@ -56,10 +59,8 @@ const SignUpPage = () => {
 
   return (
     <div className="flex min-h-screen">
-      {/* Left blank space */}
       <div className="w-full bg-white hidden lg:block"></div>
 
-      {/* Right form section */}
       <div className="relative flex w-[40rem] items-start justify-start pl-[4.625rem] pt-[2.8rem] flex-shrink-0 bg-[#F9F9F9]">
         <div className="max-w-[30rem]">
           <div className="w-[18.25rem]">
@@ -92,37 +93,31 @@ const SignUpPage = () => {
                 label="Phone Number"
                 name="phone"
                 rules={[
-                  {
-                    required: true,
-                    message: "Phone number is required",
-                  },
+                  { required: true, message: "Phone number is required" },
                   {
                     len: 10,
                     message: "Phone number must be exactly 10 digits",
                   },
                 ]}
               >
-                <div className="flex w-[26rem] h-[3.12rem] rounded-[12px] border border-[#d9d9d9] overflow-hidden">
-                  <div className="bg-[#f5f5f5] px-4 flex items-center justify-center text-[#121613] font-medium text-[16px]">
-                    +1
-                  </div>{" "}
+                <div className="flex w-[26rem] h-[3.12rem] rounded-[12px] border border-[#d9d9d9] overflow-hidden bg-white">
+                  {/* Country code dropdown */}
+                  <div className="relative w-[5.5rem] border-r border-[#d9d9d9] flex items-center justify-center bg-[#f5f5f5] text-[#121613] font-medium text-[16px]">
+                    <select
+                      value={countryCode}
+                      onChange={(e) => setCountryCode(e.target.value)}
+                      className="w-full h-full px-2 bg-transparent outline-none appearance-none cursor-pointer"
+                    >
+                      <option value="+1">+1</option>
+                      <option value="+91">+91</option>
+                    </select>
+                  </div>
+
+                  {/* Number input */}
                   <input
-                    type="text"
+                    type="number"
                     inputMode="numeric"
-                    pattern="[0-9]*"
                     maxLength={10}
-                    onKeyDown={(e) => {
-                      const allowedKeys = [
-                        "Backspace",
-                        "ArrowLeft",
-                        "ArrowRight",
-                        "Delete",
-                        "Tab",
-                      ];
-                      if (!/^\d$/.test(e.key) && !allowedKeys.includes(e.key)) {
-                        e.preventDefault();
-                      }
-                    }}
                     onChange={handlePhoneChange}
                     placeholder="Enter Phone Number"
                     className="flex-1 px-4 text-[16px] text-[#121613] placeholder-[#c2c2c2] outline-none border-none bg-white"
@@ -138,10 +133,7 @@ const SignUpPage = () => {
                   </span>
                 }
                 rules={[
-                  {
-                    required: true,
-                    message: "Restaurant name is required",
-                  },
+                  { required: true, message: "Restaurant name is required" },
                   {
                     pattern: /^[A-Za-z ]+$/,
                     message: "Only letters and spaces are allowed",

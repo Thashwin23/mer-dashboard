@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import { Switch, message } from "antd";
+import { Switch, Tooltip, message } from "antd";
 import { Scanning } from "iconsax-reactjs";
 import QRPosterDrawer from "./QrCodeDrawer";
 import { handleApiError } from "@/app/helpers/ErrorHandling";
@@ -30,7 +30,11 @@ const CounterStatusCard = ({ data }) => {
   const onClose = () => setOpen(false);
 
   return (
-    <div className="flex sticky justify-between items-center px-12 bg-[#e4e4e4] h-[3.8rem] p-4 w-full">
+    <div
+      className={`flex ${
+        isActive ? " bg-[#a5eec1]" : " bg-red-100"
+      } sticky justify-between items-center px-12 bg-[#e4e4e4] h-[3.8rem] p-4 w-full`}
+    >
       <div>
         <h3 className="text-[16px] font-semibold text-black mb-0">
           {data?.name}
@@ -44,19 +48,20 @@ const CounterStatusCard = ({ data }) => {
           className={`flex items-center gap-2 ${
             isActive
               ? "text-green-500 bg-[#D8EFE1]"
-              : "text-[#f5a756] bg-[#f0e4d5]"
+              : "text-[#fa703e] bg-red-50"
           } px-3 py-1.5 rounded-[10px] font-medium text-sm cursor-pointer`}
         >
           <span>{isActive ? "Counter Active" : "Counter Inactive"}</span>
           <Switch size="small" checked={isActive} loading={loading} />
         </div>
-
-        <div
-          className="bg-[#e3e3e3] p-2 pr-3 rounded-[10px] w-[38px] h-[38px] cursor-pointer transition hover:bg-white"
-          onClick={showDrawer}
-        >
-          <Scanning size={24} color="#22c55e" variant="Bulk" />
-        </div>
+        <Tooltip title="QR Code">
+          <div
+            className="bg-[#ffff] flex items-center justify-center p-2 rounded-[10px] w-[38px] h-[38px] cursor-pointer transition"
+            onClick={showDrawer}
+          >
+            <Scanning size={24} color="#22c55e" variant="Bulk" />
+          </div>
+        </Tooltip>
 
         <QRPosterDrawer open={open} onClose={onClose} id={data?.counterId} />
       </div>

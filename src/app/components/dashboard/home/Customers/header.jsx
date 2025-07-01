@@ -20,9 +20,9 @@ const CustomerHeader = ({ totalCustomers = 0, totalOffers = 0 }) => {
       </div>
 
       {/* Right Section: Status Tag */}
-      <div className="bg-[#36bc69] text-white px-4 py-2 rounded-lg text-sm font-medium">
+      {/* <div className="bg-[#36bc69] text-white px-4 py-2 rounded-lg text-sm font-medium">
         Counter open
-      </div>
+      </div> */}
     </div>
   );
 };

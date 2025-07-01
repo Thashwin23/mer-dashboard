@@ -10,25 +10,15 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
-const DemoBarChart = () => {
-  const rawData = [
-    { Mon: 18 },
-    { Tue: 9 },
-    { Wed: 14 },
-    { Thu: 22 },
-    { Fri: 7 },
-    { Sat: 16 },
-    { Sun: 12 },
-  ];
-
-  const data = rawData.map((entry) => {
+const DemoBarChart = ({ data }) => {
+  const Data = data?.map((entry) => {
     const [day, value] = Object.entries(entry)[0];
     return { day, value };
   });
 
   return (
     <ResponsiveContainer width="100%">
-      <BarChart data={data} margin={{ top: 20, right: 30, left: 0 }}>
+      <BarChart data={Data} margin={{ top: 20, right: 30, left: 0 }}>
         <defs>
           <linearGradient id="greenGradient" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#36BC69" />

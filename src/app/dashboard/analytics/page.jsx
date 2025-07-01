@@ -1,16 +1,15 @@
 "use client";
-import { Segmented } from "antd";
-import { useEffect, useState } from "react";
-import dynamic from "next/dynamic";
+import AnalyticsSummaryCards from "@/app/components/dashboard/home/Analytics/AnaltyicsSummary";
+import ChartComponent from "@/app/components/dashboard/home/Analytics/AnalyticsChart";
+import AnalyticsTableSection from "@/app/components/dashboard/home/Analytics/AnalyticsTable";
+import CustomerTrends from "@/app/components/dashboard/home/Analytics/CustomerTrends";
+import getMetricKey from "@/app/components/dashboard/home/Analytics/helper/filterfunction";
+import RestaurantSummary from "@/app/components/dashboard/home/Analytics/RestaurantSummary";
 import clientApi from "@/app/helpers/ClientApi";
 import { handleApiError } from "@/app/helpers/ErrorHandling";
-import getMetricKey from "@/app/components/dashboard/home/Analytics/helper/filterfunction";
-import ChartComponent from "@/app/components/dashboard/home/Analytics/AnalyticsChart";
-import AnalyticsSummaryCards from "@/app/components/dashboard/home/Analytics/AnaltyicsSummary";
-import AnalyticsTableSection from "@/app/components/dashboard/home/Analytics/AnalyticsTable";
-import RestaurantSummary from "@/app/components/dashboard/home/Analytics/RestaurantSummary";
-import CustomerTrends from "@/app/components/dashboard/home/Analytics/CustomerTrends";
-import DemoBarChart from "@/app/components/dashboard/home/Analytics/chart";
+import { Segmented } from "antd";
+import { useEffect, useState } from "react";
+// import DemoBarChart from "@/app/components/dashboard/home/Analytics/chart";
 
 export default function AnalyticsLayout() {
   const [summaryData, setSummaryData] = useState({});
@@ -43,20 +42,20 @@ export default function AnalyticsLayout() {
     fetchSummary();
   }, []);
 
-  useEffect(() => {
-    const fetchScatterData = async () => {
-      setLoading(true);
-      try {
-        const response = await clientApi.get("/merchant/scatter");
-        setData(response.data);
-      } catch (error) {
-        handleApiError(error);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchScatterData();
-  }, []);
+  // useEffect(() => {
+  //   const fetchScatterData = async () => {
+  //     setLoading(true);
+  //     try {
+  //       const response = await clientApi.get("/merchant/scatter");
+  //       setData(response.data);
+  //     } catch (error) {
+  //       handleApiError(error);
+  //     } finally {
+  //       setLoading(false);
+  //     }
+  //   };
+  //   fetchScatterData();
+  // }, []);
 
   // 🔁 Fetch filterData every time `rightValue` changes
   useEffect(() => {
@@ -130,7 +129,7 @@ export default function AnalyticsLayout() {
           +--
           {/* RIGHT COLUMN */}
           <div className="w-1/2 flex flex-col gap-[8px] ">
-            <div className="w-full flex flex-col ">
+            {/* <div className="w-full flex flex-col ">
               <div className="text-[#636363] text-[24px] font-bold mb-[1rem]">
                 Week wise Offer claim
               </div>
@@ -138,7 +137,7 @@ export default function AnalyticsLayout() {
                 <DemoBarChart data={data} loading={loading} />
               </div>
               -
-            </div>
+            </div> */}
             <div className=" w-full flex flex-col">
               <div className="text-[#636363] text-[24px] font-bold mb-[1rem]">
                 Active offers summary

@@ -7,11 +7,12 @@ import {
   Form,
   Input,
   message,
+  Select,
   Slider,
   Switch,
   TimePicker,
 } from "antd";
-import { CalendarCircle, Pause, Trash } from "iconsax-reactjs";
+import { ArrowCircleDown, CalendarCircle, Pause, Trash } from "iconsax-reactjs";
 import { useState } from "react";
 import dayjs from "dayjs";
 import clientApi from "@/app/helpers/ClientApi";
@@ -36,14 +37,15 @@ export default function CreateOfferDrawer({ open, onClose }) {
     discAmount: "",
     minAmount: "",
     maxOffer: "",
+    // code: "",
     activeDays: [],
     validFrom: null,
     validTo: null,
     activeHours: { from: null, to: null },
     firstTimeCustomerOnly: false,
     usageRestrictionsEnabled: true, // controls isActive
-    timesPerUser: 1,
-    timesRedeemable: 1,
+    timesPerUser: "",
+    timesRedeemable: 6,
     description: "",
   });
   console.log(formData, "formdata");
@@ -181,6 +183,28 @@ export default function CreateOfferDrawer({ open, onClose }) {
                   onChange={(e) => handleChange("offerCode", e.target.value)}
                 />
               </Form.Item>
+              {/* <Form.Item
+                label={<span className={labelStyle}>User Segment</span>}
+              >
+                <div>
+                  <Select
+                    size="large"
+                    value={formData.code || undefined}
+                    onChange={(value) => handleChange("code", value)}
+                    options={[
+                      { value: "ARC", label: "Active repeat customers" },
+                      { value: "1TC", label: "One time customers" },
+                      { value: "HSU", label: "High spend users" },
+                      { value: "LEU", label: "Low engagement users" },
+                    ]}
+                    placeholder="Choose user segment"
+                    optionRender={(option) => <div>{option.label}</div>}
+                    suffixIcon={<ArrowCircleDown />}
+                    className={inputStyle}
+                    popupClassName="!rounded-lg"
+                  />
+                </div>
+              </Form.Item> */}
             </div>
 
             {/* Offer Type */}
@@ -499,7 +523,7 @@ export default function CreateOfferDrawer({ open, onClose }) {
                 >
                   <SliderWithValueBox
                     min={1}
-                    max={10}
+                    max={20}
                     value={formData?.timesRedeemable}
                     onChange={(val) => handleChange("timesRedeemable", val)}
                   />
