@@ -40,7 +40,6 @@ const LoginPage = () => {
   };
 
   const onFinish = async (values) => {
-    console.log(values);
     const { phone, password } = values;
     setLoading(true);
     try {

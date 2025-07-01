@@ -39,7 +39,6 @@ const SignUpPage = () => {
   const onFinish = async (values) => {
     const { phone, name } = values;
 
-    console.log(values, countryCode, "fffff");
     try {
       setLoading(true);
       const response = await clientApi.post("/merchant/sendOTP", {

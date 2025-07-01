@@ -48,7 +48,6 @@ export default function CreateOfferDrawer({ open, onClose }) {
     timesRedeemable: 6,
     description: "",
   });
-  console.log(formData, "formdata");
 
   const setNullFields = () => {
     setFormData([]);

@@ -8,9 +8,9 @@ export default function AccountDeletion() {
   const [form] = Form.useForm();
 
   const handleDelete = () => {
-    form.validateFields().then(() => {
-      console.log("Account deletion confirmed");
-    });
+    // form.validateFields().then(() => {
+    //   console.log("Account deletion confirmed");
+    // });
   };
 
   return (
