@@ -4,6 +4,7 @@ import TransactionTablePanel from "@/app/components/dashboard/home/Home/restaura
 import CustomerInteractionPanel from "@/app/components/dashboard/home/Home/customerBilling";
 import CounterStatusCard from "@/app/components/dashboard/home/Home/header";
 import { serverApi } from "@/app/helpers/ServerApi";
+import TourGuide from "@/app/components/dashboard/home/Tour/TourGuide";
 
 export const dynamic = "force-dynamic";
 
@@ -31,6 +32,8 @@ export default async function DashboardLayout() {
             <CustomerInteractionPanel />
           </div>
         </div>
+
+        <TourGuide data={overviewData?.data?.ongoingOffers} />
       </div>
     </>
   );

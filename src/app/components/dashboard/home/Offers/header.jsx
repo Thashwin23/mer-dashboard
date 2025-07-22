@@ -6,9 +6,7 @@ import { Pause } from "iconsax-reactjs"; // You can change this icon if needed
 import { useState } from "react";
 import CreateOfferDrawer from "./CreateOfferDrawer";
 
-const OffersHeader = ({ data }) => {
-  const [open, setOpen] = useState(false);
-
+const OffersHeader = ({ data, open, setOpen }) => {
   const pauseAllOffer = async (id) => {
     try {
       setLoading(true);
