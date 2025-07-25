@@ -1,75 +1,199 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { EllipsisOutlined } from "@ant-design/icons";
-import { Button, Space, Tour } from "antd";
+import { Button, ConfigProvider, Modal } from "antd";
+import { ArrowRight2, DiscountShape } from "iconsax-react";
+import gift from "@/../public/assests/gift.svg";
+import card from "@/../public/assests/card.png";
+import Image from "next/image";
 
 const TourGuide = ({ data }) => {
   const router = useRouter();
-
-  const ref1 = useRef(null);
-  const ref2 = useRef(null);
-  const ref3 = useRef(null);
-
   const [open, setOpen] = useState(false);
-  const tourCompletedRef = useRef(false); // ✅ in-memory persistence
+  const [step, setStep] = useState(0);
 
   useEffect(() => {
-    if (data.length === 0 && !tourCompletedRef.current) {
+    if (data.length === 0) {
       setOpen(true);
     }
   }, [data]);
 
-  const steps = [
-    {
-      title: "Upload File",
-      description: "Put your files here.",
-      cover: (
-        <img
-          alt="tour.png"
-          src="https://user-images.githubusercontent.com/5378891/197385811-55df8480-7ff4-44bd-9d43-a7dade598d70.png"
-        />
-      ),
-      target: () => ref1.current,
-    },
-    {
-      title: "Save",
-      description: "Save your changes.",
-      target: () => ref2.current,
-    },
-    {
-      title: "Other Actions",
-      description: "Click to see other actions.",
-      target: () => ref3.current,
-    },
-  ];
+  const handleNext = () => {
+    if (step === 2) {
+      setOpen(false);
+      router.push("/dashboard/offers?setOpen=true");
+    } else {
+      setStep((prev) => prev + 1);
+    }
+  };
 
-  const handleFinish = () => {
-    tourCompletedRef.current = true; // ✅ persist completion
+  const handleCancel = () => {
     setOpen(false);
-    router.push("/dashboard/offers?setOpen=true");
+    setStep(0);
   };
 
   return (
-    <>
-      <Space>
-        <Button ref={ref1}>Upload</Button>
-        <Button ref={ref2} type="primary">
-          Save
-        </Button>
-        <Button ref={ref3} icon={<EllipsisOutlined />} />
-      </Space>
+    <Modal
+      classNames={{ content: "!p-0 !overflow-hidden" }}
+      open={open}
+      footer={null}
+      onCancel={handleCancel}
+      width={550}
+      closable={false}
+    >
+      {/* Modal 1 */}
+      {step === 0 && (
+        <div className="flex flex-col items-center ">
+          <div className="flex flex-col items-center justify-center px-4 py-2 pt-4 w-full bg-[#E6F7ED]">
+            <Image
+              src={gift}
+              alt="Onboarding Complete"
+              className="w-20 h-20 mb-4"
+            />
+            <h2 className="text-xl font-bold text-[#36BC69] mb-1 ">
+              You're all set!
+            </h2>
+            <p className="text-[#3a3a3a] font-normal text-sm mb-6  ">
+              Your onboarding is complete and your store is now live.
+            </p>
+          </div>
 
-      <Tour
-        open={open}
-        onClose={() => setOpen(false)}
-        steps={steps}
-        type="primary"
-        mask={false}
-        onFinish={handleFinish}
-      />
-    </>
+          <div className="w-full flex px-4 py-1  justify-between items-center gap-2">
+            <DiscountShape variant="Linear" size={96} color="#F5BC00" />
+            <div className="flex flex-col gap-1">
+              <h3 className="text-[#E3AA02] font-semibold text-lg">
+                You're on free Growth Plan
+              </h3>
+              <div className="text-[#535353] font-medium text-xs"></div>
+              This free plan ends in 2 months.
+              <br />
+              Discover our plans to find tools for faster growth and more
+              customers.
+            </div>
+          </div>
+
+          <div className="flex justify-end w-full gap-2 mx-6 my-4">
+            <ConfigProvider
+              theme={{
+                components: {
+                  Button: {
+                    colorPrimary: "#36BC69", // text color
+                    colorBgContainer: "#E7F7ED", // background for default/ghost type
+                    colorBorder: "#E7F7ED", // border color (if needed)
+                    ghostBg: "#E7F7ED", // for ghost or default types
+                  },
+                },
+              }}
+            >
+              <Button
+                type="default"
+                size="small"
+                onClick={() => window.open("/pricing", "_blank")}
+                style={{
+                  backgroundColor: "#E7F7ED",
+                  color: "#36BC69",
+                  border: "none",
+                }}
+              >
+                View Plans
+              </Button>
+            </ConfigProvider>
+            <div className="flex items-center justify-between mr-4">
+              <Button size="small" type="primary" onClick={handleNext}>
+                Next <ArrowRight2 size={16} />
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal 2 */}
+      {step === 1 && (
+        <div className="text-left p-4">
+          <h2 className="text-lg font-bold mb-1">How vitepe works</h2>
+          <p className="text-[#535353] font-normal text-sm mb-4">
+            See how users claim offers and how you can manage offers
+            effortlessly.
+          </p>
+          <video
+            controls
+            className="w-full h-[220px] object-contain rounded-lg border border-[#E0E0E0] bg-[#F5F5F5] mb-4"
+          >
+            <source
+              src="https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4"
+              type="video/mp4"
+            />
+            Your browser does not support the video tag.
+          </video>
+
+          <div className="flex w-full items-center justify-end">
+            <Button type="primary" onClick={handleNext} size="small">
+              Next <ArrowRight2 size={16} className="ml-2" />
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {/* Modal 3 */}
+      {step === 2 && (
+        <div className="w-fit rounded-lg">
+          <Image
+            src={card}
+            alt="Offer Setup"
+            className="w-full h-[160px] object-fill mb-4"
+          />
+          <div className="px-6 mb-6">
+            <h2 className="text-base font-bold mb-1">
+              Start by Creating Your First Offer
+            </h2>
+            <div className="text-gray-600 text-sm mb-4 flex flex-col gap-2">
+              <p>
+                Now that your profile is live, create your first offer and start
+                reaching users in your area.
+              </p>
+              <p>
+                Offers draw attention to your Vitepe store. They help you stand
+                out and attract new customers.
+              </p>
+            </div>
+
+            <div className="flex justify-end gap-2">
+              <ConfigProvider
+                theme={{
+                  components: {
+                    Button: {
+                      colorPrimary: "#36BC69", // text color
+                      colorBgContainer: "#E7F7ED", // background for default/ghost type
+
+                      ghostBg: "#E7F7ED", // for ghost or default types
+                    },
+                  },
+                }}
+              >
+                <Button
+                  size="small"
+                  onClick={() => setOpen(false)}
+                  style={{
+                    backgroundColor: "#E7F7ED",
+                    color: "#36BC69",
+                    border: "none",
+                  }}
+                >
+                  Maybe Later
+                </Button>
+              </ConfigProvider>
+
+              <div className="flex items-center justify-between">
+                <Button type="primary" onClick={handleNext} size="small">
+                  Take me there <ArrowRight2 size={16} />
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </Modal>
   );
 };
 
