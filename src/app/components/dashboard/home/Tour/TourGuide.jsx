@@ -6,6 +6,7 @@ import { Button, ConfigProvider, Modal } from "antd";
 import { ArrowRight2, DiscountShape } from "iconsax-react";
 import gift from "@/../public/assests/gift.svg";
 import card from "@/../public/assests/card.png";
+import discount from "@/../public/assests/discount-shape.svg";
 import Image from "next/image";
 
 const TourGuide = ({ data }) => {
@@ -50,7 +51,7 @@ const TourGuide = ({ data }) => {
             <Image
               src={gift}
               alt="Onboarding Complete"
-              className="w-20 h-20 mb-4"
+              className="w-26 h-26 mb-2"
             />
             <h2 className="text-xl font-bold text-[#36BC69] mb-1 ">
               You're all set!
@@ -61,9 +62,13 @@ const TourGuide = ({ data }) => {
           </div>
 
           <div className="w-full flex px-6 py-1 h-[8rem] justify-start items-start gap-2 mt-4">
-            <DiscountShape variant="Linear" size={96} color="#F5BC00" />
+            <Image
+              src={discount}
+              alt="Onboarding Complete"
+              className="w-18 h-18 "
+            />
             <div className="flex flex-col gap-1">
-              <h3 className="text-[#E3AA02] font-semibold text-lg">
+              <h3 className="text-[#F5BC00] font-semibold text-lg">
                 You're on free Growth Plan
               </h3>
               <div className="text-[#535353] font-medium text-xs"></div>
@@ -139,7 +144,7 @@ const TourGuide = ({ data }) => {
           <Image
             src={card}
             alt="Offer Setup"
-            className="w-full h-[16rem] object-fill mb-4"
+            className="w-full h-[18rem] object-fill mb-4"
           />
           <div className=" px-12 mb-6 h-52  flex flex-col justify-between">
             <div>
@@ -159,7 +164,7 @@ const TourGuide = ({ data }) => {
               </div>
             </div>
 
-            <div className="flex justify-end gap-2">
+            <div className="flex justify-end gap-2 mb-4">
               <ConfigProvider
                 theme={{
                   components: {
