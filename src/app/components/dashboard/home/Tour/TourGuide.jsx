@@ -38,14 +38,15 @@ const TourGuide = ({ data }) => {
       classNames={{ content: "!p-0 !overflow-hidden" }}
       open={open}
       footer={null}
+      centered
       onCancel={handleCancel}
-      width={550}
+      width={700}
       closable={false}
     >
       {/* Modal 1 */}
       {step === 0 && (
         <div className="flex flex-col items-center ">
-          <div className="flex flex-col items-center justify-center px-4 py-2 pt-4 w-full bg-[#E6F7ED]">
+          <div className="flex flex-col items-center h-[14rem] justify-center px-4 py-2 pt-4 w-full bg-[#E6F7ED]">
             <Image
               src={gift}
               alt="Onboarding Complete"
@@ -59,7 +60,7 @@ const TourGuide = ({ data }) => {
             </p>
           </div>
 
-          <div className="w-full flex px-4 py-1  justify-between items-center gap-2">
+          <div className="w-full flex px-4 py-1 h-[8rem] justify-start items-start gap-2 mt-4">
             <DiscountShape variant="Linear" size={96} color="#F5BC00" />
             <div className="flex flex-col gap-1">
               <h3 className="text-[#E3AA02] font-semibold text-lg">
@@ -73,7 +74,7 @@ const TourGuide = ({ data }) => {
             </div>
           </div>
 
-          <div className="flex justify-end w-full gap-2 mx-6 my-4">
+          <div className="flex justify-end w-full gap-3 mx-6 my-4">
             <ConfigProvider
               theme={{
                 components: {
@@ -88,7 +89,7 @@ const TourGuide = ({ data }) => {
             >
               <Button
                 type="default"
-                size="small"
+                size="large"
                 onClick={() => window.open("/pricing", "_blank")}
                 style={{
                   backgroundColor: "#E7F7ED",
@@ -99,8 +100,8 @@ const TourGuide = ({ data }) => {
                 View Plans
               </Button>
             </ConfigProvider>
-            <div className="flex items-center justify-between mr-4">
-              <Button size="small" type="primary" onClick={handleNext}>
+            <div className="flex items-center justify-between mr-6">
+              <Button size="large" type="primary" onClick={handleNext}>
                 Next <ArrowRight2 size={16} />
               </Button>
             </div>
@@ -110,7 +111,7 @@ const TourGuide = ({ data }) => {
 
       {/* Modal 2 */}
       {step === 1 && (
-        <div className="text-left p-4">
+        <div className="text-left p-4 px-6">
           <h2 className="text-lg font-bold mb-1">How vitepe works</h2>
           <p className="text-[#535353] font-normal text-sm mb-4">
             See how users claim offers and how you can manage offers
@@ -118,7 +119,7 @@ const TourGuide = ({ data }) => {
           </p>
           <video
             controls
-            className="w-full h-[220px] object-contain rounded-lg border border-[#E0E0E0] bg-[#F5F5F5] mb-4"
+            className="w-full h-[19rem] object-contain rounded-lg border border-[#E0E0E0] bg-[#F5F5F5] mb-6"
           >
             <source
               src="https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4"
@@ -128,7 +129,7 @@ const TourGuide = ({ data }) => {
           </video>
 
           <div className="flex w-full items-center justify-end">
-            <Button type="primary" onClick={handleNext} size="small">
+            <Button type="primary" onClick={handleNext} size="large">
               Next <ArrowRight2 size={16} className="ml-2" />
             </Button>
           </div>
@@ -137,25 +138,28 @@ const TourGuide = ({ data }) => {
 
       {/* Modal 3 */}
       {step === 2 && (
-        <div className="w-fit rounded-lg">
+        <div className="w-full rounded-lg">
           <Image
             src={card}
             alt="Offer Setup"
-            className="w-full h-[160px] object-fill mb-4"
+            className="w-full h-[14rem] object-fill mb-4"
           />
-          <div className="px-6 mb-6">
-            <h2 className="text-base font-bold mb-1">
-              Start by Creating Your First Offer
-            </h2>
-            <div className="text-gray-600 text-sm mb-4 flex flex-col gap-2">
-              <p>
-                Now that your profile is live, create your first offer and start
-                reaching users in your area.
-              </p>
-              <p>
-                Offers draw attention to your Vitepe store. They help you stand
-                out and attract new customers.
-              </p>
+          <div className="px-6 mb-6 h-48  flex flex-col justify-between">
+            <div>
+              {" "}
+              <h2 className="text-base font-bold mb-6">
+                Start by Creating Your First Offer
+              </h2>
+              <div className="text-gray-600 text-sm flex flex-col gap-3">
+                <p>
+                  Now that your profile is live, create your first offer and
+                  start reaching users in your area.
+                </p>
+                <p>
+                  Offers draw attention to your Vitepe store. They help you
+                  stand out and attract new customers.
+                </p>
+              </div>
             </div>
 
             <div className="flex justify-end gap-2">
@@ -172,7 +176,7 @@ const TourGuide = ({ data }) => {
                 }}
               >
                 <Button
-                  size="small"
+                  size="large"
                   onClick={() => setOpen(false)}
                   style={{
                     backgroundColor: "#E7F7ED",
@@ -185,7 +189,7 @@ const TourGuide = ({ data }) => {
               </ConfigProvider>
 
               <div className="flex items-center justify-between">
-                <Button type="primary" onClick={handleNext} size="small">
+                <Button type="primary" onClick={handleNext} size="large">
                   Take me there <ArrowRight2 size={16} />
                 </Button>
               </div>
