@@ -40,13 +40,13 @@ const TourGuide = ({ data }) => {
       footer={null}
       centered
       onCancel={handleCancel}
-      width={700}
+      width={620}
       closable={false}
     >
       {/* Modal 1 */}
       {step === 0 && (
         <div className="flex flex-col items-center ">
-          <div className="flex flex-col items-center h-[14rem] justify-center px-4 py-2 pt-4 w-full bg-[#E6F7ED]">
+          <div className="flex flex-col items-center h-[14rem] justify-center px-4 py-3 pt-4 w-full bg-[#E6F7ED]">
             <Image
               src={gift}
               alt="Onboarding Complete"
@@ -55,12 +55,12 @@ const TourGuide = ({ data }) => {
             <h2 className="text-xl font-bold text-[#36BC69] mb-1 ">
               You're all set!
             </h2>
-            <p className="text-[#3a3a3a] font-normal text-sm mb-6  ">
+            <p className="text-[#3a3a3a] font-normal text-sm mb-4  ">
               Your onboarding is complete and your store is now live.
             </p>
           </div>
 
-          <div className="w-full flex px-4 py-1 h-[8rem] justify-start items-start gap-2 mt-4">
+          <div className="w-full flex px-6 py-1 h-[8rem] justify-start items-start gap-2 mt-4">
             <DiscountShape variant="Linear" size={96} color="#F5BC00" />
             <div className="flex flex-col gap-1">
               <h3 className="text-[#E3AA02] font-semibold text-lg">
@@ -119,12 +119,9 @@ const TourGuide = ({ data }) => {
           </p>
           <video
             controls
-            className="w-full h-[19rem] object-contain rounded-lg border border-[#E0E0E0] bg-[#F5F5F5] mb-6"
+            className="w-full h-[19rem] object-fill rounded-lg border border-[#E0E0E0] bg-[#F5F5F5] mb-6"
           >
-            <source
-              src="https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4"
-              type="video/mp4"
-            />
+            <source src="/assests/video.mp4" type="video/mp4" />
             Your browser does not support the video tag.
           </video>
 
@@ -142,9 +139,9 @@ const TourGuide = ({ data }) => {
           <Image
             src={card}
             alt="Offer Setup"
-            className="w-full h-[14rem] object-fill mb-4"
+            className="w-full h-[16rem] object-fill mb-4"
           />
-          <div className="px-6 mb-6 h-48  flex flex-col justify-between">
+          <div className=" px-12 mb-6 h-52  flex flex-col justify-between">
             <div>
               {" "}
               <h2 className="text-base font-bold mb-6">
