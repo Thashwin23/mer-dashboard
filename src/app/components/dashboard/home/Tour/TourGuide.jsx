@@ -17,9 +17,10 @@ const TourGuide = ({ data }) => {
   const [step, setStep] = useState(0);
   const [growthPlanData, setgrowthPlanData] = useState([]);
   const [loading, setLoading] = useState(false);
+  const isFree = false;
 
   useEffect(() => {
-    if (data.length === 0) {
+    if (data == false) {
       setOpen(true);
     }
   }, [data]);
@@ -89,10 +90,10 @@ const TourGuide = ({ data }) => {
             />
             <div className="flex flex-col gap-1">
               <h3 className="text-[#F5BC00] font-semibold text-lg">
-                You're on free Growth Plan
+                You're on {isFree ? "free " : "the "}Growth Plan
               </h3>
               <div className="text-[#535353] font-medium text-xs"></div>
-              This free plan ends in 2 months.
+              This plan ends in 2 months.
               <br />
               Discover our plans to find tools for faster growth and more
               customers.

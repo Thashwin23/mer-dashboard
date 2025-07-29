@@ -43,15 +43,15 @@ const CustomerInteractionPanel = () => {
     }
   };
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      fetchCustomer();
-    }, 5000);
-    // 🔁 Cleanup function
-    return () => {
-      clearInterval(interval); // stops the interval when component unmounts
-    };
-  }, []);
+  // useEffect(() => {
+  //   const interval = setInterval(() => {
+  //     fetchCustomer();
+  //   }, 5000);
+  //   // 🔁 Cleanup function
+  //   return () => {
+  //     clearInterval(interval); // stops the interval when component unmounts
+  //   };
+  // }, []);
 
   const handleChange = (e) => {
     const val = e.target.value;
@@ -171,21 +171,22 @@ const CustomerInteractionPanel = () => {
 
   return (
     <div className="w-full">
-      <div className="mb-4 flex justify-end m-2">
-        <Button
-          type="primary"
-          size="small"
-          onClick={fetchCustomer}
-          className="!p-2"
-        >
-          Fetch Customer
-        </Button>
-      </div>
-
       {!customer && (
-        <div className="text-center text-gray-500">
-          Awaiting customer scan...
-        </div>
+        <>
+          <div className="mb-4 flex justify-start m-2">
+            <Button
+              type="primary"
+              size="small"
+              onClick={fetchCustomer}
+              className="!p-2"
+            >
+              Fetch Customer
+            </Button>
+          </div>
+          <div className="text-center text-gray-500">
+            Awaiting customer scan...
+          </div>
+        </>
       )}
 
       {customer && step === 1 && (

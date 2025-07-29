@@ -33,7 +33,7 @@ export default async function DashboardLayout() {
           </div>
         </div>
 
-        <TourGuide data={overviewData?.data?.ongoingOffers} />
+        <TourGuide data={false} />
       </div>
     </>
   );
