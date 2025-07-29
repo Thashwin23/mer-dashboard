@@ -478,6 +478,30 @@ export default function CreateOfferDrawer({ open, onClose }) {
               </div>
             </div>
 
+            {/* user segment */}
+            <div>
+              <span className="font-bold text-[#969D99] text-[19px] mb-2  ">
+                User Segment
+              </span>
+              <div className="border px-3 pt-2 rounded-xl pb-4 mt-2  ">
+                <div className={labelStyle}>Choose user segment</div>
+                <Select
+                  onChange={(value) => handleChange("code", value)}
+                  options={[
+                    { value: "ARC", label: "Active repeat customers" },
+                    { value: "1TC", label: "One time customers" },
+                    { value: "HSU", label: "High spend users" },
+                    { value: "LEU", label: "Low engagement users" },
+                    { value: "all", label: "All" },
+                  ]}
+                  placeholder="Choose user segment"
+                  className="!w-full placeholder:!text-[#535353] !h-[2.5rem] !rounded-2xl mt-2"
+                  suffixIcon={<ArrowCircleDown></ArrowCircleDown>}
+                  classNames={{ popup: " !rounded-2xl" }}
+                />
+              </div>
+            </div>
+
             {/* Usage Restrictions */}
             <div>
               <span className="font-bold text-[#969D99] text-[19px]  ">
