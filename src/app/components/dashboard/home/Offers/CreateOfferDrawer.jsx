@@ -489,11 +489,11 @@ export default function CreateOfferDrawer({ open, onClose }) {
                 <Select
                   onChange={(value) => handleChange("code", value)}
                   options={[
+                    { value: "all", label: "All" },
                     { value: "ARC", label: "Active repeat customers" },
                     { value: "1TC", label: "One time customers" },
                     { value: "HSU", label: "High spend users" },
                     { value: "LEU", label: "Low engagement users" },
-                    { value: "all", label: "All" },
                   ]}
                   placeholder="Choose user segment"
                   className="!w-full placeholder:!text-[#535353] !h-[2.5rem] !rounded-2xl mt-2"
@@ -509,8 +509,8 @@ export default function CreateOfferDrawer({ open, onClose }) {
                 Usage Restrictions
               </span>
               <div className="border px-3 pt-5 rounded-xl mt-2 ">
-                <div className="flex items-center gap-2 mb-3">
-                  <Switch
+                {/* <div className="flex items-center gap-2 mb-3">
+                  {/* <Switch
                     size="medium"
                     checked={formData?.firstTimeCustomerOnly}
                     onChange={(val) =>
@@ -519,8 +519,8 @@ export default function CreateOfferDrawer({ open, onClose }) {
                   />
                   <span className="text-[#000]  font-medium">
                     First time Customers only
-                  </span>
-                </div>
+                  </span> */}
+                {/* </div>  */}
 
                 <Form.Item
                   label={

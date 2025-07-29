@@ -173,7 +173,7 @@ const CustomerInteractionPanel = () => {
     <div className="w-full">
       {!customer && (
         <>
-          <div className="mb-4 flex justify-start m-2">
+          <div className="mb-4 flex justify-end m-2">
             <Button
               type="primary"
               size="small"
