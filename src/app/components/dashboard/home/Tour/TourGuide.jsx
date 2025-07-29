@@ -8,17 +8,37 @@ import gift from "@/../public/assests/gift.svg";
 import card from "@/../public/assests/card.png";
 import discount from "@/../public/assests/discount-shape.svg";
 import Image from "next/image";
+import clientApi from "@/app/helpers/ClientApi";
+import { handleApiError } from "@/app/helpers/ErrorHandling";
 
 const TourGuide = ({ data }) => {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0);
+  const [growthPlanData, setgrowthPlanData] = useState([]);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (data.length === 0) {
       setOpen(true);
     }
   }, [data]);
+
+  // useEffect(() => {
+  //   const fetchData = async () => {
+  //     setLoading(true);
+  //     try {
+  //       const Response = await clientApi.get(`/`);
+  //       setgrowthPlanData(Response.data);
+  //     } catch (error) {
+  //       handleApiError(error);
+  //     } finally {
+  //       setLoading(false);
+  //     }
+  //   };
+
+  //   fetchData();
+  // }, []);
 
   const handleNext = () => {
     if (step === 2) {
