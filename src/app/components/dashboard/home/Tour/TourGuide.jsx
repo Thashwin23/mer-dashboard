@@ -144,6 +144,8 @@ const TourGuide = ({ data }) => {
             effortlessly.
           </p>
           <video
+            autoPlay
+            loop
             controls
             className="w-full h-[19rem] object-fill rounded-lg border border-[#E0E0E0] bg-[#F5F5F5] mb-6"
           >

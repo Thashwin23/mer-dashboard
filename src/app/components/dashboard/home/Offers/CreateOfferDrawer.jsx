@@ -36,6 +36,7 @@ export default function CreateOfferDrawer({ open, onClose }) {
     isPercent: true,
     discAmount: "",
     minAmount: "",
+    code: "",
     maxOffer: "",
     // code: "",
     activeDays: [],
@@ -107,7 +108,7 @@ export default function CreateOfferDrawer({ open, onClose }) {
       if (key === "firstTimeCustomerOnly" && value === true) {
         updated.timesPerUser = 1;
       }
-
+      console.log(updated);
       return updated;
     });
   };
