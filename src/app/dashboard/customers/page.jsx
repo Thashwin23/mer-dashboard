@@ -2,11 +2,13 @@
 import CustomerHeader from "@/app/components/dashboard/home/Customers/header";
 import { serverApi } from "@/app/helpers/ServerApi";
 import CustomerTable from "@/app/components/dashboard/home/Customers/customerTable";
+import { Button, ConfigProvider } from "antd";
 
 export const dynamic = "force-dynamic";
 export default async function CustomersLayout() {
   const api = serverApi();
   const [CustomerData] = await Promise.all([api.get("/dashboard/customers")]);
+  let count = 3;
 
   return (
     <>
@@ -15,6 +17,42 @@ export default async function CustomersLayout() {
           totalCustomers={CustomerData?.data?.length}
           // totalOffers={CustomerData?.data?.length}
         />
+        {count >= 3 && (
+          <div className="w-[90%] flex items-center justify-between mx-auto bg-[#228347] text-white h-14 py-8  p-6 rounded-lg">
+            <p className="font-semibold text-base ">
+              Notifications are limited on your current plan. Upgrade to our
+              growth plan to create more.
+            </p>
+
+            <ConfigProvider
+              theme={{
+                token: {
+                  colorPrimary: "#36BC69", // text color for primary button
+                  colorBgContainer: "#ffffff", // background color
+                },
+                components: {
+                  Button: {
+                    colorText: "#36BC69", // text color for default button
+                    colorBorder: "#36BC69", // border color
+                    colorPrimaryHover: "#f6ffed", // optional hover effect
+                    borderRadius: 8,
+                  },
+                },
+              }}
+            >
+              <Button
+                style={{
+                  backgroundColor: "#ffffff",
+                  color: "#36BC69",
+                  borderColor: "#36BC69",
+                }}
+                size="middle"
+              >
+                View Plans
+              </Button>
+            </ConfigProvider>
+          </div>
+        )}
         <div>
           <CustomerTable data={CustomerData?.data} />
         </div>

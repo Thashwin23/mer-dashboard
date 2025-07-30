@@ -10,6 +10,7 @@ import discount from "@/../public/assests/discount-shape.svg";
 import Image from "next/image";
 import clientApi from "@/app/helpers/ClientApi";
 import { handleApiError } from "@/app/helpers/ErrorHandling";
+import moment from "moment";
 
 const TourGuide = ({ data }) => {
   const router = useRouter();
@@ -55,6 +56,29 @@ const TourGuide = ({ data }) => {
     setStep(0);
   };
 
+  const PlanExpiry = ({ endDate }) => {
+    const now = moment();
+    const end = moment(endDate);
+
+    const diffInDays = end.diff(now, "days");
+    const diffInWeeks = end.diff(now, "weeks");
+    const diffInMonths = end.diff(now, "months");
+
+    let timeLeft = "";
+
+    if (diffInMonths >= 1) {
+      timeLeft = `${diffInMonths} ${diffInMonths === 1 ? "month" : "months"}`;
+    } else if (diffInWeeks >= 1) {
+      timeLeft = `${diffInWeeks} ${diffInWeeks === 1 ? "week" : "weeks"}`;
+    } else if (diffInDays >= 1) {
+      timeLeft = `${diffInDays} ${diffInDays === 1 ? "day" : "days"}`;
+    } else {
+      timeLeft = `already ended`;
+    }
+
+    return <p>This plan ends in {timeLeft}.</p>;
+  };
+
   return (
     <Modal
       classNames={{ content: "!p-0 !overflow-hidden" }}
@@ -75,7 +99,7 @@ const TourGuide = ({ data }) => {
               className="w-26 h-26 mb-2"
             />
             <h2 className="text-xl font-bold text-[#36BC69] mb-1 ">
-              You're all set!
+              Welcome to Vitepe
             </h2>
             <p className="text-[#3a3a3a] font-normal text-sm mb-4  ">
               Your onboarding is complete and your store is now live.
@@ -92,11 +116,11 @@ const TourGuide = ({ data }) => {
               <h3 className="text-[#F5BC00] font-semibold text-lg">
                 You're on {isFree ? "free " : "the "}Growth Plan
               </h3>
-              <div className="text-[#535353] font-medium text-xs"></div>
-              This plan ends in 2 months.
-              <br />
-              Discover our plans to find tools for faster growth and more
-              customers.
+              <div className="text-[#535353] font-normal text-sm">
+                <PlanExpiry endDate={"2025-09-01"} />
+                Discover our plans to find tools for faster growth and more
+                customers.
+              </div>
             </div>
           </div>
 
@@ -215,7 +239,7 @@ const TourGuide = ({ data }) => {
 
               <div className="flex items-center justify-between">
                 <Button type="primary" onClick={handleNext} size="large">
-                  Take me there <ArrowRight2 size={16} />
+                  Create your first offer <ArrowRight2 size={16} />
                 </Button>
               </div>
             </div>

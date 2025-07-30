@@ -26,7 +26,7 @@
     "react-beautiful-dnd": "^13.1.1",
     "react-dom": "^18",
     "react-loading": "^2.0.3",
-    "recharts": "^2.15.3"
+    "recharts": "^2.15.4"
   },
   "devDependencies": {
     "postcss": "^8",
