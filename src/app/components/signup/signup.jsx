@@ -41,7 +41,7 @@ const SignUpPage = () => {
 
     try {
       setLoading(true);
-      const response = await clientApi.post("/merchant/sendOTP", {
+      const response = await clientApi.post("merchant/sendOTP", {
         phone: phone,
         countryCode: countryCode,
         name,
@@ -50,6 +50,7 @@ const SignUpPage = () => {
       setSessionId(response.data.sessionID);
       router.push("/signup/verify");
     } catch (error) {
+      console.log(error, "error");
       handleApiError(error);
     } finally {
       setLoading(false);

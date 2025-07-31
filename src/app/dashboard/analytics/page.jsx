@@ -2,6 +2,7 @@
 import AnalyticsSummaryCards from "@/app/components/dashboard/home/Analytics/AnaltyicsSummary";
 import ChartComponent from "@/app/components/dashboard/home/Analytics/AnalyticsChart";
 import AnalyticsTableSection from "@/app/components/dashboard/home/Analytics/AnalyticsTable";
+import OrderAnalyticsWithEarnings from "@/app/components/dashboard/home/Analytics/AnalyticsWithGrowthPlan";
 import CustomerTrends from "@/app/components/dashboard/home/Analytics/CustomerTrends";
 import getMetricKey from "@/app/components/dashboard/home/Analytics/helper/filterfunction";
 import RestaurantSummary from "@/app/components/dashboard/home/Analytics/RestaurantSummary";
@@ -75,7 +76,7 @@ export default function AnalyticsLayout() {
   }, [rightValue]);
 
   return (
-    <div className="w-full bg-[#f9f9f9] h-auto">
+    <div className="w-full bg-[#f9f9f9] h-auto pb-14">
       <div className="w-full max-w-[78rem] mx-auto pt-4">
         <div className="flex justify-between items-center p-2 bg-[#f9f9f9] rounded-md">
           {/* Left Segment */}
@@ -148,6 +149,8 @@ export default function AnalyticsLayout() {
             </div>
           </div>
         </div>
+
+        <OrderAnalyticsWithEarnings />
       </div>
     </div>
   );
