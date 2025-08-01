@@ -9,7 +9,7 @@ const showOverlay = true;
 
 export default function OrderAnalyticsWithEarnings() {
   return (
-    <div className="relative grid grid-cols-12 gap-4 p-4 bg-white rounded-xl border">
+    <div className="relative grid grid-cols-12 gap-10 p-6  bg-white rounded-xl border">
       {showOverlay && (
         <div className="absolute inset-0 z-10 flex items-center justify-center backdrop-blur-sm bg-white/80 rounded-xl">
           <div className="flex flex-col items-center justify-center gap-4 px-6">
@@ -31,17 +31,16 @@ export default function OrderAnalyticsWithEarnings() {
       )}
 
       {/* Line Graph (Order Analytics) */}
-      <div className="col-span-9 border- relative h-72 ">
+      <div className="col-span-9  relative h-72 px-4">
         <Image
           src={lineGraph}
           alt="Line Graph"
           className="w-full h-full  object-fill"
         />
-        {/* <div className="absolute top-0 right-0 bottom-0 left-0 z-10 bg-black/50"></div> */}
       </div>
 
       {/* Pie Chart (Earnings) */}
-      <div className="col-span-3 relative">
+      <div className="col-span-3 relative  border-none px-4">
         <Image
           src={pieChart}
           alt="Earnings Pie"
