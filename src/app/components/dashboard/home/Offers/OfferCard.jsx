@@ -40,7 +40,7 @@ const OfferCard = ({ data }) => {
   const total = rvf.firstTime + rvf.firstTime;
 
   return (
-    <div className="flex flex-wrap gap-4 p-6 px-6 mx-8">
+    <div className="flex flex-wrap gap-4 p-6 px-6 mx-12">
       {offers.length > 0 ? (
         offers.map((item) => (
           <Card
@@ -50,7 +50,9 @@ const OfferCard = ({ data }) => {
             bodyStyle={{ padding: "16px" }}
           >
             <div className="flex justify-between mb-2">
-              <p className="text-[#36bc69] font-bold">{item.offerCode}</p>
+              <p className="text-[#36bc69] font-bold">
+                {item.offerCode.toUpperCase()}
+              </p>
               <p className="text-[#979797] text-[14px] font-medium">
                 valid till
                 <span className="font-medium text-[#5a5a5a] ml-1 text-[14px]">

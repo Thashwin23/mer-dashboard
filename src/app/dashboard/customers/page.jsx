@@ -18,7 +18,7 @@ export default async function CustomersLayout() {
           // totalOffers={CustomerData?.data?.length}
         />
         {count >= 3 && (
-          <div className="w-[90%] flex items-center justify-between mx-auto bg-[#228347] text-white h-14 py-8  p-6 rounded-lg">
+          <div className="w-[90%] flex items-center justify-between mx-auto bg-[#228347] text-white h-14 p-4 mt-4 py-8 rounded-lg">
             <p className="font-semibold text-base ">
               Notifications are limited on your current plan. Upgrade to our
               growth plan to create more.
@@ -36,6 +36,7 @@ export default async function CustomersLayout() {
                     colorBorder: "#36BC69", // border color
                     colorPrimaryHover: "#f6ffed", // optional hover effect
                     borderRadius: 8,
+                    fontWeight: 600,
                   },
                 },
               }}

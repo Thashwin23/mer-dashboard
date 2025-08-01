@@ -28,6 +28,7 @@ const CustomerInteractionPanel = () => {
   const [userHasSelected, setUserHasSelected] = useState(false);
 
   const fetchCustomer = async () => {
+    setLoading(true);
     try {
       const res = await clientApi.get("/offers/pending");
       const data = res.data?.pendingOffers;
@@ -38,8 +39,10 @@ const CustomerInteractionPanel = () => {
 
         setStep(1);
       }
+      setLoading(false);
     } catch (error) {
       handleApiError(error, "Failed to fetch customer.");
+      setLoading(false);
     }
   };
 
@@ -170,20 +173,21 @@ const CustomerInteractionPanel = () => {
   const user = customer?.[0]?.user;
 
   return (
-    <div className="w-full">
+    <div className="w-full flex flex-col items-center justify-center h-full ">
       {!customer && (
         <>
           <div className="mb-4 flex justify-end m-2">
             <Button
+              loading={loading}
               type="primary"
-              size="small"
+              size="middle"
               onClick={fetchCustomer}
               className="!p-2"
             >
               Fetch Customer
             </Button>
           </div>
-          <div className="text-center text-gray-500">
+          <div className="text-center flex fle text-gray-500">
             Awaiting customer scan...
           </div>
         </>

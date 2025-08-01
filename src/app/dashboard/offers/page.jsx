@@ -40,7 +40,7 @@ export default function CreateOfferLayout() {
         <OffersHeader data={offerData} setOpen={setOpen} open={open} />
 
         {count >= 3 && (
-          <div className="w-[90%] flex items-center justify-between mx-auto bg-[#228347] text-white h-14 p-6  py-8 rounded-lg">
+          <div className="w-[90%] flex items-center justify-between mx-auto bg-[#228347] text-white h-14 mt-4 p-4 py-8  rounded-lg">
             <p className="font-semibold text-base ">
               You’ve hit the offer limit on your current plan. Upgrade to our
               growth plan to create more.
@@ -58,6 +58,7 @@ export default function CreateOfferLayout() {
                     colorBorder: "#36BC69", // border color
                     colorPrimaryHover: "#f6ffed", // optional hover effect
                     borderRadius: 8,
+                    fontWeight: 600,
                   },
                 },
               }}
