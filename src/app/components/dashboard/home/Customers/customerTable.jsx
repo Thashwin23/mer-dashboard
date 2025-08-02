@@ -10,10 +10,9 @@ const CustomerTable = ({ data, count }) => {
   const [selectedUserIds, setSelectedUserIds] = useState([]);
   const [viewUserDrawerVisible, setViewUserDrawerVisible] = useState(false);
   const [sendMessageDrawerVisible, setSendMessageDrawerVisible] =
-    useState(true);
+    useState(false);
   const [drawerUserId, setDrawerUserId] = useState(null);
   const [recipients, setRecipients] = useState([]);
-  let length = 3;
 
   const handleCheckboxChange = (userId, checked) => {
     setSelectedUserIds((prev) =>
@@ -35,40 +34,40 @@ const CustomerTable = ({ data, count }) => {
     setSendMessageDrawerVisible(true);
   };
 
-  const Data = [
-    {
-      userId: "u001",
-      userName: "John Doe",
-      totalOrdersPlaced: 12,
-      totalOrderAmount: 12000,
-      totalDiscount: 2500,
-      lastOrderDate: "2025-07-25T14:30:00Z",
-    },
-    {
-      userId: "u002",
-      userName: "Jane Smith",
-      totalOrdersPlaced: 8,
-      totalOrderAmount: 8500,
-      totalDiscount: 1200,
-      lastOrderDate: "2025-07-28T09:15:00Z",
-    },
-    {
-      userId: "u003",
-      userName: "Michael Lee",
-      totalOrdersPlaced: 15,
-      totalOrderAmount: 15500,
-      totalDiscount: 3000,
-      lastOrderDate: "2025-07-27T17:45:00Z",
-    },
-    {
-      userId: "u004",
-      userName: "Emily Davis",
-      totalOrdersPlaced: 6,
-      totalOrderAmount: 6200,
-      totalDiscount: 800,
-      lastOrderDate: "2025-07-30T12:00:00Z",
-    },
-  ];
+  // const Data = [
+  //   {
+  //     userId: "u001",
+  //     userName: "John Doe",
+  //     totalOrdersPlaced: 12,
+  //     totalOrderAmount: 12000,
+  //     totalDiscount: 2500,
+  //     lastOrderDate: "2025-07-25T14:30:00Z",
+  //   },
+  //   {
+  //     userId: "u002",
+  //     userName: "Jane Smith",
+  //     totalOrdersPlaced: 8,
+  //     totalOrderAmount: 8500,
+  //     totalDiscount: 1200,
+  //     lastOrderDate: "2025-07-28T09:15:00Z",
+  //   },
+  //   {
+  //     userId: "u003",
+  //     userName: "Michael Lee",
+  //     totalOrdersPlaced: 15,
+  //     totalOrderAmount: 15500,
+  //     totalDiscount: 3000,
+  //     lastOrderDate: "2025-07-27T17:45:00Z",
+  //   },
+  //   {
+  //     userId: "u004",
+  //     userName: "Emily Davis",
+  //     totalOrdersPlaced: 6,
+  //     totalOrderAmount: 6200,
+  //     totalDiscount: 800,
+  //     lastOrderDate: "2025-07-30T12:00:00Z",
+  //   },
+  // ];
 
   const columns = [
     {
@@ -137,7 +136,7 @@ const CustomerTable = ({ data, count }) => {
             className="!py-3 !h-[2rem] "
             type="primary"
             onClick={() => openSendMessageDrawer(record.userId)}
-            disabled={length >= count}
+            disabled={data.length >= count}
           >
             <Send2 variant="linear" size={20} /> Message
           </Button>
@@ -162,7 +161,7 @@ const CustomerTable = ({ data, count }) => {
       <Table
         className="custom-customer-table"
         columns={columns}
-        dataSource={Data}
+        dataSource={data}
         pagination={{ pageSize: 10 }}
         rowKey="userId"
       />

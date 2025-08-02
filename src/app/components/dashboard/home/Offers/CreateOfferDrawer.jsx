@@ -177,10 +177,12 @@ export default function CreateOfferDrawer({ open, onClose }) {
               {/* Offer Code */}
               <Form.Item label={<span className={labelStyle}>Offer Code</span>}>
                 <Input
-                  value={formData.offerCode}
+                  value={formData.offerCode?.toUpperCase() || ""}
                   placeholder="Offer code"
                   className={inputStyle}
-                  onChange={(e) => handleChange("offerCode", e.target.value)}
+                  onChange={(e) =>
+                    handleChange("offerCode", e.target.value.toUpperCase())
+                  }
                 />
               </Form.Item>
               {/* <Form.Item

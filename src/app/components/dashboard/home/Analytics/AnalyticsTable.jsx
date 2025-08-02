@@ -7,6 +7,7 @@ const AnalyticsTableSection = ({ data }) => {
       title: "Offer name",
       dataIndex: "offerName",
       key: "offerName",
+      render: (text, record) => <div>{record.offerName.toUpperCase()}</div>,
     },
     {
       title: "Views",

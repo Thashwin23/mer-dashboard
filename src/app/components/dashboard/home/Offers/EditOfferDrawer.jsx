@@ -238,10 +238,12 @@ export default function EditOfferDrawer({ open, onClose, offerId }) {
             {/* Offer Code */}
             <Form.Item label={<span className={labelStyle}>Offer Code</span>}>
               <Input
-                value={formData.offerCode}
+                value={formData.offerCode?.toUpperCase() || ""}
                 placeholder="Offer code"
                 className={inputStyle}
-                onChange={(e) => handleChange("offerCode", e.target.value)}
+                onChange={(e) =>
+                  handleChange("offerCode", e.target.value.toUpperCase())
+                }
               />
             </Form.Item>
           </div>
@@ -251,7 +253,7 @@ export default function EditOfferDrawer({ open, onClose, offerId }) {
             <p className="font-bold text-[#969D99] text-[19px] ">
               Offer & Eligibility
             </p>
-            <div className="border rounded-lg px-4 mt-3">
+            <div className="border rounded-lg px-4 py-2 mt-3">
               <Form.Item label={<span className={labelStyle}>Offer Type</span>}>
                 <div className="flex gap-2 px-2 ">
                   {[

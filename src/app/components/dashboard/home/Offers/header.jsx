@@ -7,7 +7,6 @@ import { useState } from "react";
 import CreateOfferDrawer from "./CreateOfferDrawer";
 
 const OffersHeader = ({ data, open, setOpen, count }) => {
-  const length = 2;
   const pauseAllOffer = async (id) => {
     try {
       setLoading(true);
@@ -57,8 +56,7 @@ const OffersHeader = ({ data, open, setOpen, count }) => {
         <div className="h-[2rem] rounded-lg">
           <Button
             onClick={showDrawer}
-            disabled={length >= count}
-            // disabled={data?.totalOffers >= count}
+            disabled={data?.totalOffers >= count}
             type="primary"
             style={{ borderRadius: "8px" }}
           >

@@ -46,7 +46,7 @@ const OfferCard = ({ data }) => {
           <Card
             onClick={() => showModal(item._id)}
             key={item._id}
-            className="w-[22rem] min-h-[12rem] rounded-[12px] shadow-sm border border-gray-200 relative"
+            className="w-[22rem] min-h-[12.4rem] rounded-[12px] shadow-sm border border-gray-200 relative"
             bodyStyle={{ padding: "16px" }}
           >
             <div className="flex justify-between mb-2">
@@ -64,7 +64,7 @@ const OfferCard = ({ data }) => {
             </div>
 
             {item.description?.length > 0 ? (
-              <div className="text-[14px] text-[#5a5a5a] font-normal line-clamp-2 ">
+              <div className="text-[14px] text-[#5a5a5a] font-normal line-clamp-2 mb-2 ">
                 {item.description.map((line, index) => (
                   <span key={index}>
                     {line}

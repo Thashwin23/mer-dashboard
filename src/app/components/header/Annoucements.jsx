@@ -37,8 +37,12 @@ const AnnouncementNotifications = ({ visible, setVisible }) => {
     <Modal
       title={`Announcements (${announcements.length})`}
       open={visible}
-      className="top-0 !right-0"
       footer={null}
+      style={{
+        top: 80, // distance from the top (adjust as needed)
+        margin: "0 auto", // centers horizontally
+      }}
+      centered={false}
       onCancel={() => setVisible(false)}
       width={450}
     >
