@@ -6,13 +6,14 @@ import SendMessageDrawer from "./sendMessageDrawer";
 import { Eye, Send2 } from "iconsax-react";
 import moment from "moment";
 
-const CustomerTable = ({ data }) => {
+const CustomerTable = ({ data, count }) => {
   const [selectedUserIds, setSelectedUserIds] = useState([]);
   const [viewUserDrawerVisible, setViewUserDrawerVisible] = useState(false);
   const [sendMessageDrawerVisible, setSendMessageDrawerVisible] =
-    useState(false);
+    useState(true);
   const [drawerUserId, setDrawerUserId] = useState(null);
   const [recipients, setRecipients] = useState([]);
+  let length = 3;
 
   const handleCheckboxChange = (userId, checked) => {
     setSelectedUserIds((prev) =>
@@ -33,6 +34,41 @@ const CustomerTable = ({ data }) => {
     }
     setSendMessageDrawerVisible(true);
   };
+
+  const Data = [
+    {
+      userId: "u001",
+      userName: "John Doe",
+      totalOrdersPlaced: 12,
+      totalOrderAmount: 12000,
+      totalDiscount: 2500,
+      lastOrderDate: "2025-07-25T14:30:00Z",
+    },
+    {
+      userId: "u002",
+      userName: "Jane Smith",
+      totalOrdersPlaced: 8,
+      totalOrderAmount: 8500,
+      totalDiscount: 1200,
+      lastOrderDate: "2025-07-28T09:15:00Z",
+    },
+    {
+      userId: "u003",
+      userName: "Michael Lee",
+      totalOrdersPlaced: 15,
+      totalOrderAmount: 15500,
+      totalDiscount: 3000,
+      lastOrderDate: "2025-07-27T17:45:00Z",
+    },
+    {
+      userId: "u004",
+      userName: "Emily Davis",
+      totalOrdersPlaced: 6,
+      totalOrderAmount: 6200,
+      totalDiscount: 800,
+      lastOrderDate: "2025-07-30T12:00:00Z",
+    },
+  ];
 
   const columns = [
     {
@@ -90,13 +126,21 @@ const CustomerTable = ({ data }) => {
             <span>View</span>
           </div>
 
-          <div
+          {/* <div
             onClick={() => openSendMessageDrawer(record.userId)}
             className="flex items-center gap-1 font-normal bg-[#36bc69] text-white px-3 py-1 rounded-md cursor-pointer"
           >
             <Send2 variant="Linear" size={20} color="#fff" />
             <span>Message</span>
-          </div>
+          </div> */}
+          <Button
+            className="!py-3 !h-[2rem] "
+            type="primary"
+            onClick={() => openSendMessageDrawer(record.userId)}
+            disabled={length >= count}
+          >
+            <Send2 variant="linear" size={20} /> Message
+          </Button>
         </Space>
       ),
     },
@@ -109,7 +153,7 @@ const CustomerTable = ({ data }) => {
           className="!py-3 !h-[2rem] "
           type="primary"
           onClick={() => openSendMessageDrawer()}
-          disabled={selectedUserIds.length === 0}
+          disabled={selectedUserIds.length === 0 || length >= count}
         >
           <Send2 variant="linear" size={20} /> Send Message
         </Button>
@@ -118,7 +162,7 @@ const CustomerTable = ({ data }) => {
       <Table
         className="custom-customer-table"
         columns={columns}
-        dataSource={data}
+        dataSource={Data}
         pagination={{ pageSize: 10 }}
         rowKey="userId"
       />

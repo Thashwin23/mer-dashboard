@@ -8,16 +8,15 @@ export const dynamic = "force-dynamic";
 export default async function CustomersLayout() {
   const api = serverApi();
   const [CustomerData] = await Promise.all([api.get("/dashboard/customers")]);
-  let count = 3;
+  const MAX_LIMIT = 3;
+  let length = 4;
 
   return (
     <>
       <div className="bg-[#f9f9f9] w-full min-h-[100vh]">
-        <CustomerHeader
-          totalCustomers={CustomerData?.data?.length}
-          // totalOffers={CustomerData?.data?.length}
-        />
-        {count >= 3 && (
+        <CustomerHeader totalCustomers={CustomerData?.data?.length} />
+        {/* {CustomerData?.data?.length >= MAX_LIMIT && ( */}
+        {length >= MAX_LIMIT && (
           <div className="w-[90%] flex items-center justify-between mx-auto bg-[#228347] text-white h-14 p-4 mt-4 py-8 rounded-lg">
             <p className="font-semibold text-base ">
               Notifications are limited on your current plan. Upgrade to our
@@ -55,7 +54,7 @@ export default async function CustomersLayout() {
           </div>
         )}
         <div>
-          <CustomerTable data={CustomerData?.data} />
+          <CustomerTable data={CustomerData?.data} count={MAX_LIMIT} />
         </div>
       </div>
     </>

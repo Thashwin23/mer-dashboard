@@ -213,7 +213,7 @@ export default function CreateOfferDrawer({ open, onClose }) {
                 Offer & Eligibility
               </p>
 
-              <div className="border rounded-lg px-4 mt-3">
+              <div className="border rounded-lg px-4 py-2 mt-3">
                 <Form.Item
                   label={<span className={labelStyle}>Offer Type</span>}
                 >

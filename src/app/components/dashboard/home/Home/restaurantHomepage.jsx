@@ -123,8 +123,9 @@ const TransactionTablePanel = ({ data }) => {
           </div>
         </div> */}
       </div>
-
-      <OngoingOffers data={data?.ongoingOffers} />
+      {data?.ongoingOffers?.length > 0 && (
+        <OngoingOffers data={data?.ongoingOffers} />
+      )}
 
       <div className="flex items-center justify-between ">
         <p className="text-[#858585] font-medium tracking-wide uppercase text-[14px] mt-[2rem]">
@@ -146,6 +147,13 @@ const TransactionTablePanel = ({ data }) => {
         columns={columns}
         dataSource={data?.recentTransactions}
         bordered={false}
+        locale={{
+          emptyText: (
+            <div className="flex justify-center items-center font-medium text-base text-gray-500 h-28">
+              <p>No transaction activity yet.</p>
+            </div>
+          ),
+        }}
         pagination={10}
         rowKey="name"
         className="bg-white"

@@ -16,7 +16,7 @@ import { useEffect, useState } from "react";
 import dayjs from "dayjs";
 import clientApi from "@/app/helpers/ClientApi";
 import { handleApiError } from "@/app/helpers/ErrorHandling";
-import { Calendar, Play } from "iconsax-react";
+import { ArrowRight2, Calendar, Play } from "iconsax-react";
 import SliderWithValueBox from "@/app/ui/Slider";
 import clearCachesByServerAction from "@/app/helpers/RefreshPage";
 
@@ -193,7 +193,7 @@ export default function EditOfferDrawer({ open, onClose, offerId }) {
               <Button
                 onClick={() => toggleOffer(offerId)}
                 loading={editLoading}
-                icon={<Play variant="Bold" size={19} color="#ffffff" />}
+                icon={<ArrowRight2 variant="Bold" size={26} color="#ffffff" />}
                 style={{
                   backgroundColor: "#36BC69",
                   color: "#ffffff",

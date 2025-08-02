@@ -17,6 +17,16 @@ export default function ChartComponent({ data, metric = "totalOrderValue" }) {
       value: typeof item[metric] === "number" ? item[metric] : 0,
     })) || [];
 
+  const isEmpty = !chartData.length || chartData.every((d) => d.value === 0);
+
+  if (isEmpty) {
+    return (
+      <div className="flex items-center justify-center h-[250px] text-gray-400  shadow-sm rounded-md ">
+        Insufficient data to display graph
+      </div>
+    );
+  }
+
   return (
     <ResponsiveContainer width="100%" height={250}>
       <AreaChart
@@ -37,7 +47,7 @@ export default function ChartComponent({ data, metric = "totalOrderValue" }) {
           axisLine={false}
           tick={{ fontSize: 12, fill: "#818181" }}
           padding={{ left: 20, right: 15 }}
-          scale="point" // ✅ Ensures first and last tick are visible
+          scale="point"
         />
 
         <YAxis hide />

@@ -59,12 +59,11 @@ const Header = () => {
   };
 
   return (
-    <AntHeader className="px-[5rem] sticky top-0 z-10 bg-black flex items-center justify-between">
+    <AntHeader className="px-[4rem] sticky top-0 z-10 bg-black flex items-center justify-between">
       {/* Logo + Navigation */}
       <div className="flex items-center gap-10">
-        <div className="flex items-center gap-2">
-          <Image src={logo} alt="Vitepe" className="h-8 w-auto" />
-          <span className="text-white text-lg font-semibold">Vitepe</span>
+        <div className="flex items-center gap-2 py-2">
+          <Image src={logo} alt="Vitepe" className="h-12 w-auto" />
         </div>
         <nav className="flex gap-6 text-sm font-medium">
           {links.map((link) => (
@@ -99,33 +98,23 @@ const Header = () => {
         </Badge>
 
         {/* Main Dropdown */}
-        {pathname === "/dashboard/home" ? (
-          <Dropdown
-            open={dropdownOpen}
-            onOpenChange={setDropdownOpen}
-            dropdownRender={() => (
-              <UserMenuPanel onClose={() => setDropdownOpen(false)} />
-            )}
-            trigger={["click"]}
-            placement="bottomRight"
-          >
-            <Button type="text" className="text-black bg-white hover:!bg-white">
-              <Space>
-                Main
-                <DownOutlined />
-              </Space>
-            </Button>
-          </Dropdown>
-        ) : (
-          <Dropdown menu={userMenu} trigger={["click"]}>
-            <Button type="text" className="text-black bg-white hover:!bg-white">
-              <Space>
-                Main
-                <DownOutlined />
-              </Space>
-            </Button>
-          </Dropdown>
-        )}
+
+        <Dropdown
+          open={dropdownOpen}
+          onOpenChange={setDropdownOpen}
+          dropdownRender={() => (
+            <UserMenuPanel onClose={() => setDropdownOpen(false)} />
+          )}
+          trigger={["click"]}
+          placement="bottomRight"
+        >
+          <Button type="text" className="text-black bg-white hover:!bg-white">
+            <Space>
+              Profile
+              <DownOutlined />
+            </Space>
+          </Button>
+        </Dropdown>
       </div>
     </AntHeader>
   );

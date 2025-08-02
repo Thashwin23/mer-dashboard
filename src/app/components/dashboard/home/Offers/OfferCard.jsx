@@ -46,7 +46,7 @@ const OfferCard = ({ data }) => {
           <Card
             onClick={() => showModal(item._id)}
             key={item._id}
-            className="w-[20.7rem] min-h-[10rem] rounded-[12px] shadow-sm border border-gray-200 relative"
+            className="w-[22rem] min-h-[12rem] rounded-[12px] shadow-sm border border-gray-200 relative"
             bodyStyle={{ padding: "16px" }}
           >
             <div className="flex justify-between mb-2">
@@ -64,7 +64,7 @@ const OfferCard = ({ data }) => {
             </div>
 
             {item.description?.length > 0 ? (
-              <div className="text-[14px] text-[#5a5a5a] font-normal line-clamp-2">
+              <div className="text-[14px] text-[#5a5a5a] font-normal line-clamp-2 ">
                 {item.description.map((line, index) => (
                   <span key={index}>
                     {line}
@@ -77,45 +77,48 @@ const OfferCard = ({ data }) => {
                 No description provided.
               </p>
             )}
-            <div className="mt-1">
-              <Progress
-                strokeColor="#36bc69"
-                percent={Math.min(
-                  100,
-                  Math.round((item.timesUsed / item.timesRedeemable) * 100)
-                )}
-                size="small"
-                showInfo
-              />
-            </div>
-            <div className="flex w-full absolute bottom-2 left-0 justify-between items-center mt-2 px-[1rem]">
+            <div className="w-full px-4 absolute bottom-4 mt-2 left-0">
               <div>
-                {item.isActive ? (
-                  <Tag
-                    color="green"
-                    className="font-semibold rounded-[8px] px-2 py-1"
-                  >
-                    Offer Active
-                  </Tag>
-                ) : (
-                  <Tag
-                    color="gold"
-                    className="flex items-center font-semibold rounded-[8px] px-2 py-1"
-                  >
-                    <Pause variant="Bold" size={14} className="mr-1" />
-                    <span>Offer Paused</span>
-                  </Tag>
-                )}
+                <div className="text-xs font-medium">Redemption rate:</div>
+                <Progress
+                  strokeColor="#36bc69"
+                  percent={Math.min(
+                    100,
+                    Math.round((item.timesUsed / item.timesRedeemable) * 100)
+                  )}
+                  size="small"
+                  showInfo
+                />
               </div>
-              <div
-                onClick={(e) => {
-                  e.stopPropagation(); // ⛔ Prevent click bubbling to Card
-                  showDrawer(item._id);
-                }}
-                className="mt-2 text-[#858585] text-[14px] flex justify-center items-center font-normal cursor-pointer"
-              >
-                <Edit2 size={16} variant="Bold" />
-                <span className="ml-1">Edit</span>
+              <div className="flex w-full justify-between items-center mt-2 ">
+                <div>
+                  {item.isActive ? (
+                    <Tag
+                      color="green"
+                      className="font-semibold rounded-[8px] px-2 py-1"
+                    >
+                      Offer Active
+                    </Tag>
+                  ) : (
+                    <Tag
+                      color="gold"
+                      className="flex items-center font-semibold rounded-[8px] px-2 py-1"
+                    >
+                      <Pause variant="Bold" size={14} className="mr-1" />
+                      <span>Offer Paused</span>
+                    </Tag>
+                  )}
+                </div>
+                <div
+                  onClick={(e) => {
+                    e.stopPropagation(); // ⛔ Prevent click bubbling to Card
+                    showDrawer(item._id);
+                  }}
+                  className="mt-2 text-[#858585] text-[14px] flex justify-center items-center font-normal cursor-pointer"
+                >
+                  <Edit2 size={16} variant="Bold" />
+                  <span className="ml-1">Edit</span>
+                </div>
               </div>
             </div>
           </Card>

@@ -12,7 +12,8 @@ export default function CreateOfferLayout() {
   const searchParams = useSearchParams();
   const [offerData, setOfferData] = useState([]);
   const [open, setOpen] = useState(false);
-  let count = 3;
+  let MAX_LIMIT = 3;
+  const length = 3;
 
   useEffect(() => {
     const fetchOfferData = async () => {
@@ -37,9 +38,15 @@ export default function CreateOfferLayout() {
   return (
     <>
       <div id className="bg-[#f9f9f9] w-full min-h-[100vh]">
-        <OffersHeader data={offerData} setOpen={setOpen} open={open} />
+        <OffersHeader
+          data={offerData}
+          setOpen={setOpen}
+          open={open}
+          count={MAX_LIMIT}
+        />
 
-        {count >= 3 && (
+        {/* {offerData?.totalOffers >= MAX_LIMIT && ( */}
+        {length >= MAX_LIMIT && (
           <div className="w-[90%] flex items-center justify-between mx-auto bg-[#228347] text-white h-14 mt-4 p-4 py-8  rounded-lg">
             <p className="font-semibold text-base ">
               You’ve hit the offer limit on your current plan. Upgrade to our

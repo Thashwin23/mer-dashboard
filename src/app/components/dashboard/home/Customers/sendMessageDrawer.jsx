@@ -126,6 +126,7 @@ const SendMessageDrawer = ({ visible, onClose, recipients }) => {
         <div className="flex justify-end gap-2 mt-6">
           <Button
             type="primary"
+            size="large"
             onClick={handleSend}
             loading={loading}
             className="w-[7rem]"

@@ -6,7 +6,8 @@ import { Pause } from "iconsax-reactjs"; // You can change this icon if needed
 import { useState } from "react";
 import CreateOfferDrawer from "./CreateOfferDrawer";
 
-const OffersHeader = ({ data, open, setOpen }) => {
+const OffersHeader = ({ data, open, setOpen, count }) => {
+  const length = 2;
   const pauseAllOffer = async (id) => {
     try {
       setLoading(true);
@@ -46,7 +47,7 @@ const OffersHeader = ({ data, open, setOpen }) => {
           cancelText="No"
         >
           <div className=" flex gap-2 p-3  justify-between items-center rounded-lg h-[2rem]  cursor-pointer transition bg-white">
-            <Pause size={24} color="#8F8F8F" variant="Bulk" className="" />
+            <Pause size={24} color="#8F8F8F" variant="Bold" />
             <span className="text-black font-medium text-[14px]">
               Pause All
             </span>
@@ -56,6 +57,8 @@ const OffersHeader = ({ data, open, setOpen }) => {
         <div className="h-[2rem] rounded-lg">
           <Button
             onClick={showDrawer}
+            disabled={length >= count}
+            // disabled={data?.totalOffers >= count}
             type="primary"
             style={{ borderRadius: "8px" }}
           >
