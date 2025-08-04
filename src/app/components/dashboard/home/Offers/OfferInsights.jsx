@@ -63,89 +63,50 @@ const OfferInsights = ({ data }) => {
           </span>
 
           {/* Progress Bar (Reversed) */}
-          <div className="relative w-[300px] h-2 rounded-full bg-gray-200 overflow-hidden flex ml-6">
-            {/* Repeat Bar - LEFT */}
-            <div
-              className="h-full bg-blue-400"
-              style={{
-                width: `${
-                  data?.repeatVsFirstTime?.repeat &&
-                  data?.repeatVsFirstTime?.firstTime
-                    ? (
-                        (data.repeatVsFirstTime.repeat /
-                          (data.repeatVsFirstTime.repeat +
-                            data.repeatVsFirstTime.firstTime)) *
-                        100
-                      ).toFixed(0) * 3
-                    : 0
-                }px`,
-                borderTopLeftRadius: "9999px",
-                borderBottomLeftRadius: "9999px",
-              }}
-            />
-
-            {/* First Time Bar - RIGHT */}
-            <div
-              className="h-full bg-green-400"
-              style={{
-                width: `${
-                  data?.repeatVsFirstTime?.repeat &&
-                  data?.repeatVsFirstTime?.firstTime
-                    ? (
-                        (data.repeatVsFirstTime.firstTime /
-                          (data.repeatVsFirstTime.repeat +
-                            data.repeatVsFirstTime.firstTime)) *
-                        100
-                      ).toFixed(0) * 3
-                    : 0
-                }px`,
-                borderTopRightRadius: "9999px",
-                borderBottomRightRadius: "9999px",
-              }}
-            />
+          <div className="relative w-full h-2 rounded-full bg-[#E0E0E0] overflow-hidden flex">
+            {data?.repeatVsFirstTime && totalRepeatVsFirst > 0 && (
+              <>
+                {/* Repeat Bar */}
+                <div
+                  className="h-2 bg-blue-400"
+                  style={{
+                    width: `${
+                      (data.repeatVsFirstTime.repeat / totalRepeatVsFirst) * 100
+                    }%`,
+                  }}
+                />
+                {/* First Time Bar */}
+                <div
+                  className="h-2 bg-green-400"
+                  style={{
+                    width: `${
+                      (data.repeatVsFirstTime.firstTime / totalRepeatVsFirst) *
+                      100
+                    }%`,
+                  }}
+                />
+              </>
+            )}
           </div>
 
           {/* Value Rectangles (Reversed) */}
-          <div className="flex justify-between w-full mt-1 ">
+          <div className="flex justify-between full mt-1 px-1 ">
             <div className="bg-blue-100 text-blue-800 px-2 py-[2px]  font-medium rounded text-xs">
               {data?.repeatVsFirstTime?.repeat || 0}
             </div>
-            {/* <div className="flex gap-2 w-[300px] justify-center items-center ">
-              <div
-                className="h-2 text-xs font-medium text-black text-right"
-                style={{
-                  width: `${
-                    (
-                      (data?.repeatVsFirstTime?.repeat / totalRepeatVsFirst) *
-                      100
-                    ).toFixed(0) * 3
-                  }px`,
-                }}
-              >
-                Repeat
-              </div>
-              <div className="h-4 w-1 bg-gray-200 mt-1" />
-              <div
-                className="h-2 text-xs font-medium text-black"
-                style={{
-                  width: `${
-                    (
-                      (data?.repeatVsFirstTime?.firstTime /
-                        totalRepeatVsFirst) *
-                      100
-                    ).toFixed(0) * 3
-                  }px`,
-                }}
-              >
-                First Time
-              </div>
-            </div> */}
             <div className="bg-green-100 text-green-800 px-2 py-[2px] font-medium rounded text-xs">
               {data?.repeatVsFirstTime?.firstTime || 0}
             </div>
           </div>
 
           {/* Labels (Reversed) */}
+          <div className="flex gap-2 w-full justify-center items-center ">
+            <div className="h-2 text-xs font-medium text-black text-right">
+              Repeat
+            </div>
+            <div className="h-4 w-1 bg-gray-200 mt-1" />
+            <div className="h-2 text-xs font-medium text-black">First Time</div>
+          </div>
         </div>
       </div>
     </div>
