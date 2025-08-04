@@ -110,7 +110,7 @@ const OfferInsights = ({ data }) => {
             <div className="bg-blue-100 text-blue-800 px-2 py-[2px]  font-medium rounded text-xs">
               {data?.repeatVsFirstTime?.repeat || 0}
             </div>
-            <div className="flex gap-2 w-[300px] justify-center items-center ">
+            {/* <div className="flex gap-2 w-[300px] justify-center items-center ">
               <div
                 className="h-2 text-xs font-medium text-black text-right"
                 style={{
@@ -139,7 +139,7 @@ const OfferInsights = ({ data }) => {
               >
                 First Time
               </div>
-            </div>
+            </div> */}
             <div className="bg-green-100 text-green-800 px-2 py-[2px] font-medium rounded text-xs">
               {data?.repeatVsFirstTime?.firstTime || 0}
             </div>

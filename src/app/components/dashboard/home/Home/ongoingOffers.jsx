@@ -47,53 +47,63 @@ const OngoingOffers = ({ data }) => {
             transition={{ duration: 0.3 }}
             className="flex flex-wrap gap-4"
           >
-            {visibleOffers?.map((data) => (
-              <Card
-                className="w-[20.7rem] min-h-[9rem] rounded-[12px] shadow-sm border border-gray-200"
-                bodyStyle={{ padding: "16px" }}
-              >
-                <div className="flex justify-between mb-2 relative">
-                  <p className="text-[#36bc69] font-bold ">{data?.offerCode}</p>
-                  <p className="text-[#979797] text-[14px] font-medium">
-                    valid till
-                    <span className="font-medium text-[#5a5a5a] ml-1 text-[14px]">
-                      {data?.validTo
-                        ? dayjs(data.validTo).format("MMM D, YYYY")
-                        : "-"}
-                    </span>
-                  </p>
-                </div>
-                {data.description?.length > 0 ? (
-                  <div className="text-[14px] text-[#5a5a5a] font-normal line-clamp-2">
-                    {data.description.map((line, index) => (
-                      <span key={index}>
-                        {line}
-                        {index < data.description.length - 1 && " "}
+            {visibleOffers?.map((data) => {
+              const isExpired =
+                data.validTo && dayjs().isAfter(dayjs(data.validTo));
+
+              return (
+                <Card
+                  key={data.offerCode}
+                  className="w-[20.7rem] min-h-[9rem] rounded-[12px] shadow-sm border border-gray-200"
+                  bodyStyle={{ padding: "16px" }}
+                >
+                  <div className="flex justify-between mb-2 relative">
+                    <p className="text-[#36bc69] font-bold ">
+                      {data?.offerCode.toUpperCase()}
+                    </p>
+                    <p className="text-[#979797] text-[14px] font-medium">
+                      valid till
+                      <span className="font-medium text-[#5a5a5a] ml-1 text-[14px]">
+                        {data?.validTo
+                          ? dayjs(data.validTo).format("MMM D, YYYY")
+                          : "-"}
                       </span>
-                    ))}
+                    </p>
                   </div>
-                ) : (
-                  <p className="text-[14px] text-[#a0a0a0] italic">
-                    No description provided.
-                  </p>
-                )}
-                {data.status === "paused" ? (
-                  <div className=" flex items-center absolute bottom-1 ">
-                    <Tag
-                      color="gold"
-                      className="flex items-center font-semibold rounded-[8px] px-2 py-1"
-                    >
-                      <Pause variant="Bold" size={14} className="mr-1" />
-                      <span>Offer paused</span>
-                    </Tag>
-                  </div>
-                ) : (
+
+                  {data.description?.length > 0 ? (
+                    <div className="text-[14px] text-[#5a5a5a] font-normal line-clamp-2">
+                      {data.description.map((line, index) => (
+                        <span key={index}>
+                          {line}
+                          {index < data.description.length - 1 && " "}
+                        </span>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-[14px] text-[#a0a0a0] italic">
+                      No description provided.
+                    </p>
+                  )}
+
                   <div className="flex items-center font-semibold rounded-[8px] absolute bottom-1 py-1">
-                    <Tag color="green">Offer Active</Tag>
+                    {isExpired ? (
+                      <Tag color="red">Offer Expired</Tag>
+                    ) : data.status === "paused" ? (
+                      <Tag
+                        color="gold"
+                        className="flex items-center font-semibold rounded-[8px] px-2 py-1"
+                      >
+                        <Pause variant="Bold" size={14} className="mr-1" />
+                        <span>Offer paused</span>
+                      </Tag>
+                    ) : (
+                      <Tag color="green">Offer Active</Tag>
+                    )}
                   </div>
-                )}
-              </Card>
-            ))}
+                </Card>
+              );
+            })}
           </motion.div>
         </AnimatePresence>
       )}

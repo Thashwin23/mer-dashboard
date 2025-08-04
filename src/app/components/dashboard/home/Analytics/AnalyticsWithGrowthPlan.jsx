@@ -11,7 +11,7 @@ export default function OrderAnalyticsWithEarnings() {
   return (
     <div className="relative grid grid-cols-12 gap-10 p-6  bg-white rounded-xl border">
       {showOverlay && (
-        <div className="absolute inset-0 z-10 flex items-center justify-center backdrop-blur-sm bg-white/80 rounded-xl">
+        <div className="absolute inset-0 z-10 flex items-center justify-center backdrop-blur-sm bg-white/85 rounded-xl">
           <div className="flex flex-col items-center justify-center gap-4 px-6">
             <Image
               src={discount}

@@ -1,60 +1,92 @@
-// components/DashboardLayout.jsx
+"use client";
+import React, { useEffect, useState } from "react";
 import CustomerHeader from "@/app/components/dashboard/home/Customers/header";
-import { serverApi } from "@/app/helpers/ServerApi";
+import clientApi from "@/app/helpers/ClientApi";
 import CustomerTable from "@/app/components/dashboard/home/Customers/customerTable";
-import { Button, ConfigProvider } from "antd";
+import { Button, Card, ConfigProvider, Spin } from "antd";
 
 export const dynamic = "force-dynamic";
-export default async function CustomersLayout() {
-  const api = serverApi();
-  const [CustomerData] = await Promise.all([api.get("/dashboard/customers")]);
+
+export default function CustomersLayout() {
+  const [customerData, setCustomerData] = useState(null);
+  const [loading, setLoading] = useState(false);
   const MAX_LIMIT = 3;
 
-  return (
-    <>
-      <div className="bg-[#f9f9f9] w-full min-h-[100vh]">
-        <CustomerHeader totalCustomers={CustomerData?.data?.length} />
-        {CustomerData?.data?.length >= MAX_LIMIT && (
-          <div className="w-[90%] flex items-center justify-between mx-auto bg-[#228347] text-white h-14 p-4 mt-4 py-8 rounded-lg">
-            <p className="font-semibold text-base ">
-              Notifications are limited on your current plan. Upgrade to our
-              growth plan to create more.
-            </p>
+  useEffect(() => {
+    const fetchCustomerData = async () => {
+      setLoading(true);
+      try {
+        const response = await clientApi.get("/dashboard/customers");
+        setCustomerData(response.data);
+      } catch (error) {
+        console.error("Failed to fetch customer data:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
 
-            <ConfigProvider
-              theme={{
-                token: {
-                  colorPrimary: "#36BC69", // text color for primary button
-                  colorBgContainer: "#ffffff", // background color
-                },
-                components: {
-                  Button: {
-                    colorText: "#36BC69", // text color for default button
-                    colorBorder: "#36BC69", // border color
-                    colorPrimaryHover: "#f6ffed", // optional hover effect
-                    borderRadius: 8,
-                    fontWeight: 600,
-                  },
-                },
-              }}
-            >
-              <Button
-                style={{
-                  backgroundColor: "#ffffff",
-                  color: "#36BC69",
-                  borderColor: "#36BC69",
-                }}
-                size="middle"
-              >
-                View Plans
-              </Button>
-            </ConfigProvider>
-          </div>
-        )}
-        <div>
-          <CustomerTable data={CustomerData?.data} count={MAX_LIMIT} />
-        </div>
+    fetchCustomerData();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="flex justify-center items-center min-h-[100vh] bg-white">
+        <Spin size="large" />
       </div>
-    </>
+    );
+  }
+
+  return (
+    <div className="bg-[#f9f9f9] w-full min-h-[100vh]">
+      <CustomerHeader totalCustomers={customerData?.data?.length} />
+
+      {customerData?.data?.length >= MAX_LIMIT && (
+        <div className="w-[90%] flex items-center justify-between mx-auto bg-[#228347] text-white h-14 p-4 mt-4 py-8 rounded-lg">
+          <p className="font-semibold text-base ">
+            Notifications are limited on your current plan. Upgrade to our
+            growth plan to create more.
+          </p>
+
+          <ConfigProvider
+            theme={{
+              token: {
+                colorPrimary: "#36BC69",
+                colorBgContainer: "#ffffff",
+              },
+              components: {
+                Button: {
+                  colorText: "#36BC69",
+                  colorBorder: "#36BC69",
+                  colorPrimaryHover: "#f6ffed",
+                  borderRadius: 8,
+                  fontWeight: 600,
+                },
+              },
+            }}
+          >
+            <Button
+              style={{
+                backgroundColor: "#ffffff",
+                color: "#36BC69",
+                borderColor: "#36BC69",
+              }}
+              size="middle"
+            >
+              View Plans
+            </Button>
+          </ConfigProvider>
+        </div>
+      )}
+
+      {customerData?.data?.length > 0 ? (
+        <div>
+          <CustomerTable data={customerData.data} count={MAX_LIMIT} />
+        </div>
+      ) : (
+        <div className="w-full text-center text-gray-500 mt-4">
+          No customer activity to display yet
+        </div>
+      )}
+    </div>
   );
 }

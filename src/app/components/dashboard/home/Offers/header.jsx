@@ -6,11 +6,13 @@ import { Pause } from "iconsax-reactjs"; // You can change this icon if needed
 import { useState } from "react";
 import CreateOfferDrawer from "./CreateOfferDrawer";
 
-const OffersHeader = ({ data, open, setOpen, count }) => {
+const OffersHeader = ({ data, open, setOpen, count, fetchOfferData }) => {
+  const [loading, setLoading] = useState(false);
+
   const pauseAllOffer = async (id) => {
     try {
       setLoading(true);
-      const res = await clientApi.patch(`/offer//offer/pauseAll`);
+      const res = await clientApi.patch(`/offer/offer/pauseAll`);
       message.success(res?.data?.message);
     } catch (err) {
       handleApiError(err);
@@ -64,7 +66,11 @@ const OffersHeader = ({ data, open, setOpen, count }) => {
           </Button>
         </div>
 
-        <CreateOfferDrawer open={open} onClose={onClose} />
+        <CreateOfferDrawer
+          open={open}
+          onClose={onClose}
+          fetchOfferData={fetchOfferData}
+        />
       </div>
     </div>
   );

@@ -1,4 +1,7 @@
 "use client";
+import clientApi from "@/app/helpers/ClientApi";
+import { handleApiError } from "@/app/helpers/ErrorHandling";
+import SliderWithValueBox from "@/app/ui/Slider";
 import { CloseOutlined } from "@ant-design/icons";
 import {
   Button,
@@ -7,32 +10,34 @@ import {
   Form,
   Input,
   message,
-  Slider,
+  Select,
   Switch,
   TimePicker,
 } from "antd";
-import { CalendarCircle, Pause, Trash } from "iconsax-reactjs";
-import { useEffect, useState } from "react";
 import dayjs from "dayjs";
-import clientApi from "@/app/helpers/ClientApi";
-import { handleApiError } from "@/app/helpers/ErrorHandling";
-import { ArrowRight2, Calendar, Play } from "iconsax-react";
-import SliderWithValueBox from "@/app/ui/Slider";
-import clearCachesByServerAction from "@/app/helpers/RefreshPage";
+import { ArrowRight2, Calendar } from "iconsax-react";
+import { ArrowCircleDown, Pause, Trash } from "iconsax-reactjs";
+import { useEffect, useState } from "react";
 
-export default function EditOfferDrawer({ open, onClose, offerId }) {
+export default function EditOfferDrawer({
+  fetchOfferData,
+  open,
+  onClose,
+  offerId,
+}) {
   const [loading, setLoading] = useState(false);
   const [editLoading, setEditLoading] = useState(false);
   const [delLoading, setDelLoading] = useState(false);
   const [formData, setFormData] = useState({});
+  console.log(formData, "gggggg");
 
   useEffect(() => {
     if (offerId && open) {
-      fetchOfferData(offerId);
+      fetchOfferDataUsingId(offerId);
     }
   }, [offerId, open]);
 
-  const fetchOfferData = async (id) => {
+  const fetchOfferDataUsingId = async (id) => {
     try {
       setLoading(true);
       const res = await clientApi.get(`/offer/offers/${id}`);
@@ -60,7 +65,7 @@ export default function EditOfferDrawer({ open, onClose, offerId }) {
         updatedFormData
       );
       message.success(response?.data?.message);
-      clearCachesByServerAction("/dashboard/offers");
+      fetchOfferData();
       onClose();
       setFormData({});
     } catch (error) {
@@ -76,7 +81,7 @@ export default function EditOfferDrawer({ open, onClose, offerId }) {
       setDelLoading(true);
       const res = await clientApi.delete(`/offer/offers/${id}`);
       message.success(res?.data?.message || "Offer deleted successfully!");
-      clearCachesByServerAction("/dashboard/offers");
+      fetchOfferData();
       onClose();
       setFormData({});
     } catch (err) {
@@ -92,7 +97,7 @@ export default function EditOfferDrawer({ open, onClose, offerId }) {
       const res = await clientApi.patch(`/offer/toggle/${id}`);
       message.success(res?.data?.message);
       onClose();
-      clearCachesByServerAction("/dashboard/offers");
+      fetchOfferData();
     } catch (err) {
       console.error(err);
     } finally {
@@ -161,6 +166,8 @@ export default function EditOfferDrawer({ open, onClose, offerId }) {
     handleChange("activeDays", updatedDays);
   };
 
+  const isExpired = dayjs().isAfter(dayjs(formData?.validTo));
+
   return (
     <Drawer
       title={
@@ -174,36 +181,37 @@ export default function EditOfferDrawer({ open, onClose, offerId }) {
       open={open}
       closeIcon={<CloseOutlined style={{ fontSize: "16px", color: "#444" }} />}
       extra={
-        <div className="flex gap-2 justify-end items-center ">
-          <div>
-            {formData.isActive ? (
-              <Button
-                loading={editLoading}
-                onClick={() => toggleOffer(offerId)}
-                icon={<Pause variant="Bold" size={19} color="#ffbb00" />}
-                style={{
-                  backgroundColor: "#FEF3D6",
-                  color: "#FFBB00",
-                  border: "none",
-                }}
-              >
-                Pause offer
-              </Button>
-            ) : (
-              <Button
-                onClick={() => toggleOffer(offerId)}
-                loading={editLoading}
-                icon={<ArrowRight2 variant="Bold" size={26} color="#ffffff" />}
-                style={{
-                  backgroundColor: "#36BC69",
-                  color: "#ffffff",
-                  border: "none",
-                }}
-              >
-                Resume offer
-              </Button>
-            )}
-          </div>
+        <div className="flex gap-2 justify-end items-center">
+          {!isExpired && (
+            <div>
+              {formData.isActive ? (
+                <Button
+                  loading={editLoading}
+                  onClick={() => toggleOffer(offerId)}
+                  style={{
+                    backgroundColor: "#FEF3D6",
+                    color: "#FFBB00",
+                    border: "none",
+                  }}
+                >
+                  <Pause variant="Bold" size={19} color="#ffbb00" /> Pause offer
+                </Button>
+              ) : (
+                <Button
+                  onClick={() => toggleOffer(offerId)}
+                  loading={editLoading}
+                  style={{
+                    backgroundColor: "#36BC69",
+                    color: "#ffffff",
+                    border: "none",
+                  }}
+                >
+                  <ArrowRight2 variant="Bold" size={22} color="#ffffff" />{" "}
+                  Resume offer
+                </Button>
+              )}
+            </div>
+          )}
 
           <Button
             loading={delLoading}
@@ -505,7 +513,32 @@ export default function EditOfferDrawer({ open, onClose, offerId }) {
             </div>
           </div>
 
+          {/* user segment */}
+          <div>
+            <span className="font-bold text-[#969D99] text-[19px] mb-2  ">
+              User Segment
+            </span>
+            <div className="border px-3 pt-2 rounded-xl pb-4 mt-2">
+              <div className={labelStyle}>Choose user segment</div>
+              <Select
+                value={formData.code} // ✅ direct usage
+                onChange={(value) => handleChange("code", value)}
+                options={[
+                  { value: "all", label: "All" },
+                  { value: "ARC", label: "Active repeat customers" },
+                  { value: "1TC", label: "One time customers" },
+                  { value: "HSU", label: "High spend users" },
+                  { value: "LEU", label: "Low engagement users" },
+                ]}
+                placeholder="Choose user segment"
+                className="!w-full placeholder:!text-[#535353] !h-[2.5rem] !rounded-2xl mt-2"
+                suffixIcon={<ArrowCircleDown />}
+                classNames={{ popup: " !rounded-2xl" }}
+              />
+            </div>
+          </div>
           {/* Usage Restrictions */}
+
           <div>
             <span className="font-bold text-[#969D99] text-[19px]  ">
               Usage Restrictions

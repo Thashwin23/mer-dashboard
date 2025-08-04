@@ -13,6 +13,7 @@ import { handleApiError } from "@/app/helpers/ErrorHandling";
 import moment from "moment";
 
 const TourGuide = ({ data }) => {
+  console.log(data, "tour guide data");
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0);
@@ -21,7 +22,7 @@ const TourGuide = ({ data }) => {
   const isFree = false;
 
   useEffect(() => {
-    if (data == false) {
+    if (data?.onboarding2Complete == false) {
       setOpen(true);
     }
   }, [data]);
@@ -58,7 +59,7 @@ const TourGuide = ({ data }) => {
 
   const PlanExpiry = ({ endDate }) => {
     const now = moment();
-    const end = moment(endDate);
+    const end = moment(endDate, "DD-MM-YYYY"); // Explicit parsing
 
     const diffInDays = end.diff(now, "days");
     const diffInWeeks = end.diff(now, "weeks");
@@ -114,10 +115,11 @@ const TourGuide = ({ data }) => {
             />
             <div className="flex flex-col gap-1">
               <h3 className="text-[#F5BC00] font-semibold text-lg">
-                You're on {isFree ? "free " : "the "}Growth Plan
+                You're on {data?.isFreeTrial ? "free " : "the "}
+                {data?.planName}
               </h3>
               <div className="text-[#535353] font-normal text-sm">
-                <PlanExpiry endDate={"2025-09-01"} />
+                <PlanExpiry endDate={data?.planEndsOn} />
                 Discover our plans to find tools for faster growth and more
                 customers.
               </div>

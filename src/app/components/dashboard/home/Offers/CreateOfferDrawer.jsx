@@ -1,4 +1,7 @@
 "use client";
+import clientApi from "@/app/helpers/ClientApi";
+import { handleApiError } from "@/app/helpers/ErrorHandling";
+import SliderWithValueBox from "@/app/ui/Slider";
 import { CloseOutlined } from "@ant-design/icons";
 import {
   Button,
@@ -8,20 +11,15 @@ import {
   Input,
   message,
   Select,
-  Slider,
   Switch,
   TimePicker,
 } from "antd";
-import { ArrowCircleDown, CalendarCircle, Pause, Trash } from "iconsax-reactjs";
-import { useState } from "react";
 import dayjs from "dayjs";
-import clientApi from "@/app/helpers/ClientApi";
-import { handleApiError } from "@/app/helpers/ErrorHandling";
 import { Calendar } from "iconsax-react";
-import SliderWithValueBox from "@/app/ui/Slider";
-import clearCachesByServerAction from "@/app/helpers/RefreshPage";
+import { ArrowCircleDown } from "iconsax-reactjs";
+import { useState } from "react";
 
-export default function CreateOfferDrawer({ open, onClose }) {
+export default function CreateOfferDrawer({ fetchOfferData, open, onClose }) {
   const days = ["Mon", "Tue", "Wed", "Thur", "Fri", "Sat", "Sun"];
 
   const labelStyle = "font-medium text-[#121613] text-[16px]";
@@ -77,7 +75,7 @@ export default function CreateOfferDrawer({ open, onClose }) {
       );
       message.success(response?.data?.message);
       // Optionally do something with response
-      clearCachesByServerAction("/dashboard/offers");
+      fetchOfferData();
       onClose(); // close drawer/modal after success
     } catch (error) {
       console.log(error, "error");
@@ -185,28 +183,6 @@ export default function CreateOfferDrawer({ open, onClose }) {
                   }
                 />
               </Form.Item>
-              {/* <Form.Item
-                label={<span className={labelStyle}>User Segment</span>}
-              >
-                <div>
-                  <Select
-                    size="large"
-                    value={formData.code || undefined}
-                    onChange={(value) => handleChange("code", value)}
-                    options={[
-                      { value: "ARC", label: "Active repeat customers" },
-                      { value: "1TC", label: "One time customers" },
-                      { value: "HSU", label: "High spend users" },
-                      { value: "LEU", label: "Low engagement users" },
-                    ]}
-                    placeholder="Choose user segment"
-                    optionRender={(option) => <div>{option.label}</div>}
-                    suffixIcon={<ArrowCircleDown />}
-                    className={inputStyle}
-                    popupClassName="!rounded-lg"
-                  />
-                </div>
-              </Form.Item> */}
             </div>
 
             {/* Offer Type */}
