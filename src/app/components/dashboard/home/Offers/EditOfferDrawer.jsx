@@ -377,6 +377,10 @@ export default function EditOfferDrawer({
                     suffixIcon={<Calendar variant="Linear" size={20} />}
                     className="w-full"
                     format="MMM D, YYYY"
+                    disabledDate={(current) => {
+                      // Disable all dates before today
+                      return current && current < dayjs().startOf("day");
+                    }}
                     disabled={!formData.durationEnabled}
                     value={
                       formData.validFrom ? dayjs(formData.validFrom) : null
@@ -399,6 +403,10 @@ export default function EditOfferDrawer({
                     bordered={false}
                     suffixIcon={<Calendar variant="Linear" size={20} />}
                     className="w-full"
+                    disabledDate={(current) => {
+                      // Disable all dates before today
+                      return current && current < dayjs().startOf("day");
+                    }}
                     format="MMM D, YYYY"
                     disabled={!formData?.durationEnabled}
                     value={formData.validTo ? dayjs(formData.validTo) : null}
