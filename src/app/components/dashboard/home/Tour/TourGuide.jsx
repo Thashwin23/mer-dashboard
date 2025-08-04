@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Button, ConfigProvider, Modal } from "antd";
 import { ArrowRight2, DiscountShape } from "iconsax-react";
 import gift from "@/../public/assests/gift.svg";
-import card from "@/../public/assests/card.png";
+import card from "@/../public/assests/Card.png";
 import discount from "@/../public/assests/discount-shape.svg";
 import Image from "next/image";
 import clientApi from "@/app/helpers/ClientApi";
