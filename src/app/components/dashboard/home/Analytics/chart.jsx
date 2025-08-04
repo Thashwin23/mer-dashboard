@@ -19,14 +19,11 @@ const DemoBarChart = ({ data }) => {
       })
     : [];
 
-  console.log(data, "graph");
   // If data is missing or empty
   const isEmpty =
     !data ||
     Data.length === 0 ||
     Data.every((item) => Number(item.value) === 0);
-
-  console.log(isEmpty, "Data: ");
 
   return (
     <>

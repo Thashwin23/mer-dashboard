@@ -13,7 +13,6 @@ import { handleApiError } from "@/app/helpers/ErrorHandling";
 import moment from "moment";
 
 const TourGuide = ({ data }) => {
-  console.log(data, "tour guide data");
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0);

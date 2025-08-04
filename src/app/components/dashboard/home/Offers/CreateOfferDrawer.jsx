@@ -106,7 +106,7 @@ export default function CreateOfferDrawer({ fetchOfferData, open, onClose }) {
       if (key === "firstTimeCustomerOnly" && value === true) {
         updated.timesPerUser = 1;
       }
-      console.log(updated);
+
       return updated;
     });
   };
