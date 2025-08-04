@@ -46,15 +46,15 @@ const CustomerInteractionPanel = () => {
     }
   };
 
-  // useEffect(() => {
-  //   const interval = setInterval(() => {
-  //     fetchCustomer();
-  //   }, 5000);
-  //   // 🔁 Cleanup function
-  //   return () => {
-  //     clearInterval(interval); // stops the interval when component unmounts
-  //   };
-  // }, []);
+  useEffect(() => {
+    const interval = setInterval(() => {
+      fetchCustomer();
+    }, 5000);
+    // 🔁 Cleanup function
+    return () => {
+      clearInterval(interval); // stops the interval when component unmounts
+    };
+  }, []);
 
   const handleChange = (e) => {
     const val = e.target.value;
