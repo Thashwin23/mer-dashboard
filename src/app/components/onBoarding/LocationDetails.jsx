@@ -12,7 +12,6 @@ const LocationDetails = ({ onBoardingData, setOnboardingData, cityData }) => {
   const mapContainerRef = useRef(null);
   const markerRef = useRef(null);
   const mapRef = useRef(null);
-  console.log(onBoardingData, "onBoardingData");
 
   const selectedCity = cityData?.find(
     (c) => c._id === onBoardingData?.city?.cityId

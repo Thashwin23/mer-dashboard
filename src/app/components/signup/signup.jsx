@@ -19,7 +19,6 @@ const SignUpPage = () => {
 
   const handlePhoneChange = (e) => {
     const onlyDigits = e.target.value.replace(/\D/g, "");
-    console.log(onlyDigits);
     if (onlyDigits.length <= 10) {
       form.setFieldsValue({ phone: onlyDigits });
 
@@ -31,7 +30,6 @@ const SignUpPage = () => {
 
   const handleFormChange = () => {
     const { phone, name } = form.getFieldsValue();
-    console.log(phone, "ppp");
     const hasErrors = form.getFieldsError().some(({ errors }) => errors.length);
     const isValid =
       phone?.length === 10 && name?.trim().length > 0 && !hasErrors;

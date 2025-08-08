@@ -27,7 +27,7 @@ export default function CustomersLayout() {
 
     fetchCustomerData();
   }, []);
-  console.log(customerData, "customerData");
+
   if (loading) {
     return (
       <div className="flex justify-center items-center min-h-[100vh] bg-white">

@@ -1,24 +1,19 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
-import { Button, ConfigProvider, Modal } from "antd";
-import { ArrowRight2, DiscountShape } from "iconsax-react";
-import gift from "@/../public/assests/gift.svg";
 import card from "@/../public/assests/Card.png";
 import discount from "@/../public/assests/discount-shape.svg";
-import Image from "next/image";
-import clientApi from "@/app/helpers/ClientApi";
-import { handleApiError } from "@/app/helpers/ErrorHandling";
+import gift from "@/../public/assests/gift.svg";
+import { Button, ConfigProvider, Modal } from "antd";
+import { ArrowRight2 } from "iconsax-react";
 import moment from "moment";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
 const TourGuide = ({ data, count }) => {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0);
-  const [growthPlanData, setgrowthPlanData] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const isFree = false;
 
   // useEffect(() => {
   //   if (data?.onboarding2Complete == false) {

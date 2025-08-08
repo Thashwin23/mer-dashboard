@@ -22,7 +22,6 @@ import clearCachesByServerAction from "@/app/helpers/RefreshPage";
 const { Text } = Typography;
 
 const CustomerInteractionPanel = ({ data }) => {
-  console.log(data, "dddddd");
   const [customer, setCustomer] = useState(null);
   const [step, setStep] = useState(0); // 0 = idle, 1 = accepted, 2 = proceeded
   const [amount, setAmount] = useState("");
