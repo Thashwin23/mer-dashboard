@@ -58,6 +58,8 @@ const SendMessageDrawer = ({ visible, onClose, recipients }) => {
     }
   };
 
+  const isTitleValid = formData.title?.trim().length >= 3;
+
   return (
     <Drawer
       title="Send Message"
@@ -87,8 +89,16 @@ const SendMessageDrawer = ({ visible, onClose, recipients }) => {
             placeholder="Enter your message"
             className={`${inputStyle} !h-auto`}
             value={formData.message}
-            onChange={(e) => handleChange("message", e.target.value)}
+            onChange={(e) => {
+              const value = e.target.value;
+              if (value.length <= 150) {
+                handleChange("message", value);
+              }
+            }}
           />
+          <div className="text-xs text-gray-500 mt-1">
+            {formData.message?.length || 0}/150 characters
+          </div>
         </Form.Item>
 
         {/* Image Upload */}
@@ -130,8 +140,9 @@ const SendMessageDrawer = ({ visible, onClose, recipients }) => {
             onClick={handleSend}
             loading={loading}
             className="w-[7rem]"
+            disabled={!isTitleValid}
           >
-            Approve
+            Send for Approval
           </Button>
         </div>
       </Form>

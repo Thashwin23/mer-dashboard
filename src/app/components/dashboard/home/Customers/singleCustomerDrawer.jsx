@@ -46,12 +46,12 @@ const CustomerDrawer = ({ visible, onClose, userId }) => {
     },
     {
       title: "Total Spent",
-      value: customerData?.totalSpent,
+      value: `$${customerData?.totalSpent}`,
       icon: <DollarSquare size="28" color="#151515" />,
     },
     {
       title: "Total Discount",
-      value: customerData?.totalDiscount,
+      value: `$${customerData?.totalDiscount}`,
       icon: <Gift size="28" color="#151515" />,
     },
   ];
@@ -61,7 +61,7 @@ const CustomerDrawer = ({ visible, onClose, userId }) => {
       title: "Date",
       dataIndex: "date",
       key: "date",
-      render: (text) => moment(text).format("YYYY-MM-DD"),
+      render: (text) => <div>{moment(text).format("MMM D, YYYY ")}</div>,
     },
     {
       title: "Total",

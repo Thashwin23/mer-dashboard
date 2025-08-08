@@ -96,13 +96,14 @@ const CustomerTable = ({ data, count }) => {
       title: "Total Amount",
       dataIndex: "totalDiscount",
       key: "totalDiscount",
+      render: (text) => `$${text}`,
     },
     {
       title: "Total Discount",
       dataIndex: "totalDiscount",
       key: "totalDiscount",
       render: (_, record) => (
-        <span>{record.totalOrderAmount - record.totalDiscount}</span>
+        <span>${record.totalOrderAmount - record.totalDiscount}</span>
       ),
     },
 
@@ -113,7 +114,7 @@ const CustomerTable = ({ data, count }) => {
       render: (date) => moment(date).fromNow(),
     },
     {
-      title: "Action",
+      title: "Actions",
       key: "action",
       render: (_, record) => (
         <Space>
@@ -147,7 +148,8 @@ const CustomerTable = ({ data, count }) => {
 
   return (
     <div className="ml-32 rounded-lg shadow w-[78rem] p-4 mt-6">
-      <div className="mb-4 flex justify-end">
+      <div className="mb-4 flex justify-between items-center">
+        <div className="text-lg font-medium text-gray-600">Customers</div>
         <Button
           className="!py-3 !h-[2rem] "
           type="primary"

@@ -9,6 +9,11 @@ export const site = {
       { href: "/dashboard/customers", label: "Customers", value: "customers" },
       { href: "/dashboard/offers", label: "Offers", value: "offers" },
       { href: "/dashboard/analytics", label: "Analytics", value: "analytics" },
+      {
+        href: "/dashboard/notifications",
+        label: "Notifications",
+        value: "notifications",
+      },
       { href: "/dashboard/settings", label: "Settings", value: "settings" },
     ],
   },
