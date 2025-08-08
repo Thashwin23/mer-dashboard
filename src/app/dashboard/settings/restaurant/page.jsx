@@ -84,7 +84,7 @@ export default function RestaurantSettings() {
   }, []);
 
   return (
-    <div className="w-full grid grid-cols-12 bg-[#f9f9f9] text-black">
+    <div className="w-full grid grid-cols-12 bg-[#f9f9f9] h-full text-black">
       {/* Sidebar */}
       <div className="col-span-3 border-r pl-48 py-10 space-y-6 sticky top-[5rem]">
         {sections.map((section) => (

@@ -29,7 +29,6 @@ export default function EditOfferDrawer({
   const [editLoading, setEditLoading] = useState(false);
   const [delLoading, setDelLoading] = useState(false);
   const [formData, setFormData] = useState({});
-  console.log(formData, "gggggg");
 
   useEffect(() => {
     if (offerId && open) {

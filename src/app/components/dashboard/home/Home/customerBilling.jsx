@@ -1,6 +1,14 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { Button, Typography, Card, Tooltip, message, Popconfirm } from "antd";
+import {
+  Button,
+  Typography,
+  Card,
+  Tooltip,
+  message,
+  Popconfirm,
+  QRCode,
+} from "antd";
 import {
   Copy,
   DiscountShape,
@@ -13,7 +21,8 @@ import clearCachesByServerAction from "@/app/helpers/RefreshPage";
 
 const { Text } = Typography;
 
-const CustomerInteractionPanel = () => {
+const CustomerInteractionPanel = ({ data }) => {
+  console.log(data, "dddddd");
   const [customer, setCustomer] = useState(null);
   const [step, setStep] = useState(0); // 0 = idle, 1 = accepted, 2 = proceeded
   const [amount, setAmount] = useState("");
@@ -176,8 +185,12 @@ const CustomerInteractionPanel = () => {
     <>
       {!customer && (
         <>
-          <div className="w-full flex flex-col items-center justify-center pb-4 h-full  ">
-            <div className="mb-4 flex justify-end m-2">
+          <div className="w-full flex flex-col gap-4 items-center justify-center pb-16 h-full  ">
+            <QRCode
+              type="svg"
+              value={`https://www.vitepe.com/?counterId=${data?.counterSlug}`}
+            />
+            <div className="mb-4 flex justify-start m-2">
               <Button
                 loading={loading}
                 type="primary"

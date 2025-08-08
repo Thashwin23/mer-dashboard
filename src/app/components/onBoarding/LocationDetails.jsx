@@ -12,6 +12,7 @@ const LocationDetails = ({ onBoardingData, setOnboardingData, cityData }) => {
   const mapContainerRef = useRef(null);
   const markerRef = useRef(null);
   const mapRef = useRef(null);
+  console.log(onBoardingData, "onBoardingData");
 
   const selectedCity = cityData?.find(
     (c) => c._id === onBoardingData?.city?.cityId
@@ -173,10 +174,7 @@ const LocationDetails = ({ onBoardingData, setOnboardingData, cityData }) => {
             const selected = cityData.find((c) => c._id === _id);
             if (!selected) return;
 
-            handleChange("city", {
-              cityId: selected._id,
-              cityName: selected.name,
-            });
+            handleChange("city", selected._id);
 
             try {
               const res = await geocodingClient
