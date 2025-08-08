@@ -12,6 +12,7 @@ export const dynamic = "force-dynamic";
 export default function DashboardLayout() {
   const [overviewData, setOverviewData] = useState(null);
   const [loading, setLoading] = useState(false);
+  console.log(overviewData, "overviewData");
 
   useEffect(() => {
     const fetchOverviewData = async () => {
@@ -55,7 +56,10 @@ export default function DashboardLayout() {
         </div>
       </div>
 
-      <TourGuide data={overviewData?.ongoingOffers} />
+      <TourGuide
+        data={overviewData?.subInfo}
+        count={overviewData?.ongoingoffers}
+      />
     </div>
   );
 }

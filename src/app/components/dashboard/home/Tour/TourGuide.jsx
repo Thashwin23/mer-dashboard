@@ -12,7 +12,7 @@ import clientApi from "@/app/helpers/ClientApi";
 import { handleApiError } from "@/app/helpers/ErrorHandling";
 import moment from "moment";
 
-const TourGuide = ({ data }) => {
+const TourGuide = ({ data, count }) => {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0);
@@ -27,7 +27,7 @@ const TourGuide = ({ data }) => {
   // }, [data]);
 
   useEffect(() => {
-    if (data?.length == 0) {
+    if (count?.length == 0) {
       setOpen(true);
     }
   }, [data]);
