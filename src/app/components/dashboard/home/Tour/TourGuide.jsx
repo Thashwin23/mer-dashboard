@@ -20,8 +20,14 @@ const TourGuide = ({ data }) => {
   const [loading, setLoading] = useState(false);
   const isFree = false;
 
+  // useEffect(() => {
+  //   if (data?.onboarding2Complete == false) {
+  //     setOpen(true);
+  //   }
+  // }, [data]);
+
   useEffect(() => {
-    if (data?.onboarding2Complete == false) {
+    if (data?.length == 0) {
       setOpen(true);
     }
   }, [data]);
@@ -141,7 +147,6 @@ const TourGuide = ({ data }) => {
               <Button
                 type="default"
                 size="large"
-                onClick={() => window.open("/pricing", "_blank")}
                 style={{
                   backgroundColor: "#E7F7ED",
                   color: "#36BC69",

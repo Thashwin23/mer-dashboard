@@ -55,7 +55,7 @@ export default function DashboardLayout() {
         </div>
       </div>
 
-      <TourGuide data={overviewData?.subInfo} />
+      <TourGuide data={overviewData?.ongoingOffers} />
     </div>
   );
 }
