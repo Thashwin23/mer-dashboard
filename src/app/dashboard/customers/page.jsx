@@ -27,7 +27,7 @@ export default function CustomersLayout() {
 
     fetchCustomerData();
   }, []);
-
+  console.log(customerData, "customerData");
   if (loading) {
     return (
       <div className="flex justify-center items-center min-h-[100vh] bg-white">
@@ -38,9 +38,9 @@ export default function CustomersLayout() {
 
   return (
     <div className="bg-[#f9f9f9] w-full min-h-[100vh]">
-      <CustomerHeader totalCustomers={customerData?.data?.length} />
+      <CustomerHeader totalCustomers={customerData?.length} />
 
-      {customerData?.data?.length >= MAX_LIMIT && (
+      {customerData?.length >= MAX_LIMIT && (
         <div className="w-[90%] flex items-center justify-between mx-auto bg-[#228347] text-white h-14 p-4 mt-4 py-8 rounded-lg">
           <p className="font-semibold text-base ">
             Notifications are limited on your current plan. Upgrade to our
@@ -78,9 +78,9 @@ export default function CustomersLayout() {
         </div>
       )}
 
-      {customerData?.data?.length > 0 ? (
+      {customerData?.length > 0 ? (
         <div>
-          <CustomerTable data={customerData.data} count={MAX_LIMIT} />
+          <CustomerTable data={customerData} count={MAX_LIMIT} />
         </div>
       ) : (
         <div className="w-full text-center text-gray-500 mt-4">

@@ -19,7 +19,7 @@ const OngoingOffers = ({ data }) => {
 
       <div className="flex justify-start items-center mt-[2.5rem] mb-[0.6rem]">
         <p className="mb-0 uppercase text-[14px] text-[#858585] font-medium">
-          Ongoing Offers ({data?.length})
+          active Ongoing Offers ({data?.length})
         </p>
 
         {data?.length > 2 && (
