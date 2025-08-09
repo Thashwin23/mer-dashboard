@@ -65,7 +65,7 @@ function LayoutContent() {
             growth plan to create more.
           </p>
 
-          <ConfigProvider
+          {/* <ConfigProvider
             theme={{
               token: {
                 colorPrimary: "#36BC69",
@@ -92,7 +92,7 @@ function LayoutContent() {
             >
               View Plans
             </Button>
-          </ConfigProvider>
+          </ConfigProvider> */}
         </div>
       )}
 

@@ -22,7 +22,7 @@ const TourGuide = ({ data, count }) => {
   // }, [data]);
 
   useEffect(() => {
-    if (count?.length == 0) {
+    if (count == 0) {
       setOpen(true);
     }
   }, [data]);

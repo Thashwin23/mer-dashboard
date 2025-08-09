@@ -17,7 +17,7 @@ import {
 import dayjs from "dayjs";
 import { Calendar } from "iconsax-react";
 import { ArrowCircleDown } from "iconsax-reactjs";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function CreateOfferDrawer({ fetchOfferData, open, onClose }) {
   const days = ["Mon", "Tue", "Wed", "Thur", "Fri", "Sat", "Sun"];
@@ -42,6 +42,7 @@ export default function CreateOfferDrawer({ fetchOfferData, open, onClose }) {
     validTo: null,
     activeHours: { from: null, to: null },
     firstTimeCustomerOnly: false,
+    isActive: false,
     usageRestrictionsEnabled: true, // controls isActive
     timesPerUser: "",
     timesRedeemable: 6,
@@ -51,6 +52,25 @@ export default function CreateOfferDrawer({ fetchOfferData, open, onClose }) {
   const setNullFields = () => {
     setFormData([]);
   };
+
+  useEffect(() => {
+    const { durationEnabled, validFrom, validTo, isActive } = formData;
+
+    let newIsActive = false;
+    if (durationEnabled && validFrom && validTo) {
+      const today = dayjs().startOf("day");
+      const start = dayjs(validFrom).startOf("day");
+      const end = dayjs(validTo).startOf("day");
+
+      // inclusive: today >= start && today <= end
+      newIsActive = !today.isBefore(start, "day") && !today.isAfter(end, "day");
+    }
+
+    // only update state if changed (avoids extra rerenders)
+    if (newIsActive !== isActive) {
+      setFormData((prev) => ({ ...prev, isActive: newIsActive }));
+    }
+  }, [formData.durationEnabled, formData.validFrom, formData.validTo]);
 
   const handleCreateOffer = async () => {
     setLoading(true);

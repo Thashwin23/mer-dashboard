@@ -57,7 +57,7 @@ export default function DashboardLayout() {
 
       <TourGuide
         data={overviewData?.subInfo}
-        count={overviewData?.ongoingoffers}
+        count={overviewData?.ongoingOffersCount}
       />
     </div>
   );

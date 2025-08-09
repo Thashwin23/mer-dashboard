@@ -47,7 +47,7 @@ export default function CustomersLayout() {
             growth plan to create more.
           </p>
 
-          <ConfigProvider
+          {/* <ConfigProvider
             theme={{
               token: {
                 colorPrimary: "#36BC69",
@@ -74,7 +74,7 @@ export default function CustomersLayout() {
             >
               View Plans
             </Button>
-          </ConfigProvider>
+          </ConfigProvider> */}
         </div>
       )}
 
