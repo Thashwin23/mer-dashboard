@@ -6,6 +6,7 @@ import OfferCard from "@/app/components/dashboard/home/Offers/OfferCard";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState, Suspense } from "react";
 import { Button, ConfigProvider, Spin } from "antd";
+import { handleApiError } from "@/app/helpers/ErrorHandling";
 
 export const dynamic = "force-dynamic";
 
