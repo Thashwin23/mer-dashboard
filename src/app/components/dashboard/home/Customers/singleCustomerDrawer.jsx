@@ -28,6 +28,7 @@ const CustomerDrawer = ({ visible, onClose, userId }) => {
   };
 
   const orders = customerData?.orders || [];
+  console.log(customerData, "customerData");
 
   const summary = [
     {
@@ -135,7 +136,9 @@ const CustomerDrawer = ({ visible, onClose, userId }) => {
                 {customerData.name || "N/A"}
               </div>
               <div className="text-sm text-gray-500">
-                {customerData.email || "No email"}
+                {customerData?.email?.trim()
+                  ? `${customerData?.email} / ${customerData?.phone}`
+                  : customerData?.phone}
               </div>
             </div>
           </div>

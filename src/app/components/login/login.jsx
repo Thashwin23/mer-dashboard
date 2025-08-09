@@ -158,7 +158,7 @@ const LoginPage = () => {
             </div>
           </Form>
 
-          <p className="pb-[18px] text-[16px] text-gray-600 text-center">
+          {/* <p className="pb-[18px] text-[16px] text-gray-600 text-center">
             Billing counter login?{" "}
             <Link
               href="/billing-login"
@@ -166,7 +166,7 @@ const LoginPage = () => {
             >
               Click here
             </Link>
-          </p>
+          </p> */}
         </div>
       </div>
     </div>

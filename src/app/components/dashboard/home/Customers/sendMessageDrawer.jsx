@@ -139,7 +139,7 @@ const SendMessageDrawer = ({ visible, onClose, recipients }) => {
             size="large"
             onClick={handleSend}
             loading={loading}
-            className="w-[7rem]"
+            className="w-[10rem]"
             disabled={!isTitleValid}
           >
             Send for Approval

@@ -130,7 +130,7 @@ export default function AnalyticsLayout() {
               </div>
             </div>
 
-            <OrderAnalyticsWithEarnings />
+            {/* <OrderAnalyticsWithEarnings /> */}
           </>
         )}
       </div>

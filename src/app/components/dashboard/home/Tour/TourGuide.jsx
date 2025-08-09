@@ -127,7 +127,7 @@ const TourGuide = ({ data, count }) => {
           </div>
 
           <div className="flex justify-end w-full gap-3 mx-6 my-4">
-            <ConfigProvider
+            {/* <ConfigProvider
               theme={{
                 components: {
                   Button: {
@@ -150,7 +150,7 @@ const TourGuide = ({ data, count }) => {
               >
                 View Plans
               </Button>
-            </ConfigProvider>
+            </ConfigProvider> */}
             <div className="flex items-center justify-between mr-6">
               <Button size="large" type="primary" onClick={handleNext}>
                 Next <ArrowRight2 size={16} />

@@ -150,6 +150,7 @@ const OfferCard = ({ data, fetchOfferData }) => {
       />
 
       <OfferAnalyticsModal
+        fetchOfferData={fetchOfferData}
         visible={modalOpen}
         onClose={handleCancel}
         offerId={offerId}

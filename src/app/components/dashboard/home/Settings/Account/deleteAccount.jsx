@@ -1,16 +1,29 @@
 "use client";
 
-import React from "react";
-import { Form, Input, Button, Popconfirm } from "antd";
+import React, { useState } from "react";
+import { Form, Input, Popconfirm, message } from "antd";
 import { Danger } from "iconsax-react";
+import clientApi from "@/app/helpers/ClientApi";
+import { handleApiError } from "@/app/helpers/ErrorHandling";
 
 export default function AccountDeletion() {
   const [form] = Form.useForm();
+  const [loading, setLoading] = useState(false);
 
-  const handleDelete = () => {
-    // form.validateFields().then(() => {
-    //   console.log("Account deletion confirmed");
-    // });
+  const handleDelete = async () => {
+    try {
+      const values = await form.validateFields(); // validate before calling API
+      setLoading(true);
+
+      const response = await clientApi.post("/merchant/deleteAccount", {
+        password: values.confirmPassword,
+      });
+      message.success(response?.data?.message);
+    } catch (error) {
+      handleApiError(error);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -18,7 +31,7 @@ export default function AccountDeletion() {
       <h2 className="text-[24px] font-bold text-[#e53434] mb-2">
         Delete Account
       </h2>
-      <p className="text-[#ff962d] flex gap-2  text-[16px] font-medium mb-6">
+      <p className="text-[#ff962d] flex gap-2 text-[16px] font-medium mb-6">
         <Danger variant="Bold" color="#ff962d" />{" "}
         <span>
           Deleting your account is a permanent action. All your data will be
@@ -51,8 +64,11 @@ export default function AccountDeletion() {
             cancelText="Cancel"
             onConfirm={handleDelete}
           >
-            <div className="bg-red-500 mb p-2  text-white rounded-lg flex items-center justify-center w-[7rem] h-[2.1rem]">
-              Delete account
+            <div
+              className="bg-red-500 p-2 text-white rounded-lg flex items-center justify-center w-[7rem] h-[2.1rem] cursor-pointer"
+              style={{ opacity: loading ? 0.6 : 1 }}
+            >
+              {loading ? "Deleting..." : "Delete account"}
             </div>
           </Popconfirm>
         </div>
