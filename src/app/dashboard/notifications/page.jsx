@@ -40,26 +40,22 @@ export default function CustomersLayout() {
 
   return (
     <div className="bg-[#f9f9f9] w-full min-h-[91.5vh] flex flex-col justify-start items-center p-4">
-      {/* {notificationsData?.length > 0 ? ( */}
-      <div>
-        <NotificationOverview data={notificationsData} />
-        <PromoBanner
-          title="Stay Engaged with Your Customers"
-          description="Keep your customers engaged with timely updates, offers, and announcements."
-          buttonText="Create Notification"
-          buttonHref="/dashboard/customers"
-          svgSrc="/assests/Pushnotifications.svg"
-        />
-
-        {/* Right SVG placeholder */}
-
-        <NotificationTable notificationsData={notificationsData} />
-      </div>
-      {/* ) : (
-      <div className="w-full text-center text-gray-500 mt-4">
-        No customer activity to display yet
-      </div>
-      )} */}
+      {notificationsData?.length === 0 ? (
+        <div>
+          <PromoBanner
+            title="Stay Engaged with Your Customers"
+            description="Keep your customers engaged with timely updates, offers, and announcements."
+            buttonText="Create Notification"
+            buttonHref="/dashboard/customers"
+            svgSrc="/assests/Pushnotifications.svg"
+          />
+        </div>
+      ) : (
+        <div>
+          <NotificationOverview data={notificationsData} />
+          <NotificationTable notificationsData={notificationsData} />
+        </div>
+      )}
     </div>
   );
 }

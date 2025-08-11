@@ -29,7 +29,7 @@ export default function PromoBanner({
   return (
     <div className="mt-3 h-48 w-full bg-gradient-to-r from-[#0D5428] to-[#151515] rounded-xl flex items-center gap-3 justify-between px-6 relative overflow-hidden">
       {/* Left content */}
-      <div className="text-white max-w-[26rem] flex flex-col justify-between items-start">
+      <div className=" ml-1 text-white max-w-[26rem] flex flex-col justify-between items-start">
         <h2 className="text-lg font-semibold">{title}</h2>
         <p className="mt-1 text-sm text-gray-200">{description}</p>
 
