@@ -7,10 +7,10 @@ const StatCard = ({ item }) => {
   return (
     <div
       className="flex flex-col items-start p-3 px-[1rem] rounded-[1rem] shadow-sm"
-      style={{ backgroundColor: item.bgColor, width: "20rem" }}
+      style={{ backgroundColor: item.bgColor, width: "16rem" }}
     >
       <div className="w-full flex justify-between items-start">
-        <Text className="text-gray-600 font-medium text-[1rem]">
+        <Text className="text-[#f1f1f1] font-medium text-[1rem]">
           {item.title}
         </Text>
       </div>
@@ -27,21 +27,21 @@ const NotificationOverview = ({ data }) => {
     {
       title: "Total Notifications",
       value: data?.count ?? 0,
-      bgColor: "#eaf4e7",
-      valueColor: "text-[#36BC69]",
+      bgColor: "#2C2C2C",
+      valueColor: "text-[#FFFFFF]",
     },
     {
       title: "Published Percentage",
       value: data?.publishedPerc ?? 0,
-      bgColor: "#f3f3f3",
-      valueColor: "text-[#36BC69]",
+      bgColor: "#2C2C2C",
+      valueColor: "text-[#FFFFFF]",
       showPercent: true, // will add "%" automatically
     },
     {
       title: "Users Reached",
       value: data?.usersReached ?? 0,
-      bgColor: "#E8EFF4",
-      valueColor: "text-[#333]",
+      bgColor: "#2C2C2C",
+      valueColor: "text-[#FFFFFF]",
     },
   ];
 
