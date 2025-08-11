@@ -6,6 +6,7 @@ import CounterStatusCard from "@/app/components/dashboard/home/Home/header";
 import TourGuide from "@/app/components/dashboard/home/Tour/TourGuide";
 import clientApi from "@/app/helpers/ClientApi";
 import { Spin } from "antd";
+import PromoBanner from "@/app/components/Banner/Banner";
 
 export const dynamic = "force-dynamic";
 
@@ -46,6 +47,12 @@ export default function DashboardLayout() {
       <div className="grid grid-cols-12 min-h-screen bg-[#F9F9F9] pl-[5rem] gap-1 relative">
         {/* Left Panel: Transaction Table */}
         <div className="col-span-9 max-w-full overflow-x-auto pr-4 mt-4">
+          <PromoBanner
+            title="Grow Your In-Store Presence"
+            description="Use the table QR code to let customers browse your restaurant page and offers while they dine."
+            buttonText="View Table QR"
+            svgSrc="/assests/tableQrCode.svg"
+          />
           <TransactionTablePanel data={overviewData} />
         </div>
 

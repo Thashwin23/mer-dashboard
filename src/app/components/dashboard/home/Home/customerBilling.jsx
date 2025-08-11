@@ -20,6 +20,7 @@ import clientApi from "@/app/helpers/ClientApi";
 import { handleApiError } from "@/app/helpers/ErrorHandling";
 import clearCachesByServerAction from "@/app/helpers/RefreshPage";
 import { User } from "iconsax-react";
+import Avatar from "./Avatar";
 
 const { Text } = Typography;
 
@@ -186,7 +187,7 @@ const CustomerInteractionPanel = ({ data }) => {
     <>
       {!customer && (
         <>
-          <div className="w-full flex flex-col gap-4 items-center justify-center pb-16 h-[90vh]  ">
+          <div className="w-full flex flex-col gap-4 items-center justify-center pb-16  ">
             <QRCode
               type="svg"
               value={`https://www.vitepe.com/?counterId=${data?.counterSlug}`}
@@ -218,22 +219,7 @@ const CustomerInteractionPanel = ({ data }) => {
                   Please confirm if this is your customer
                 </p> */}
                 <div className="flex items-center rounded-xl space-x-4 p-3 mt-2 bg-white relative">
-                  {user?.profileImage ? (
-                    <img
-                      src={user.profileImage}
-                      alt="profile"
-                      width={64}
-                      height={64}
-                      className="h-[4rem] w-[4rem] rounded-[8px] object-cover"
-                      onError={(e) => {
-                        e.target.src = ""; // clear src so fallback renders
-                      }}
-                    />
-                  ) : (
-                    <div className="h-[4rem] w-[4rem] rounded-[8px] bg-gray-300 flex items-center justify-center">
-                      <User size="24" color="#666" />
-                    </div>
-                  )}
+                  <Avatar src={user?.profileImage} />
                   <div>
                     <Text className="font-bold text-[16px] text-[#151515]">
                       {user?.fullName}
@@ -296,22 +282,7 @@ const CustomerInteractionPanel = ({ data }) => {
             <div className="w-full bg-[#f2f2f2]">
               <div className="pt-6 p-2 mx-6 w-[19rem] h-[10rem]">
                 <div className="flex items-center rounded-xl space-x-4 p-3 mt-2 bg-white">
-                  {user?.profileImage ? (
-                    <img
-                      src={user.profileImage}
-                      alt="profile"
-                      width={64}
-                      height={64}
-                      className="h-[4rem] w-[4rem] rounded-[8px] object-cover"
-                      onError={(e) => {
-                        e.target.src = ""; // clear src so fallback renders
-                      }}
-                    />
-                  ) : (
-                    <div className="h-[4rem] w-[4rem] rounded-[8px] bg-gray-300 flex items-center justify-center">
-                      <User size="24" color="#666" />
-                    </div>
-                  )}
+                  <Avatar src={user?.profileImage} />
                   <div>
                     <Text className="font-bold text-[16px] text-[#151515]">
                       {user?.fullName}

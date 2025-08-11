@@ -21,3 +21,5 @@ function Avatar({ src }) {
     </div>
   );
 }
+
+export default Avatar;

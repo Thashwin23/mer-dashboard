@@ -59,7 +59,7 @@ export default function PromoBanner({
         <img
           src={svgSrc}
           alt="Banner Graphic"
-          className="w-18 h-18 absolute border- right-[-6rem] bottom-[-9rem] object-fill p-4"
+          className="w-18 h-18 absolute border- right-0 bottom-[-2] object-fill p-4"
         />
       )}
     </div>
