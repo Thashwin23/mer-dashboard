@@ -22,7 +22,8 @@ export default function RootLayout({ children }) {
         <ConfigProvider
           theme={{
             token: {
-              colorPrimary: "#36BC69", // your green
+              colorPrimary: "#36BC69", // your green,
+               fontFamily: 'var(--font-family)' // Uses the CSS variable from Google Fonts
             },
           }}
         >

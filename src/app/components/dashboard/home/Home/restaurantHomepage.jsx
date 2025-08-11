@@ -6,6 +6,7 @@ import ChangeIndicator from "@/app/helpers/ChangeIndicators";
 import dayjs from "dayjs";
 import OngoingOffers from "./ongoingOffers";
 import { useRouter } from "next/navigation";
+import { ArrowRight } from "iconsax-react";
 
 const { Title, Text } = Typography;
 
@@ -36,15 +37,15 @@ const TransactionTablePanel = ({ data }) => {
   };
 
   return (
-    <div className="space-y-4 mt-[2rem]">
-      <p level={4} className="font-bold text-[#636363] text-[24px]">
+    <div className="space-y-4 mt-[2rem] pb-[5rem]">
+      <p level={4} className="font-bold text-[#2c2c2c] text-[18px]">
         Restaurant Summary
       </p>
 
       <div className="flex gap-[2rem] h-[6.25rem] mt-[1rem]">
-        <div className="flex flex-col items-start p-3 px-[1rem] justify-start bg-[#eaf4e7] w-[20rem] rounded-[1rem] shadow-sm">
+        <div className="flex flex-col items-start p-3 px-[1rem] justify-start bg-[#2c2c2c] w-[20rem] rounded-[1rem] shadow-sm">
           <div className="w-full flex items-start justify-between ">
-            <Text className="text-gray-600 font-medium text-[1rem]">
+            <Text className="text-gray-200 font-medium text-[1rem]">
               Total Sales
             </Text>
             <ChangeIndicator change={data?.summaryChanges?.totalOrderValue} />
@@ -56,7 +57,7 @@ const TransactionTablePanel = ({ data }) => {
                 .split(".")[0]
             }`}
             .
-            <span className="text-[#73A485] font-bold">
+            <span className="text-[#73A485] font-normal">
               {
                 Number(data?.summaryStats?.totalOrderValue || 0)
                   .toFixed(2)
@@ -67,9 +68,9 @@ const TransactionTablePanel = ({ data }) => {
         </div>
 
         {/* Avg Order Value Card */}
-        <div className="flex flex-col items-start p-3 px-[1rem] bg-[#f3f3f3] w-[20rem] rounded-[1rem] shadow-sm">
+        <div className="flex flex-col items-start p-3 px-[1rem] bg-[#2c2c2c] w-[20rem] rounded-[1rem] shadow-sm">
           <div className="w-full flex justify-between items-start">
-            <Text className="text-gray-600 font-medium text-[1rem]">
+            <Text className="text-gray-200 font-medium text-[1rem]">
               Avg Order Value
             </Text>
             <ChangeIndicator change={data?.summaryChanges?.avgOrderValue} />
@@ -81,7 +82,7 @@ const TransactionTablePanel = ({ data }) => {
                 .split(".")[0]
             }`}
             .
-            <span className="text-[#73A485] font-bold">
+            <span className="text-[#73A485] font-normal">
               {
                 Number(data?.summaryStats?.avgOrderValue || 0)
                   .toFixed(2)
@@ -92,14 +93,14 @@ const TransactionTablePanel = ({ data }) => {
         </div>
 
         {/* Offers Redeemed Card */}
-        <div className="flex flex-col items-start p-3 px-[1rem] bg-[#E8EFF4] w-[20rem] rounded-[1rem] shadow-sm">
+        <div className="flex flex-col items-start p-3 px-[1rem] bg-[#2c2c2c] w-[20rem] rounded-[1rem] shadow-sm">
           <div className="w-full flex justify-between items-start">
-            <Text className="text-gray-600 font-medium text-[1rem]">
+            <Text className="text-gray-200 font-medium text-[1rem]">
               Offers Redeemed
             </Text>
             <ChangeIndicator change={data?.summaryChanges?.offersRedeemed} />
           </div>
-          <div className="text-[#333] text-[2rem] font-bold m-0">
+          <div className="text-[#36BC69] text-[2rem] font-bold m-0">
             {data?.summaryStats?.offersRedeemed}
           </div>
         </div>
@@ -132,7 +133,7 @@ const TransactionTablePanel = ({ data }) => {
         <div className="flex justify-between ">
           <OngoingOffers data={data?.ongoingOffers} />
           <div className="self-start mt-8">
-            <Button type="primary" onClick={handleRoute}>
+            <Button type="text" iconPosition="end" className="text-[#2c2c2c] flex items-center justify-center" icon={<ArrowRight />} onClick={handleRoute}>
               View offers
             </Button>
           </div>
