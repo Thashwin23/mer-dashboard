@@ -27,9 +27,9 @@ export default function PromoBanner({
   };
 
   return (
-    <div className="mt-3 h-48 w-full bg-gradient-to-r from-[#0D5428] to-[#151515] rounded-xl flex items-center justify-between px-6 relative overflow-hidden">
+    <div className="mt-3 h-48 w-full bg-gradient-to-r from-[#0D5428] to-[#151515] rounded-xl flex items-center gap-3 justify-between px-6 relative overflow-hidden">
       {/* Left content */}
-      <div className="text-white max-w-md">
+      <div className="text-white max-w-[26rem] flex flex-col justify-between items-start">
         <h2 className="text-lg font-semibold">{title}</h2>
         <p className="mt-1 text-sm text-gray-200">{description}</p>
 
@@ -59,7 +59,7 @@ export default function PromoBanner({
         <img
           src={svgSrc}
           alt="Banner Graphic"
-          className="w-18 h-18 absolute right-0 object-fill p-4"
+          className="w-18 h-18 absolute border- right-[-6rem] bottom-[-9rem] object-fill p-4"
         />
       )}
     </div>
