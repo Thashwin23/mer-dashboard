@@ -42,7 +42,29 @@ export default function CustomersLayout() {
       {/* {notificationsData?.length > 0 ? ( */}
       <div>
         <NotificationOverview data={notificationsData} />
-        <div className=" mt-3 h-44 w-full bg-gradient-to-r from-[#0D5428] to-[#151515] rounded-xl"></div>
+        <div className="mt-3 h-48 w-full bg-gradient-to-r from-[#0D5428] to-[#151515] rounded-xl flex items-center justify-between px-6 relative overflow-hidden">
+          {/* Left content */}
+          <div className="text-white max-w-md">
+            <h2 className="text-lg font-semibold">
+              Stay Engaged with Your Customers
+            </h2>
+            <p className="mt-1 text-sm text-gray-200">
+              Keep your customers engaged with timely updates, offers, and
+              announcements.
+            </p>
+            <button className="mt-4 px-4 py-2 bg-white text-black text-sm font-medium rounded-lg shadow hover:bg-gray-100">
+              Create Notification
+            </button>
+          </div>
+
+          {/* Right SVG placeholder */}
+          <img
+            src="/assests/Pushnotifications.svg"
+            alt="Notifications"
+            className="w-18 h-18 absolute right-0 object-fill p-4"
+          />
+        </div>
+
         <NotificationTable notificationsData={notificationsData} />
       </div>
       {/* ) : (

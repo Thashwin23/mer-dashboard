@@ -18,6 +18,7 @@ import {
 import clientApi from "@/app/helpers/ClientApi";
 import { handleApiError } from "@/app/helpers/ErrorHandling";
 import clearCachesByServerAction from "@/app/helpers/RefreshPage";
+import { User } from "iconsax-react";
 
 const { Text } = Typography;
 
@@ -216,13 +217,22 @@ const CustomerInteractionPanel = ({ data }) => {
                   Please confirm if this is your customer
                 </p>
                 <div className="flex items-center rounded-xl space-x-4 p-3 mt-2 bg-white relative">
-                  <img
-                    src={`https://randomuser.me/api/portraits/men/32.jpg`}
-                    alt="profile"
-                    width={64}
-                    height={64}
-                    className="h-[4rem] w-[4rem] rounded-[8px] object-cover"
-                  />
+                  {user?.profileImage ? (
+                    <img
+                      src={user.profileImage}
+                      alt="profile"
+                      width={64}
+                      height={64}
+                      className="h-[4rem] w-[4rem] rounded-[8px] object-cover"
+                      onError={(e) => {
+                        e.target.src = ""; // clear src so fallback renders
+                      }}
+                    />
+                  ) : (
+                    <div className="h-[4rem] w-[4rem] rounded-[8px] bg-gray-300 flex items-center justify-center">
+                      <User size="24" color="#666" />
+                    </div>
+                  )}
                   <div>
                     <Text className="font-bold text-[16px] text-[#151515]">
                       {user?.fullName}

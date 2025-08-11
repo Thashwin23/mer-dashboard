@@ -91,8 +91,8 @@ export default function AnalyticsLayout() {
               />
             </div>
             <div className="border rounded-lg shadow-sm mb-[2rem] mt-4">
-              <div className=" flex justify-between m-2 text-[#636363] text-lg font-bold mb-[1rem]">
-                {leftValue}
+              <div className=" flex justify-between m-3 ml-4 text-[#636363] text-lg font-bold ">
+                {leftValue} - {rightValue}
               </div>
               <ChartComponent
                 leftvalue={leftValue}
