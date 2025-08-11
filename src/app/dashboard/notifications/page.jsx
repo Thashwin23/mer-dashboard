@@ -42,6 +42,7 @@ export default function CustomersLayout() {
       {/* {notificationsData?.length > 0 ? ( */}
       <div>
         <NotificationOverview data={notificationsData} />
+        <div className=" mt-3 h-44 w-full bg-gradient-to-r from-[#0D5428] to-[#151515] rounded-xl"></div>
         <NotificationTable notificationsData={notificationsData} />
       </div>
       {/* ) : (

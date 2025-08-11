@@ -129,9 +129,9 @@ export default function EditOfferDrawer({
       }
       if (key === "description") {
         updated.description = value
-          .split(/\r?\n/)
-          .map((t) => t.trim())
-          .filter(Boolean);
+          .split(/\r?\n/) // or split by commas: /,/
+          .map((t) => t) // don't trim, preserve spaces
+          .filter((t) => t.length > 0); // only remove truly empty strings
         return updated;
       }
 

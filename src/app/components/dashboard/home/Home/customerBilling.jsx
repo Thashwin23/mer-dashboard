@@ -55,14 +55,14 @@ const CustomerInteractionPanel = ({ data }) => {
   };
 
   useEffect(() => {
+    if (step !== 0) return;
+
     const interval = setInterval(() => {
       fetchCustomer();
     }, 5000);
-    // 🔁 Cleanup function
-    return () => {
-      clearInterval(interval); // stops the interval when component unmounts
-    };
-  }, []);
+
+    return () => clearInterval(interval);
+  }, [step]);
 
   const handleChange = (e) => {
     const val = e.target.value;

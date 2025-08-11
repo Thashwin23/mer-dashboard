@@ -8,9 +8,14 @@ import {
   YAxis,
   Tooltip,
   ResponsiveContainer,
+  Label,
 } from "recharts";
 
-export default function ChartComponent({ data, metric = "totalOrderValue" }) {
+export default function ChartComponent({
+  data,
+  metric = "totalOrderValue",
+  leftValue,
+}) {
   const chartData =
     data?.map((item) => ({
       date: item.date,
@@ -21,7 +26,7 @@ export default function ChartComponent({ data, metric = "totalOrderValue" }) {
 
   if (isEmpty) {
     return (
-      <div className="flex items-center justify-center h-[250px] text-gray-400  shadow-sm rounded-md ">
+      <div className="flex items-center justify-center h-[250px] text-gray-400 shadow-sm rounded-md">
         Insufficient data to display graph
       </div>
     );
@@ -31,7 +36,7 @@ export default function ChartComponent({ data, metric = "totalOrderValue" }) {
     <ResponsiveContainer width="100%" height={250}>
       <AreaChart
         data={chartData}
-        margin={{ top: 20, right: 20, bottom: 10, left: 15 }}
+        margin={{ top: 40, right: 20, bottom: 30, left: 40 }}
       >
         <defs>
           <linearGradient id="colorGradient" x1="0" y1="0" x2="0" y2="1">
@@ -40,6 +45,7 @@ export default function ChartComponent({ data, metric = "totalOrderValue" }) {
           </linearGradient>
         </defs>
 
+        {/* X Axis with label */}
         <XAxis
           dataKey="date"
           stroke="#8c8c8c"
@@ -48,9 +54,24 @@ export default function ChartComponent({ data, metric = "totalOrderValue" }) {
           tick={{ fontSize: 12, fill: "#818181" }}
           padding={{ left: 20, right: 15 }}
           scale="point"
-        />
+        >
+          <Label value="Dates" offset={-20} position="insideBottom" />
+        </XAxis>
 
-        <YAxis hide />
+        {/* Y Axis with label */}
+        <YAxis
+          stroke="#8c8c8c"
+          tick={{ fontSize: 12, fill: "#818181" }}
+          tickLine={false}
+          axisLine={false}
+        >
+          <Label
+            value="Counts"
+            angle={-90}
+            position="insideLeft"
+            style={{ textAnchor: "middle" }}
+          />
+        </YAxis>
 
         <Area
           type="monotone"
@@ -76,6 +97,18 @@ export default function ChartComponent({ data, metric = "totalOrderValue" }) {
           animationDuration={800}
           animationEasing="ease-in-out"
         />
+
+        {/* Left value label inside chart */}
+        <text
+          x={50}
+          y={20}
+          textAnchor="start"
+          fontSize={14}
+          fill="#000"
+          fontWeight="bold"
+        >
+          {leftValue}
+        </text>
 
         <Tooltip
           cursor={{ stroke: "#9AEEA6", strokeWidth: 1 }}

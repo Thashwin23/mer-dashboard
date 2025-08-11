@@ -20,7 +20,7 @@ export default function AnalyticsLayout() {
   const [rightValue, setRightValue] = useState("1W");
 
   const leftOptions = ["Total Orders", "Avg Order Value", "Offers redeemed"];
-  const rightOptions = ["1W", "1M", "ALL"];
+  const rightOptions = ["1W", "1M"];
 
   const filterMap = {
     "1W": "week",
@@ -91,7 +91,11 @@ export default function AnalyticsLayout() {
               />
             </div>
             <div className="border rounded-lg shadow-sm mb-[2rem] mt-4">
+              <div className=" flex justify-between m-2 text-[#636363] text-lg font-bold mb-[1rem]">
+                {leftValue}
+              </div>
               <ChartComponent
+                leftvalue={leftValue}
                 data={filterData?.breakdown}
                 metric={getMetricKey(leftValue)}
               />

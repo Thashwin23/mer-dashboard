@@ -18,7 +18,7 @@ const OngoingOffers = ({ data }) => {
       {/* Header Section */}
 
       <div className="flex justify-start items-center mt-[2.5rem] mb-[0.6rem]">
-        <p className="mb-0 uppercase text-[14px] text-[#858585] font-medium">
+        <p className="mb-2 uppercase text-[14px] text-[#858585] font-medium">
           active Ongoing Offers ({data?.length})
         </p>
 

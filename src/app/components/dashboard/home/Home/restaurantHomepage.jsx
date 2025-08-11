@@ -1,16 +1,18 @@
 // components/TransactionTablePanel.jsx
 "use client";
-import { Table, Typography } from "antd";
+import { Button, Table, Typography } from "antd";
 
 import ChangeIndicator from "@/app/helpers/ChangeIndicators";
 import dayjs from "dayjs";
 import OngoingOffers from "./ongoingOffers";
+import { useRouter } from "next/navigation";
 
 const { Title, Text } = Typography;
 
 const TransactionTablePanel = ({ data }) => {
+  const router = useRouter();
   const columns = [
-    { title: "Name", dataIndex: "userName" },
+    { title: "Customers", dataIndex: "userName" },
     {
       title: "Date & time",
       dataIndex: "dateTime", // your raw datetime field name
@@ -22,13 +24,16 @@ const TransactionTablePanel = ({ data }) => {
       },
     },
 
-    { title: "Total", dataIndex: "total" },
-    { title: "Discount", dataIndex: "discount" },
-    { title: "Paid", dataIndex: "paidAmount" },
+    { title: "Total", dataIndex: "total", render: (text) => `$${text}` },
+
+    { title: "Discount", dataIndex: "discount", render: (text) => `$${text}` },
+    { title: "Paid", dataIndex: "paidAmount", render: (text) => `$${text}` },
     { title: "Offer applied", dataIndex: "offerApplied" },
   ];
 
-  const counters = ["All counters", "Counter 1", "Counter 2", "Counter 3"];
+  const handleRoute = () => {
+    router.push("/dashboard/offers");
+  };
 
   return (
     <div className="space-y-4 mt-[2rem]">
@@ -40,16 +45,16 @@ const TransactionTablePanel = ({ data }) => {
         <div className="flex flex-col items-start p-3 px-[1rem] justify-start bg-[#eaf4e7] w-[20rem] rounded-[1rem] shadow-sm">
           <div className="w-full flex items-start justify-between ">
             <Text className="text-gray-600 font-medium text-[1rem]">
-              Total Orders
+              Total Sales
             </Text>
             <ChangeIndicator change={data?.summaryChanges?.totalOrderValue} />
           </div>
           <div className="text-[#36BC69] text-[2rem] font-bold m-0">
-            {
+            {`$${
               Number(data?.summaryStats?.totalOrderValue || 0)
                 .toFixed(2)
                 .split(".")[0]
-            }
+            }`}
             .
             <span className="text-[#73A485] font-bold">
               {
@@ -70,11 +75,11 @@ const TransactionTablePanel = ({ data }) => {
             <ChangeIndicator change={data?.summaryChanges?.avgOrderValue} />
           </div>
           <div className="text-[#36BC69] text-[2rem] font-bold m-0">
-            {
+            {`$${
               Number(data?.summaryStats?.avgOrderValue || 0)
                 .toFixed(2)
                 .split(".")[0]
-            }
+            }`}
             .
             <span className="text-[#73A485] font-bold">
               {
@@ -124,7 +129,14 @@ const TransactionTablePanel = ({ data }) => {
         </div> */}
       </div>
       {data?.ongoingOffers?.length > 0 && (
-        <OngoingOffers data={data?.ongoingOffers} />
+        <div className="flex justify-between ">
+          <OngoingOffers data={data?.ongoingOffers} />
+          <div className="self-start mt-8">
+            <Button type="primary" onClick={handleRoute}>
+              View offers
+            </Button>
+          </div>
+        </div>
       )}
 
       <div className="flex items-center justify-between ">
