@@ -13,21 +13,21 @@ export default function CustomersLayout() {
   const [loading, setLoading] = useState(false);
   const MAX_LIMIT = 3;
 
-  // useEffect(() => {
-  //   const fetchNotificationsData = async () => {
-  //     setLoading(true);
-  //     try {
-  //       const response = await clientApi.get("/notifications/all");
-  //       setNotificationsData(response.data);
-  //     } catch (error) {
-  //       console.error("Failed to fetch customer data:", error);
-  //     } finally {
-  //       setLoading(false);
-  //     }
-  //   };
+  useEffect(() => {
+    const fetchNotificationsData = async () => {
+      setLoading(true);
+      try {
+        const response = await clientApi.get("/notifications/all");
+        setNotificationsData(response.data);
+      } catch (error) {
+        console.error("Failed to fetch customer data:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
 
-  //   fetchNotificationsData();
-  // }, []);
+    fetchNotificationsData();
+  }, []);
   console.log(notificationsData, "loading");
 
   if (loading) {
