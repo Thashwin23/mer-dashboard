@@ -13,21 +13,21 @@ export default function CustomersLayout() {
   const [loading, setLoading] = useState(false);
   const MAX_LIMIT = 3;
 
-  useEffect(() => {
-    const fetchNotificationsData = async () => {
-      setLoading(true);
-      try {
-        const response = await clientApi.get("/notifications/all");
-        setNotificationsData(response.data);
-      } catch (error) {
-        console.error("Failed to fetch customer data:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
+  // useEffect(() => {
+  //   const fetchNotificationsData = async () => {
+  //     setLoading(true);
+  //     try {
+  //       const response = await clientApi.get("/notifications/all");
+  //       setNotificationsData(response.data);
+  //     } catch (error) {
+  //       console.error("Failed to fetch customer data:", error);
+  //     } finally {
+  //       setLoading(false);
+  //     }
+  //   };
 
-    fetchNotificationsData();
-  }, []);
+  //   fetchNotificationsData();
+  // }, []);
   console.log(notificationsData, "loading");
 
   if (loading) {
@@ -40,8 +40,13 @@ export default function CustomersLayout() {
 
   return (
     <div className="bg-[#f9f9f9] w-full min-h-[91.5vh] flex flex-col justify-start items-center p-4">
-      {notificationsData?.length === 0 ? (
+      {notificationsData?.length > 0 ? (
         <div>
+          <NotificationOverview data={notificationsData} />
+          <NotificationTable notificationsData={notificationsData} />
+        </div>
+      ) : (
+        <div className="w-full">
           <PromoBanner
             title="Stay Engaged with Your Customers"
             description="Keep your customers engaged with timely updates, offers, and announcements."
@@ -49,11 +54,6 @@ export default function CustomersLayout() {
             buttonHref="/dashboard/customers"
             svgSrc="/assests/Pushnotifications.svg"
           />
-        </div>
-      ) : (
-        <div>
-          <NotificationOverview data={notificationsData} />
-          <NotificationTable notificationsData={notificationsData} />
         </div>
       )}
     </div>
