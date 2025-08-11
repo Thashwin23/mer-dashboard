@@ -8,6 +8,7 @@ import {
   message,
   Popconfirm,
   QRCode,
+  Input,
 } from "antd";
 import {
   Copy,
@@ -213,9 +214,9 @@ const CustomerInteractionPanel = ({ data }) => {
           <div>
             <div className="w-full bg-[#f2f2f2]">
               <div className="pt-6 p-2 mx-6 w-[19rem] h-[12rem]">
-                <p className="text-[14px] text-[#535353] font-medium">
+                {/* <p className="text-[14px] text-[#535353] font-medium">
                   Please confirm if this is your customer
-                </p>
+                </p> */}
                 <div className="flex items-center rounded-xl space-x-4 p-3 mt-2 bg-white relative">
                   {user?.profileImage ? (
                     <img
@@ -241,32 +242,38 @@ const CustomerInteractionPanel = ({ data }) => {
                       {user?.phone}
                     </p>
                   </div>
-                  <Tooltip title="Reject">
-                    <div
-                      onClick={handleCancel}
-                      className="w-[2rem] h-[2rem] cursor-pointer absolute bottom-1 right-2"
-                    >
-                      <ProfileDelete size={26} color="#535353" />
-                    </div>
-                  </Tooltip>
+
+                  <Button
+                    size="small"
+                    onClick={handleCancel}
+                    className=" bg-[#FEE3E3] border border-red-400 text-red-400"
+                  >
+                    Reject
+                  </Button>
+                  {/* <div
+                    onClick={handleCancel}
+                    className="w-[2rem] h-[2rem] cursor-pointer absolute bottom-1 right-2"
+                  >
+                    <ProfileDelete size={26} color="#535353" />
+                  </div> */}
                 </div>
               </div>
             </div>
             <div className="w-[18rem] m-6 mx-8 bg-white">
-              <p className="text-[#121613] text-[12px] font-medium">
+              <p className="text-[#121613] text-base font-medium mb-1">
                 Bill Amount
               </p>
-              <div className="flex items-center h-12 px-4 rounded-lg border border-gray-200 bg-white shadow-sm">
-                <span className="text-green-500 text-2xl font-semibold">$</span>
-                <input
-                  inputMode="numeric"
-                  pattern="[0-9]*"
-                  value={amount}
-                  onChange={handleChange}
-                  placeholder="0.00"
-                  className="ml-1 w-24 text-[#858585] text-base font-medium outline-none bg-transparent"
-                />
-              </div>
+
+              <Input
+                prefix="$"
+                size="large"
+                inputMode="numeric"
+                pattern="[0-9]*"
+                value={amount}
+                onChange={handleChange}
+                placeholder="0.00"
+                className=" w-full text-[#858585] text-base font-medium outline-none bg-transparent"
+              />
 
               <Button
                 className={`rounded-lg w-full text-[16px] font-bold mb-6 h-[2.5rem] mt-3 ${
@@ -289,13 +296,22 @@ const CustomerInteractionPanel = ({ data }) => {
             <div className="w-full bg-[#f2f2f2]">
               <div className="pt-6 p-2 mx-6 w-[19rem] h-[10rem]">
                 <div className="flex items-center rounded-xl space-x-4 p-3 mt-2 bg-white">
-                  <img
-                    src={`https://randomuser.me/api/portraits/men/32.jpg`}
-                    alt="profile"
-                    width={64}
-                    height={64}
-                    className="h-[4rem] w-[4rem] rounded-[8px] object-cover"
-                  />
+                  {user?.profileImage ? (
+                    <img
+                      src={user.profileImage}
+                      alt="profile"
+                      width={64}
+                      height={64}
+                      className="h-[4rem] w-[4rem] rounded-[8px] object-cover"
+                      onError={(e) => {
+                        e.target.src = ""; // clear src so fallback renders
+                      }}
+                    />
+                  ) : (
+                    <div className="h-[4rem] w-[4rem] rounded-[8px] bg-gray-300 flex items-center justify-center">
+                      <User size="24" color="#666" />
+                    </div>
+                  )}
                   <div>
                     <Text className="font-bold text-[16px] text-[#151515]">
                       {user?.fullName}
@@ -309,6 +325,9 @@ const CustomerInteractionPanel = ({ data }) => {
             </div>
 
             <div className="w-[19rem] px-2 m-6 ">
+              <div className="text-lg font-medium text-[#7a7a7a]  mb-2">
+                Select offer
+              </div>
               {/* Offer Cards */}
               {offerData?.map((offer) => {
                 const isSelected = offer._id === CouponId;
@@ -322,11 +341,6 @@ const CustomerInteractionPanel = ({ data }) => {
                         : "border-[#ededed] bg-white"
                     }`}
                   >
-                    <DiscountShape
-                      size={40}
-                      className="opacity-[0.9] text-[#A6D7B9]"
-                      variant="Bold"
-                    />
                     <div className="flex gap-1 flex-col justify-start text-sm text-gray-600">
                       {isSelected && (
                         <span className="font-medium text-[#151515] text-[14px] absolute bottom-2 right-2">
@@ -408,7 +422,7 @@ const CustomerInteractionPanel = ({ data }) => {
                 </div>
               </div>
 
-              <div className="flex justify-end mt-9 gap-5 px-3 w-[20rem]">
+              <div className="flex justify-center mt-9 gap-4 w-full">
                 <Popconfirm
                   title="Reject Redeem Request?"
                   description="Are you sure to reject redeem request?"
@@ -416,7 +430,7 @@ const CustomerInteractionPanel = ({ data }) => {
                   okText="Yes"
                   cancelText="No"
                 >
-                  <Button className=" font-medium rounded-lg h-[2.4rem] w-[7.3rem] bg-![#E5E5E5]">
+                  <Button className=" font-medium rounded-lg h-[2.4rem] w-full bg-![#E5E5E5] border border-red-400 text-red-400">
                     Reject
                   </Button>
                 </Popconfirm>
@@ -429,7 +443,7 @@ const CustomerInteractionPanel = ({ data }) => {
                     color: userHasSelected ? undefined : "#676767",
                     borderColor: userHasSelected ? undefined : "#E5E5E5",
                   }}
-                  className="font-medium h-[2.4rem] w-[7.3rem] rounded-lg "
+                  className="font-medium h-[2.4rem] w-full rounded-lg "
                 >
                   Confirm
                 </Button>

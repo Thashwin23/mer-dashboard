@@ -40,7 +40,7 @@ export default function CustomersLayout() {
 
   return (
     <div className="bg-[#f9f9f9] w-full min-h-[91.5vh] flex flex-col justify-start items-center p-4">
-      {notificationsData?.length > 0 ? (
+      {notificationsData?.count > 0 ? (
         <div>
           <NotificationOverview data={notificationsData} />
           <NotificationTable notificationsData={notificationsData} />
