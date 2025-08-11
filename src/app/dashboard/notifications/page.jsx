@@ -46,7 +46,7 @@ export default function CustomersLayout() {
           <NotificationTable notificationsData={notificationsData} />
         </div>
       ) : (
-        <div className="w-full">
+        <div className=" w-[78rem]">
           <PromoBanner
             title="Stay Engaged with Your Customers"
             description="Keep your customers engaged with timely updates, offers, and announcements."
