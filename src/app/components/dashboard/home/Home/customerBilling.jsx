@@ -187,7 +187,7 @@ const CustomerInteractionPanel = ({ data }) => {
     <>
       {!customer && (
         <>
-          <div className="w-full flex flex-col gap-4 items-center justify-center pb-16  ">
+          <div className="w-full flex flex-col gap-4 items-center justify-center pb-16 h-[90vh]  ">
             <QRCode
               type="svg"
               value={`https://www.vitepe.com/?counterId=${data?.counterSlug}`}
