@@ -38,6 +38,7 @@ const CustomerInteractionPanel = ({ data }) => {
   const [offerData, setOfferData] = useState([]);
   const [selectedOffer, setSelectedOffer] = useState(null);
   const [userHasSelected, setUserHasSelected] = useState(false);
+  console.log(offerId, CouponId, "VVVVV");
 
   const fetchCustomer = async () => {
     setLoading(true);
@@ -134,7 +135,7 @@ const CustomerInteractionPanel = ({ data }) => {
 
   const handleConfirm = async () => {
     try {
-      const response = await clientApi.post(`/offers/accept`, {
+      const response = await clientApi.post(`/offersSS/accept`, {
         status: CouponId ? "granted" : "noOffer",
         amount,
         offerId: CouponId,

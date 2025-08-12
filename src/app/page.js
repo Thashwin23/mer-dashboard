@@ -1,6 +1,6 @@
 import React from "react";
-import RedirectHandler from "./components/redirectHandler";
+import AnimatedLoading from "./dashboard/loading/loading";
 
 export default function InitailLoader() {
-  return <RedirectHandler />;
+  return <AnimatedLoading />;
 }
