@@ -8,20 +8,20 @@ import dayjs from "dayjs";
 
 const { Text } = Typography;
 
-const OngoingOffers = ({ data }) => {
+const OngoingOffers = ({ data, viewAllComp }) => {
   const pathname = usePathname();
   const [viewAll, setViewAll] = useState(false);
   const visibleOffers = viewAll ? data : data?.slice(0, 3);
 
   return (
-    <div>
+    <div className="w-full ">
       {/* Header Section */}
 
-      <div className="flex justify-start items-center mt-[2.5rem] mb-[0.6rem]">
-        <p className="mb-2 uppercase text-[14px] text-[#858585] font-medium">
+      <div className="flex  justify-between items-center mt-[2rem] mb-[0.6rem]">
+        <p className=" uppercase text-[14px] text-[#858585] font-medium">
           active Ongoing Offers ({data?.length})
         </p>
-
+{viewAllComp}
        
       </div>
 
@@ -38,7 +38,7 @@ const OngoingOffers = ({ data }) => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.3 }}
-            className="grid grid-cols-3 gap-2 w-full"
+            className="grid grid-cols-3  gap-2 w-full"
           >
             {visibleOffers?.map((data) => {
               const isExpired =

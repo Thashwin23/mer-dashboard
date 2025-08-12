@@ -38,7 +38,7 @@ const CustomerInteractionPanel = ({ data }) => {
   const [offerData, setOfferData] = useState([]);
   const [selectedOffer, setSelectedOffer] = useState(null);
   const [userHasSelected, setUserHasSelected] = useState(false);
-  console.log(offerId, CouponId, "VVVVV");
+
 
   const fetchCustomer = async () => {
     setLoading(true);

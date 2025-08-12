@@ -3,21 +3,23 @@
 import card from "@/../public/assests/Card.png";
 import discount from "@/../public/assests/discount-shape.svg";
 import gift from "@/../public/assests/gift.svg";
-import { Button, ConfigProvider, Modal } from "antd";
+import { Button, ConfigProvider, message, Modal } from "antd";
 import { ArrowRight2 } from "iconsax-react";
 import moment from "moment";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import WelcomeModal from "./WelcomeModal";
+import clientApi from "@/app/helpers/ClientApi";
 
 const TourGuide = ({ data, count, merchantData }) => {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0);
-  console.log(data, "ffffff");
+  
 
   useEffect(() => {
+    console.log(data, "dsdsdsd")
     if (data?.onboarding2Complete == false) {
       setOpen(true);
     }
@@ -45,7 +47,16 @@ const TourGuide = ({ data, count, merchantData }) => {
   //   fetchData();
   // }, []);
 
-  const handleNext = () => {
+  const handleNext = async () => {
+    console.log(step)
+    if (step == 0) {
+      const response = await clientApi.post(`/dashboard/onboarding2`, {
+        status: true
+      });
+      message.success(
+        response?.data?.message || "Onboarding completed"
+      );
+    }
     if (step === 2) {
       setOpen(false);
       router.push("/dashboard/offers?setOpen=true");

@@ -131,12 +131,10 @@ const TransactionTablePanel = ({ data }) => {
       </div>
       {data?.ongoingOffers?.length > 0 && (
         <div className="flex justify-between ">
-          <OngoingOffers data={data?.ongoingOffers} />
-          <div className="self-start mt-8">
-            <Button type="text" iconPosition="end" className="text-[#2c2c2c] flex items-center justify-center" icon={<ArrowRight />} onClick={handleRoute}>
+          <OngoingOffers data={data?.ongoingOffers} viewAllComp={  <Button type="text" iconPosition="end" className="text-[#2c2c2c] flex items-center justify-center" icon={<ArrowRight />} onClick={handleRoute}>
               View offers
-            </Button>
-          </div>
+            </Button>} />
+         
         </div>
       )}
 

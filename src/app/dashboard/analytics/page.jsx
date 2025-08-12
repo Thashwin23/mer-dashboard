@@ -74,13 +74,14 @@ export default function AnalyticsLayout() {
           </div>
         ) : (
           <>
-            <div className="flex justify-between items-center p-2 bg-[#f9f9f9] rounded-md">
+            <div className="flex justify-between items-center bg-[#f9f9f9] rounded-md">
               <Segmented
                 options={leftOptions}
                 value={leftValue}
                 onChange={setLeftValue}
                 size="middle"
-                className="custom-segment custom-left"
+                className="px-3 bg-[#2c2c2c] text-white"
+                
               />
               <Segmented
                 options={rightOptions}
