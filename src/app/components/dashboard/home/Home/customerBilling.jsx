@@ -9,6 +9,7 @@ import {
   Popconfirm,
   QRCode,
   Input,
+  ConfigProvider,
 } from "antd";
 import {
   Copy,
@@ -229,13 +230,28 @@ const CustomerInteractionPanel = ({ data }) => {
                     </p>
                   </div>
 
-                  <Button
-                    size="small"
-                    onClick={handleCancel}
-                    className=" bg-[#FEE3E3] border border-red-400 text-red-400"
+                  <ConfigProvider
+                    theme={{
+                      components: {
+                        Button: {
+                          colorBgContainer: "#FEE3E3", // normal background
+                          colorBorder: "#f87171", // normal border
+                          colorText: "#f87171", // normal text
+                          colorBgContainerHover: "#FEE3E3", // hover background
+                          colorBorderHover: "#f87171", // hover border
+                          colorTextHover: "#f87171", // hover text
+                        },
+                      },
+                    }}
                   >
-                    Reject
-                  </Button>
+                    <Button
+                      size="small"
+                      onClick={handleCancel}
+                      className="font-medium cursor-pointer absolute bottom-3 right-3"
+                    >
+                      Reject
+                    </Button>
+                  </ConfigProvider>
                   {/* <div
                     onClick={handleCancel}
                     className="w-[2rem] h-[2rem] cursor-pointer absolute bottom-1 right-2"
