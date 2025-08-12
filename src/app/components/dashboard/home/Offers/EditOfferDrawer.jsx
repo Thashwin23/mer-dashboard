@@ -127,8 +127,8 @@ export default function EditOfferDrawer({
         }
         return updated;
       }
-      if (key === "description") {
-        updated.description = value
+      if (key === "terms") {
+        updated.terms = value
           .split(/\r?\n/) // or split by commas: /,/
           .map((t) => t) // don't trim, preserve spaces
           .filter((t) => t.length > 0); // only remove truly empty strings
@@ -603,8 +603,8 @@ export default function EditOfferDrawer({
               rows={4}
               placeholder="Enter terms separated by commas"
               style={{ resize: "none" }}
-              value={formData.description}
-              onChange={(e) => handleChange("description", e.target.value)}
+              value={formData.terms}
+              onChange={(e) => handleChange("terms", e.target.value)}
             />
           </Form.Item>
         </Form>

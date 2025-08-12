@@ -73,6 +73,7 @@ export default function DashboardLayout() {
       <TourGuide
         data={overviewData?.subInfo}
         count={overviewData?.ongoingOffersCount}
+        merchantData={overviewData?.merchantDetails}
       />
     </div>
   );

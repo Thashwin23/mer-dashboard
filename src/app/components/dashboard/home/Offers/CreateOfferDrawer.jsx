@@ -46,7 +46,7 @@ export default function CreateOfferDrawer({ fetchOfferData, open, onClose }) {
     usageRestrictionsEnabled: true, // controls isActive
     timesPerUser: "",
     timesRedeemable: 6,
-    description: "",
+    terms: "",
   });
 
   const setNullFields = () => {
@@ -80,8 +80,8 @@ export default function CreateOfferDrawer({ fetchOfferData, open, onClose }) {
       ...formData,
       discAmount: Number(formData.discAmount),
       timesPerUser: formData.firstTimeCustomerOnly ? 1 : formData.timesPerUser,
-      description: formData.description
-        ? formData.description
+      terms: formData.terms
+        ? formData.terms
             .split(",") // split at commas
             .map((t) => t.trim()) // trim whitespace
             .filter(Boolean) // remove empty strings
@@ -569,8 +569,8 @@ export default function CreateOfferDrawer({ fetchOfferData, open, onClose }) {
                 rows={4}
                 placeholder="Enter terms separated by commas"
                 style={{ resize: "none" }}
-                value={formData?.description}
-                onChange={(e) => handleChange("description", e.target.value)}
+                value={formData?.terms}
+                onChange={(e) => handleChange("terms", e.target.value)}
               />
             </Form.Item>
           </Form>

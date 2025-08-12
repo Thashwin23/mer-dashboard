@@ -34,7 +34,7 @@ const CustomerInteractionPanel = ({ data }) => {
   const [offerCode, setOfferCode] = useState("");
   const [loading, setLoading] = useState(false);
   const [offerId, setOfferId] = useState("");
-  const [CouponId, setCouponId] = useState("");
+  const [CouponId, setCouponId] = useState(null);
   const [offerData, setOfferData] = useState([]);
   const [selectedOffer, setSelectedOffer] = useState(null);
   const [userHasSelected, setUserHasSelected] = useState(false);
@@ -312,12 +312,12 @@ const CustomerInteractionPanel = ({ data }) => {
             </div>
 
             <div className="w-[19rem] px-2 m-6 ">
-              <div className="text-lg font-medium text-[#7a7a7a]  mb-2">
+              <div className="text-base font-semibold text-[#7a7a7a]  mb-2">
                 Select offer
               </div>
               {/* Offer Cards */}
               {offerData?.map((offer) => {
-                const isSelected = offer._id === CouponId;
+                const isSelected = userHasSelected && offer._id === CouponId;
                 return (
                   <div
                     key={offer._id}
@@ -338,27 +338,27 @@ const CustomerInteractionPanel = ({ data }) => {
                           />
                         </span>
                       )}
-                      <span className={`text-[#36BC69] text-[16px] font-bold`}>
+                      <span className="text-[#36BC69] text-[16px] font-bold">
                         {offer.offerCode}
                       </span>
                     </div>
                   </div>
                 );
               })}
+              {/* No Offer Card */}
               <div
                 onClick={() => handleApplyOffer(null, amount)}
-                className={`flex p-2 cursor-pointer gap-2 rounded-lg border-2 mb-2 ${
-                  !CouponId
+                className={`flex  items-center cursor-pointer gap-2 rounded-lg border-2 mb-2 ${
+                  userHasSelected && !CouponId
                     ? "border-green-500 bg-[#ebf9f1]"
                     : "border-[#ededed] bg-white"
                 }`}
               >
-                {/* Add No Offer Card */}
                 <span
-                  className={` w-full  pt-2 text-[14px] font-semibold ${
+                  className={`w-full p-2 text-[16px] font-bold ${
                     userHasSelected && !CouponId
-                      ? "border-green-500 bg-[#ebf9f1] text-[#36bc69]"
-                      : " bg-white text-[#F20000]"
+                      ? "text-[#36bc69]"
+                      : "text-[#F20000]"
                   }`}
                 >
                   NO OFFER

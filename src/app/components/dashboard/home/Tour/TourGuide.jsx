@@ -9,23 +9,25 @@ import moment from "moment";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import WelcomeModal from "./WelcomeModal";
 
-const TourGuide = ({ data, count }) => {
+const TourGuide = ({ data, count, merchantData }) => {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0);
-
-  // useEffect(() => {
-  //   if (data?.onboarding2Complete == false) {
-  //     setOpen(true);
-  //   }
-  // }, [data]);
+  console.log(data, "ffffff");
 
   useEffect(() => {
-    if (count == 0) {
+    if (data?.onboarding2Complete == false) {
       setOpen(true);
     }
   }, [data]);
+
+  // useEffect(() => {
+  //   if (count == 0) {
+  //     setOpen(true);
+  //   }
+  // }, [data]);
 
   // useEffect(() => {
   //   const fetchData = async () => {
@@ -92,77 +94,82 @@ const TourGuide = ({ data, count }) => {
     >
       {/* Modal 1 */}
       {step === 0 && (
-        <div className="flex flex-col items-center ">
-          <div className="flex flex-col items-center h-[14rem] justify-center px-4 py-3 pt-4 w-full bg-[#E6F7ED]">
-            <Image
-              src={gift}
-              alt="Onboarding Complete"
-              className="w-26 h-26 mb-2"
-            />
-            <h2 className="text-xl font-bold text-[#36BC69] mb-1 ">
-              Welcome to Vitepe
-            </h2>
-            <p className="text-[#3a3a3a] font-normal text-sm mb-4  ">
-              Your onboarding is complete and your store is now live.
-            </p>
-          </div>
+        // <div className="flex flex-col items-center ">
+        //   <div className="flex flex-col items-center h-[14rem] justify-center px-4 py-3 pt-4 w-full bg-[#E6F7ED]">
+        //     <Image
+        //       src={gift}
+        //       alt="Onboarding Complete"
+        //       className="w-26 h-26 mb-2"
+        //     />
+        //     <h2 className="text-xl font-bold text-[#36BC69] mb-1 ">
+        //       Welcome to Vitepe
+        //     </h2>
+        //     <p className="text-[#3a3a3a] font-normal text-sm mb-4  ">
+        //       Your onboarding is complete and your store is now live.
+        //     </p>
+        //   </div>
 
-          <div className="w-full flex px-6 py-1 h-[8rem] justify-start items-start gap-2 mt-4">
-            <Image
-              src={discount}
-              alt="Onboarding Complete"
-              className="w-18 h-18 "
-            />
-            <div className="flex flex-col gap-1">
-              <h3 className="text-[#F5BC00] font-semibold text-lg">
-                You're on {data?.isFreeTrial ? "free " : "the "}
-                {data?.planName}
-              </h3>
-              <div className="text-[#535353] font-normal text-sm">
-                <PlanExpiry endDate={data?.planEndsOn} />
-                Discover our plans to find tools for faster growth and more
-                customers.
-              </div>
-            </div>
-          </div>
+        //   <div className="w-full flex px-6 py-1 h-[8rem] justify-start items-start gap-2 mt-4">
+        //     <Image
+        //       src={discount}
+        //       alt="Onboarding Complete"
+        //       className="w-18 h-18 "
+        //     />
+        //     <div className="flex flex-col gap-1">
+        //       <h3 className="text-[#F5BC00] font-semibold text-lg">
+        //         You're on {data?.isFreeTrial ? "free " : "the "}
+        //         {data?.planName}
+        //       </h3>
+        //       <div className="text-[#535353] font-normal text-sm">
+        //         <PlanExpiry endDate={data?.planEndsOn} />
+        //         Discover our plans to find tools for faster growth and more
+        //         customers.
+        //       </div>
+        //     </div>
+        //   </div>
 
-          <div className="flex justify-end w-full gap-3 mx-6 my-4">
-            {/* <ConfigProvider
-              theme={{
-                components: {
-                  Button: {
-                    colorPrimary: "#36BC69", // text color
-                    colorBgContainer: "#E7F7ED", // background for default/ghost type
-                    colorBorder: "#E7F7ED", // border color (if needed)
-                    ghostBg: "#E7F7ED", // for ghost or default types
-                  },
-                },
-              }}
-            >
-              <Button
-                type="default"
-                size="large"
-                style={{
-                  backgroundColor: "#E7F7ED",
-                  color: "#36BC69",
-                  border: "none",
-                }}
-              >
-                View Plans
-              </Button>
-            </ConfigProvider> */}
-            <div className="flex items-center justify-between mr-6">
-              <Button size="large" type="primary" onClick={handleNext}>
-                Next <ArrowRight2 size={16} />
-              </Button>
-            </div>
-          </div>
-        </div>
+        //   <div className="flex justify-end w-full gap-3 mx-6 my-4">
+        //     {/* <ConfigProvider
+        //       theme={{
+        //         components: {
+        //           Button: {
+        //             colorPrimary: "#36BC69", // text color
+        //             colorBgContainer: "#E7F7ED", // background for default/ghost type
+        //             colorBorder: "#E7F7ED", // border color (if needed)
+        //             ghostBg: "#E7F7ED", // for ghost or default types
+        //           },
+        //         },
+        //       }}
+        //     >
+        //       <Button
+        //         type="default"
+        //         size="large"
+        //         style={{
+        //           backgroundColor: "#E7F7ED",
+        //           color: "#36BC69",
+        //           border: "none",
+        //         }}
+        //       >
+        //         View Plans
+        //       </Button>
+        //     </ConfigProvider> */}
+        //     <div className="flex items-center justify-between mr-6">
+        //       <Button size="large" type="primary" onClick={handleNext}>
+        //         Next <ArrowRight2 size={16} />
+        //       </Button>
+        //     </div>
+        //   </div>
+        // </div>
+        <WelcomeModal
+          handleNext={handleNext}
+          data={data}
+          merchantData={merchantData}
+        />
       )}
 
       {/* Modal 2 */}
       {step === 1 && (
-        <div className="text-left p-4 px-6">
+        <div className="w-full text-left p-4 px-6">
           <h2 className="text-lg font-bold mb-1">How vitepe works</h2>
           <p className="text-[#535353] font-normal text-sm mb-4">
             See how users claim offers and how you can manage offers
