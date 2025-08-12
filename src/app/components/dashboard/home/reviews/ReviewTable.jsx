@@ -1,35 +1,19 @@
 "use client";
 
-import React from "react";
-import { Table, Rate, Avatar } from "antd";
+import { Rate, Table } from "antd";
 import moment from "moment";
-import { User } from "iconsax-react";
+import CustomerDrawer from "../Customers/singleCustomerDrawer";
+import { useState } from "react";
+import { Eye } from "iconsax-react";
 
 const ReviewsTable = ({ data }) => {
-  // Dummy data
-  //   const data = [
-  //     {
-  //       key: "1",
-  //       date: "2025-08-10",
-  //       customer: "John Doe",
-  //       offerCode: "OFF50",
-  //       rating: 4,
-  //     },
-  //     {
-  //       key: "2",
-  //       date: "2025-08-09",
-  //       customer: "Jane Smith",
-  //       offerCode: "SUMMER30",
-  //       rating: 5,
-  //     },
-  //     {
-  //       key: "3",
-  //       date: "2025-08-08",
-  //       customer: "Michael Lee",
-  //       offerCode: "NEW20",
-  //       rating: 3,
-  //     },
-  //   ];
+  const [viewUserDrawerVisible, setViewUserDrawerVisible] = useState(false);
+  const [drawerUserId, setDrawerUserId] = useState(null);
+
+  const openViewUserDrawer = (userId) => {
+    setDrawerUserId(userId);
+    setViewUserDrawerVisible(true);
+  };
 
   const columns = [
     {
@@ -41,12 +25,19 @@ const ReviewsTable = ({ data }) => {
     },
     {
       title: "Customer",
-      dataIndex: "customer",
-      key: "customer",
+      dataIndex: "userName",
+      key: "userName",
       width: "30%",
-      render: (name) => (
+      render: (name, record) => (
         <div className="flex items-center gap-2">
           <span>{name}</span>
+
+          <Eye
+            onClick={() => openViewUserDrawer(record.userId)}
+            variant="Linear"
+            size={18}
+            color="green"
+          />
         </div>
       ),
     },
@@ -59,23 +50,31 @@ const ReviewsTable = ({ data }) => {
     },
     {
       title: "Ratings",
-      dataIndex: "ratings",
-      key: "ratings",
+      dataIndex: "rating",
+      key: "rating",
       width: "25%",
-      render: (rating) => <Rate disabled defaultValue={rating} />,
+      render: (rating) => (
+        <Rate disabled style={{ color: "#36BC69" }} defaultValue={rating} />
+      ),
     },
   ];
 
   return (
     <div className="rounded-lg shadow w-[78rem] p-4 mt-10 bg-white">
       <div className="mb-4 text-lg font-bold text-[#636363]">
-        Reviews ({data.length})
+        Reviews ({data?.length})
       </div>
       <Table
         columns={columns}
         dataSource={data}
         pagination={false}
         rowKey="key"
+      />
+
+      <CustomerDrawer
+        visible={viewUserDrawerVisible}
+        onClose={() => setViewUserDrawerVisible(false)}
+        userId={drawerUserId}
       />
     </div>
   );

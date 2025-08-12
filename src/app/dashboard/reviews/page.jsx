@@ -1,7 +1,4 @@
 "use client";
-import PromoBanner from "@/app/components/Banner/Banner";
-import NotificationTable from "@/app/components/dashboard/home/Notifications/notificationTable";
-import NotificationOverview from "@/app/components/dashboard/home/Notifications/notificationsOverview";
 import ReviewsTable from "@/app/components/dashboard/home/reviews/ReviewTable";
 import ReviewsCard from "@/app/components/dashboard/home/reviews/reviewCards";
 import clientApi from "@/app/helpers/ClientApi";

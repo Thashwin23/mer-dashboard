@@ -185,3 +185,5 @@ const CustomerTable = ({ data, count }) => {
 };
 
 export default CustomerTable;
+
+SendMessageDrawer;

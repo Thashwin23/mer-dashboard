@@ -355,7 +355,7 @@ const CustomerInteractionPanel = ({ data }) => {
               >
                 {/* Add No Offer Card */}
                 <span
-                  className={` w-full h-[2.5rem] pt-2 text-[18px] font-bold ${
+                  className={` w-full  pt-2 text-[14px] font-semibold ${
                     userHasSelected && !CouponId
                       ? "border-green-500 bg-[#ebf9f1] text-[#36bc69]"
                       : " bg-white text-[#F20000]"

@@ -16,7 +16,7 @@ const StatCard = ({ item }) => {
       </div>
 
       <div className={`${item.valueColor} text-[2rem] font-bold m-0`}>
-        {item.showPercent ? `${item.value}%` : item.value}
+        {item.value}
       </div>
     </div>
   );

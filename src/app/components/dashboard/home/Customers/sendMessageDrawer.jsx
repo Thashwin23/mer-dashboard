@@ -5,6 +5,7 @@ import { UploadOutlined } from "@ant-design/icons";
 import { uploadImages } from "@/app/helpers/UploadImages";
 import { handleApiError } from "@/app/helpers/ErrorHandling";
 import clientApi from "@/app/helpers/ClientApi";
+import AIPoweredTemplates from "./AiTemplate";
 
 const labelStyle = "font-medium text-[#121613] text-[16px]";
 const inputStyle =
@@ -37,19 +38,17 @@ const SendMessageDrawer = ({ visible, onClose, recipients }) => {
   const handleSend = async () => {
     setLoading(true);
     try {
-      let imageUrl = null;
-      if (formData.imageFile) {
-        const uploadedUrls = await uploadImages([formData.imageFile]);
-        imageUrl = uploadedUrls?.[0] || null;
-      }
       const payload = {
         title: formData.title,
         message: formData.message,
-        image: imageUrl,
+        image:
+          formData.imageUrl ||
+          (typeof formData.imageFile === "string" ? formData.imageFile : null),
         recipients,
       };
+      console.log(payload);
       await clientApi.post("/notifications/add", payload);
-      message.success(" Request to publish has been forwarded to the admin");
+      message.success("Request to publish has been forwarded to the admin");
       onClose();
     } catch (error) {
       handleApiError(error);
@@ -64,13 +63,43 @@ const SendMessageDrawer = ({ visible, onClose, recipients }) => {
     <Drawer
       title="Send Message"
       placement="right"
-      width={480}
+      width={600}
       onClose={() => {
         onClose();
         setNullFields();
       }}
       open={visible}
     >
+      <AIPoweredTemplates
+        onSelect={async (template) => {
+          setFormData((prev) => ({
+            ...prev,
+            title: template?.title,
+            message: template?.desc,
+            imagePreview: template?.img, // show immediately
+          }));
+
+          try {
+            setLoading(true);
+            // Fetch the image and convert to File
+            const res = await fetch(template.img);
+            const blob = await res.blob();
+            const file = new File([blob], "template-image.png", {
+              type: blob.type,
+            });
+
+            // Upload
+            const uploadedUrls = await uploadImages([file]);
+            setFormData((prev) => ({
+              ...prev,
+              imageFile: file,
+              imageUrl: uploadedUrls?.[0] || null,
+            }));
+          } finally {
+            setLoading(false);
+          }
+        }}
+      />
       <Form layout="vertical">
         {/* Title */}
         <Form.Item label={<span className={labelStyle}>Title</span>}>
@@ -105,17 +134,42 @@ const SendMessageDrawer = ({ visible, onClose, recipients }) => {
         <Form.Item label={<span className={labelStyle}>Image</span>}>
           <div className="flex flex-col items-start justify-start">
             <Upload
-              beforeUpload={() => false}
-              onChange={handleImageUpload}
-              showUploadList={false}
+              beforeUpload={() => false} // prevent auto upload
               maxCount={1}
+              showUploadList={false}
+              onChange={async (info) => {
+                const file = info.file.originFileObj;
+                if (!file) return;
+
+                // Local preview
+                const previewUrl = URL.createObjectURL(file);
+
+                setFormData((prev) => ({
+                  ...prev,
+                  imagePreview: previewUrl,
+                  imageFile: file, // store raw file for now
+                }));
+
+                // Upload immediately
+                setLoading(true);
+                try {
+                  const uploadedUrls = await uploadImages([file]);
+                  setFormData((prev) => ({
+                    ...prev,
+                    imageUrl: uploadedUrls?.[0] || null, // store uploaded URL
+                  }));
+                } finally {
+                  setLoading(false);
+                }
+              }}
             >
               <Button icon={<UploadOutlined />}>Click to Upload</Button>
             </Upload>
-            {/* Show preview if imageFile is selected */}
-            {formData.imageFile && (
+
+            {/* Show preview if available */}
+            {formData?.imagePreview && (
               <img
-                src={URL.createObjectURL(formData.imageFile)}
+                src={formData.imagePreview}
                 alt="Preview"
                 className="mt-2 w-32 h-32 object-cover rounded-md border"
               />
