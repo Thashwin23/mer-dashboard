@@ -89,7 +89,7 @@ const TourGuide = ({ data, count, merchantData }) => {
       footer={null}
       centered
       onCancel={handleCancel}
-      width={620}
+      width={720}
       closable={false}
     >
       {/* Modal 1 */}

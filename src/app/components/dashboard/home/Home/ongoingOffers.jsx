@@ -11,7 +11,7 @@ const { Text } = Typography;
 const OngoingOffers = ({ data }) => {
   const pathname = usePathname();
   const [viewAll, setViewAll] = useState(false);
-  const visibleOffers = viewAll ? data : data?.slice(0, 2);
+  const visibleOffers = viewAll ? data : data?.slice(0, 3);
 
   return (
     <div>
@@ -22,14 +22,7 @@ const OngoingOffers = ({ data }) => {
           active Ongoing Offers ({data?.length})
         </p>
 
-        {data?.length > 2 && (
-          <span
-            onClick={() => setViewAll(!viewAll)}
-            className="pl-6 text-[14px] text-[#000000] font-medium cursor-pointer"
-          >
-            {viewAll ? "Show less" : "View all >"}
-          </span>
-        )}
+       
       </div>
 
       {/* Offers Section */}
@@ -45,7 +38,7 @@ const OngoingOffers = ({ data }) => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.3 }}
-            className="flex flex-wrap gap-4"
+            className="grid grid-cols-3 gap-2 w-full"
           >
             {visibleOffers?.map((data) => {
               const isExpired =
@@ -54,7 +47,7 @@ const OngoingOffers = ({ data }) => {
               return (
                 <Card
                   key={data.offerCode}
-                  className="w-[20.7rem] min-h-[9rem] rounded-[12px] shadow-sm border border-gray-200"
+                  className="w-full min-h-[9rem] rounded-[12px] shadow-sm border border-gray-200"
                   bodyStyle={{ padding: "16px" }}
                 >
                   <div className="flex justify-between mb-2 relative">
