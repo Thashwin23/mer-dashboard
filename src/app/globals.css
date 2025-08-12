@@ -26,6 +26,10 @@ body {
   }
 }
 
+
+.test{
+  border:dashed 1px #f00a!important;
+}
 /* Completely remove all right borders from table headers and cells */
 .ant-table-thead > tr > th,
 .ant-table-tbody > tr > td {
@@ -238,3 +242,5 @@ body {
 .custom-checkbox .ant-checkbox-checked .ant-checkbox-inner::after {
   border-color: white; /* The checkmark/tick color */
 }
+
+
