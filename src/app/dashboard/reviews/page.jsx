@@ -1,6 +1,7 @@
 "use client";
 import ReviewsTable from "@/app/components/dashboard/home/reviews/ReviewTable";
-import ReviewsCard from "@/app/components/dashboard/home/reviews/reviewCards";
+import ReviewsCard from "@/app/components/dashboard/home/reviews/ReviewCards";
+//import ReviewsCard from "@/app/components/dashboard/home/reviews/reviewCards";
 import clientApi from "@/app/helpers/ClientApi";
 import { Spin } from "antd";
 import { useEffect, useState } from "react";
