@@ -15,7 +15,6 @@ export const site = {
         value: "notifications",
       },
       { href: "/dashboard/reviews", label: "Reviews", value: "reviews" },
-      { href: "/dashboard/settings", label: "Settings", value: "settings" },
     ],
   },
 };

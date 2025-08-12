@@ -28,20 +28,20 @@ const NotificationOverview = ({ data }) => {
       title: "Total Notifications",
       value: data?.count ?? 0,
       bgColor: "#2C2C2C",
-      valueColor: "text-[##36BC69]",
+      valueColor: "text-[#36BC69]",
     },
     {
       title: "Published Percentage",
       value: data?.publishedPerc ?? 0,
       bgColor: "#2C2C2C",
-      valueColor: "text-[##36BC69]",
+      valueColor: "text-[#36BC69]",
       showPercent: true, // will add "%" automatically
     },
     {
       title: "Users Reached",
       value: data?.usersReached ?? 0,
       bgColor: "#2C2C2C",
-      valueColor: "text-[##36BC69]",
+      valueColor: "text-[#36BC69]",
     },
   ];
 

@@ -12,6 +12,10 @@ const UserMenuPanel = ({ onClose }) => {
   const router = useRouter();
   const [mounted, setMounted] = useState(false);
 
+  const handleShift = () => {
+    router.push("/dashboard/settings");
+  };
+
   useEffect(() => {
     setMounted(true);
   }, []);
@@ -46,7 +50,12 @@ const UserMenuPanel = ({ onClose }) => {
         <div className="w-10 h-10 bg-gray-200 rounded-[10px] flex items-center justify-center mr-3">
           <Monitor variant="Bold" color="#7e7e7e" />
         </div>
-        <div className="text-sm font-semibold text-black">Cashcounter 1</div>
+        <div
+          onClick={handleShift}
+          className="text-sm font-semibold text-black hover:underline cursor-pointer w-full"
+        >
+          My Account
+        </div>
       </div>
       <div
         className="flex items-center justify-between pr-2 py-2 rounded-lg bg-[#fff0f0] border border-[#f3f3f3] text-[#eb2626] font-medium cursor-pointer hover:bg-red-100 transition"
