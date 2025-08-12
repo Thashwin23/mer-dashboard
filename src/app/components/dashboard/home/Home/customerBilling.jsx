@@ -331,7 +331,11 @@ const CustomerInteractionPanel = ({ data }) => {
                     <div className="flex gap-1 flex-col justify-start text-sm text-gray-600">
                       {isSelected && (
                         <span className="font-medium text-[#151515] text-[14px] absolute bottom-2 right-2">
-                          <TickCircle size={24} color="#36BC69" />
+                          <TickCircle
+                            size={24}
+                            variant="Bold"
+                            color="#36BC69"
+                          />
                         </span>
                       )}
                       <span className={`text-[#36BC69] text-[16px] font-bold`}>
@@ -351,10 +355,10 @@ const CustomerInteractionPanel = ({ data }) => {
               >
                 {/* Add No Offer Card */}
                 <span
-                  className={` w-full h-[2.5rem] pt-2 text-center text-[18px] font-bold ${
+                  className={` w-full h-[2.5rem] pt-2 text-[18px] font-bold ${
                     userHasSelected && !CouponId
                       ? "border-green-500 bg-[#ebf9f1] text-[#36bc69]"
-                      : "border-[#ededed] bg-white"
+                      : " bg-white text-[#F20000]"
                   }`}
                 >
                   NO OFFER
