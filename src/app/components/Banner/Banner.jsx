@@ -20,12 +20,6 @@ export default function PromoBanner({
     }
   };
 
-  const handleCancel = () => {
-    if (onCancel) {
-      onCancel(); // close drawer or cancel action
-    }
-  };
-
   return (
     <div className="mt-3 h-48 w-full bg-gradient-to-r from-[#0D5428] to-[#151515] rounded-xl flex items-center gap-3 justify-between px-6 relative overflow-hidden">
       {/* Left content */}
@@ -41,15 +35,6 @@ export default function PromoBanner({
             >
               {buttonText}
             </button>
-
-            {onCancel && (
-              <button
-                onClick={handleCancel}
-                className="px-4 py-2 bg-gray-500 text-white text-sm font-medium rounded-lg shadow hover:bg-gray-600"
-              >
-                Cancel
-              </button>
-            )}
           </div>
         )}
       </div>

@@ -25,7 +25,7 @@ const getStatusStyle = (status) => {
 const NotificationTable = ({ notificationsData }) => {
   const CommunColumns = [
     {
-      title: "Notification",
+      title: "Notifications",
       key: "notification",
       width: "45%",
       render: (_, record) => (

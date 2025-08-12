@@ -7,12 +7,14 @@ import TourGuide from "@/app/components/dashboard/home/Tour/TourGuide";
 import clientApi from "@/app/helpers/ClientApi";
 import { Spin } from "antd";
 import PromoBanner from "@/app/components/Banner/Banner";
+import TableQRDrawer from "@/app/components/dashboard/home/Home/TableQrDrawer";
 
 export const dynamic = "force-dynamic";
 
 export default function DashboardLayout() {
   const [overviewData, setOverviewData] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
   useEffect(() => {
     const fetchOverviewData = async () => {
@@ -51,7 +53,13 @@ export default function DashboardLayout() {
             title="Grow Your In-Store Presence"
             description="Use the table QR code to let customers browse your restaurant page and offers while they dine."
             buttonText="View Table QR"
+            onButtonClick={() => setIsDrawerOpen(true)}
             svgSrc="/assests/tableQrCode.svg"
+          />
+          <TableQRDrawer
+            open={isDrawerOpen}
+            onClose={() => setIsDrawerOpen(false)}
+            id="12345" // pass your real ID here
           />
           <TransactionTablePanel data={overviewData} />
         </div>
