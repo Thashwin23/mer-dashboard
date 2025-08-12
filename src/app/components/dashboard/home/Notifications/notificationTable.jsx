@@ -1,8 +1,9 @@
 "use client";
 import React from "react";
-import { Table, Image } from "antd";
+import { Table, Image, Button } from "antd";
 import moment from "moment";
-import { User } from "iconsax-react";
+import { Add, User } from "iconsax-react";
+import { useRouter } from "next/navigation";
 
 const capitalizeFirstLetter = (str) =>
   str.charAt(0).toUpperCase() + str.slice(1);
@@ -23,6 +24,12 @@ const getStatusStyle = (status) => {
 // Columns
 
 const NotificationTable = ({ notificationsData }) => {
+  const router = useRouter();
+
+  const handleRoute = () => {
+    router.push("/dashboard/customers");
+  };
+
   const CommunColumns = [
     {
       title: "Notifications",
@@ -116,9 +123,21 @@ const NotificationTable = ({ notificationsData }) => {
 
   return (
     <div className="rounded-lg shadow w-[78rem] p-4 mt-10 bg-white">
-      <div className="mb-4 text-lg font-bold text-[#636363]">
-        Notifications ({notificationsData?.count})
+      <div className="flex justify-between items-center px-2 mb-2">
+        <div className="mb-4 text-lg font-bold text-[#636363]">
+          Notifications ({notificationsData?.count})
+        </div>
+
+        <Button
+          size="middle"
+          type="primary"
+          onClick={handleRoute}
+          className="mb-2 font-medium"
+        >
+          Create <Add size="28" color="#ffffff" />
+        </Button>
       </div>
+
       <Table
         className="custom-customer-table"
         columns={CommunColumns}
