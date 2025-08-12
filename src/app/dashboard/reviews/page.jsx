@@ -39,10 +39,16 @@ export default function CustomersLayout() {
 
   return (
     <div className="bg-[#f9f9f9] w-full min-h-[91.5vh] flex flex-col justify-start items-center p-4">
-      <div>
-        <ReviewsCard data={reviewsData} />
-        <ReviewsTable data={reviewsData?.ratings} />
-      </div>
+      {reviewsData?.length > 0 ? (
+        <div>
+          <ReviewsCard data={reviewsData} />
+          <ReviewsTable data={reviewsData?.ratings} />
+        </div>
+      ) : (
+        <div className="w-full text-center text-gray-500 mt-4">
+          No reviews to display yet
+        </div>
+      )}
     </div>
   );
 }
