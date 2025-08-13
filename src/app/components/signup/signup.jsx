@@ -7,14 +7,18 @@ import clientApi from "@/app/helpers/ClientApi";
 import { handleApiError } from "@/app/helpers/ErrorHandling";
 import { useGeneralContext } from "@/app/context/GeneralContextProvider";
 import { useRouter } from "next/navigation";
+import { Checkbox } from "antd";
 
 const SignUpPage = () => {
+  const router = useRouter();
   const { setSessionId } = useGeneralContext();
   const [form] = Form.useForm();
   const [loading, setLoading] = useState(false);
   const [isEnabled, setIsEnabled] = useState(false);
   const [countryCode, setCountryCode] = useState("+1");
-  const router = useRouter();
+  const [isChecked, setIsChecked] = useState(false);
+  console.log(isChecked, "vvv");
+
   const nameInputRef = useRef(null);
 
   const handlePhoneChange = (e) => {
@@ -33,6 +37,7 @@ const SignUpPage = () => {
     const hasErrors = form.getFieldsError().some(({ errors }) => errors.length);
     const isValid =
       phone?.length === 10 && name?.trim().length > 0 && !hasErrors;
+    console.log(isValid, "isvalid");
     setIsEnabled(isValid);
   };
 
@@ -146,6 +151,34 @@ const SignUpPage = () => {
               className="font-medium text-[16px] border-color-[#e6e6e6] border-1 h-[3.2rem] rounded-xl placeholder-[#c2c2c2]"
             />
           </Form.Item>
+
+          <div className="flex items-start gap-2  relative z-[50]">
+            {/* Checkbox */}
+            <Checkbox
+              checked={isChecked}
+              onChange={(e) => {
+                setIsChecked(e.target.checked);
+              }}
+            />
+
+            {/* Text with links */}
+            <div className="text-sm text-[#121613]">
+              I agree to our{" "}
+              <span
+                onClick={() => router.push("/terms-of-service")}
+                className="underline cursor-pointer hover:text-green-600"
+              >
+                Terms of Service
+              </span>{" "}
+              and{" "}
+              <span
+                onClick={() => router.push("/privacy-policy")}
+                className="underline cursor-pointer hover:text-green-600"
+              >
+                Privacy Policy
+              </span>
+            </div>
+          </div>
         </div>
 
         <div className="pt-[14rem] absolute bottom-4">
@@ -154,7 +187,7 @@ const SignUpPage = () => {
               type="primary"
               htmlType="submit"
               loading={loading}
-              disabled={!isEnabled}
+              disabled={!(isEnabled && isChecked)}
               className={`rounded-[16px] w-[26rem] h-[3.375rem] ${
                 isEnabled
                   ? "bg-[#36BC69] text-white"

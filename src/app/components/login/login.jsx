@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Form, Input, Button, message } from "antd";
 import Cookies from "js-cookie";
 import clientApi from "@/app/helpers/ClientApi";
+import { motion } from "framer-motion";
 import { handleApiError } from "@/app/helpers/ErrorHandling";
 import clearCachesByServerAction from "@/app/helpers/RefreshPage";
 
@@ -63,15 +64,22 @@ const LoginPage = () => {
 
   return (
     <div className="grid grid-cols-12 min-h-screen">
-      <div className="col-span-4 bg-white hidden lg:block">
-        <img
-          src="/assests/login.png"
-          alt="Phone Frame"
-          className="h-[100vh]  object-fill  "
-        />
+      <div className="col-span-5 bg-white hidden lg:block">
+        <motion.div
+          className="hidden lg:block lg:col-span-6 bg-white"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.3, duration: 0.8, ease: "easeOut" }}
+        >
+          <img
+            src="/assests/login.png"
+            alt="Phone Frame"
+            className="h-[100vh] w-full object-fill  "
+          />
+        </motion.div>
       </div>
 
-      <div className="flex col-span-8 items-center justify-center  bg-[#F9F9F9]">
+      <div className="flex col-span-7 items-center justify-center  bg-[#F9F9F9]">
         <div className="max-w-[30rem]">
           <div className="w-[18.25rem]">
             <h1 className="text-[24px] text-black font-bold mb-2">Log-in</h1>
