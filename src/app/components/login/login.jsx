@@ -65,6 +65,12 @@ const LoginPage = () => {
   return (
     <div className="grid grid-cols-12 min-h-screen">
       <div className="col-span-5 bg-white hidden lg:block">
+        <img
+          src="/assests/login.png"
+          alt="Phone Frame"
+          className="h-[100vh]  object-fill  "
+        />
+      <div className="col-span-5 bg-white hidden lg:block">
         <motion.div
           className="hidden lg:block lg:col-span-6 bg-white"
           initial={{ opacity: 0 }}
@@ -79,6 +85,7 @@ const LoginPage = () => {
         </motion.div>
       </div>
 
+      <div className="flex col-span-7 items-center justify-center  bg-[#F9F9F9]">
       <div className="flex col-span-7 items-center justify-center  bg-[#F9F9F9]">
         <div className="max-w-[30rem]">
           <div className="w-[18.25rem]">
