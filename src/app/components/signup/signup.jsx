@@ -58,7 +58,7 @@ const SignUpPage = () => {
   };
 
   return (
-    <div className="max-w-[30rem]">
+    <div className="max-w-[30rem] mb-8">
       <div className="w-[18.25rem]">
         <h1 className="text-[24px] text-black font-bold mb-2">
           Let's Get You Started
@@ -83,7 +83,7 @@ const SignUpPage = () => {
         initialValues={{ phone: "", name: "" }}
         onFieldsChange={handleFormChange}
       >
-        <div className="w-[26rem] mt-[5.5rem]">
+        <div className="w-[26rem] mt-[5rem]">
           <Form.Item
             className="text-[#121613] font-medium"
             label="Phone Number"
@@ -148,7 +148,7 @@ const SignUpPage = () => {
           </Form.Item>
         </div>
 
-        <div className="pt-[14rem] absolute bottom-0">
+        <div className="pt-[14rem] absolute bottom-4">
           <Form.Item>
             <Button
               type="primary"
