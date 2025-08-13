@@ -135,7 +135,7 @@ const CustomerInteractionPanel = ({ data }) => {
 
   const handleConfirm = async () => {
     try {
-      const response = await clientApi.post(`/offersSS/accept`, {
+      const response = await clientApi.post(`/offers/accept`, {
         status: CouponId ? "granted" : "noOffer",
         amount,
         offerId: CouponId,
