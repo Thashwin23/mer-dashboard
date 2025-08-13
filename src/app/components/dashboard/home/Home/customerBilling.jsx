@@ -188,31 +188,29 @@ const CustomerInteractionPanel = ({ data }) => {
   return (
     <>
       {!customer && (
-        <>
-          <div className="w-full flex flex-col gap-4 items-center justify-center pb-16 h-[90vh]  ">
-            <QRCode
-              type="svg"
-              value={`https://www.vitepe.com/?counterId=${data?.counterSlug}`}
-            />
-            <div className="mb-4 flex justify-start m-2">
-              <Button
-                loading={loading}
-                type="primary"
-                size="middle"
-                onClick={fetchCustomer}
-                className="!p-2"
-              >
-                Fetch Customer
-              </Button>
-            </div>
-            <div className="text-center flex fle text-gray-500">
-              Awaiting customer scan...
-            </div>
+        <div className="w-full flex flex-col gap-4 items-center justify-center h-full overflow-y-auto">
+          <QRCode
+            type="svg"
+            value={`https://www.vitepe.com/?counterId=${data?.counterSlug}`}
+          />
+          <div className="mb-4 flex justify-start m-2">
+            <Button
+              loading={loading}
+              type="primary"
+              size="middle"
+              onClick={fetchCustomer}
+              className="!p-2"
+            >
+              Fetch Customer
+            </Button>
           </div>
-        </>
+          <div className="text-center flex text-gray-500">
+            Awaiting customer scan...
+          </div>
+        </div>
       )}
 
-      <div className="w-full">
+      <div className="w-full h-full overflow-y-auto">
         {customer && step === 1 && (
           <div>
             <div className="w-full bg-[#f2f2f2]">
@@ -295,10 +293,10 @@ const CustomerInteractionPanel = ({ data }) => {
         )}
 
         {customer && step === 2 && (
-          <div className="space-y-4">
+          <div className="space-y-4 h-full relative">
             <div className="w-full bg-[#f2f2f2]">
-              <div className="pt-6 p-2 mx-6 w-[19rem] h-[10rem]">
-                <div className="flex items-center rounded-xl space-x-4 p-3 mt-2 bg-white">
+              <div className="flex justify-center items-center py-5 pb-7  pl-9 w-[20.5rem] h-[8rem]">
+                <div className="flex items-center rounded-xl space-x-4 p-3 mt-2 bg-white w-full">
                   <Avatar src={user?.profileImage} />
                   <div>
                     <Text className="font-bold text-[16px] text-[#151515]">
@@ -365,7 +363,8 @@ const CustomerInteractionPanel = ({ data }) => {
                   NO OFFER
                 </span>
               </div>
-
+            </div>
+            <div className="absolute bottom-4 w-full px-8 pr-10">
               <div className="flex mt-6 justify-between items-center">
                 <span className="text-[#7a7a7a] text-[16px] font-medium">
                   Discount

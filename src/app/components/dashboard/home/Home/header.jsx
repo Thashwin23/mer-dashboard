@@ -33,7 +33,7 @@ const CounterStatusCard = ({ data }) => {
     <div
       className={`flex ${
         isActive ? " bg-[#a5eec1]" : " bg-red-100"
-      } sticky justify-between items-center px-12 bg-[#e4e4e4] h-[3.8rem] p-4 w-full`}
+      } sticky justify-between items-center px-12 bg-[#e4e4e4] h-[3.8rem] p-4 w-full top-16 z-50`}
     >
       <div>
         <h3 className="text-[16px] font-semibold text-black mb-0">

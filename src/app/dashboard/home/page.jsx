@@ -65,7 +65,7 @@ export default function DashboardLayout() {
         </div>
 
         {/* Right Panel: Customer Interaction */}
-        <div className="col-span-3 bg-white">
+        <div className="col-span-3 bg-white sticky top-32 h-[calc(100vh-8rem)] overflow-hidden">
           <CustomerInteractionPanel data={overviewData?.merchantDetails} />
         </div>
       </div>
