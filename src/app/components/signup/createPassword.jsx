@@ -58,101 +58,93 @@ const CreatePasswordPage = () => {
   };
 
   return (
-    <div className="flex min-h-screen">
-      {/* Left blank space */}
-      <div className="w-full bg-white hidden lg:block"></div>
-
-      {/* Right password creation form */}
-      <div className="flex w-[40rem] items-start justify-start pl-[4.625rem] pt-[2.8rem] flex-shrink-0 bg-[#F9F9F9]">
-        <div className="max-w-[30rem]">
-          <div className="w-[18.25rem]">
-            <h1 className="text-[24px] text-black font-bold mb-2">
-              Create a Password
-            </h1>
-            <p className="mb-1 text-[16px] text-[#808080]">
-              Set a strong password to protect your account and access your
-              services safely.
-            </p>
-          </div>
-
-          <Form
-            form={form}
-            layout="vertical"
-            className="space-y-4 mt-[5rem]"
-            onValuesChange={() => {
-              const { password, confirm } = form.getFieldsValue();
-              setIsValid(
-                validatePassword(password) &&
-                  password === confirm &&
-                  confirm.length > 0
-              );
-            }}
-            onFinish={onFinish}
-          >
-            <Form.Item
-              label="Create Password"
-              name="password"
-              rules={[{ required: true, message: "Password is required" }]}
-            >
-              <Input.Password
-                className="h-[3.12rem] w-[26rem] rounded-[12px]"
-                placeholder="Enter Password"
-              />
-            </Form.Item>
-
-            <div className="text-[16px] text-[#999999] leading-6 ml-1">
-              <p>Password must include:</p>
-              <ul className="list-disc pl-4">
-                <li>At least 8 characters</li>
-                <li>One uppercase letter</li>
-                <li>
-                  One special character{" "}
-                  <span className="text-[#aaa]">(e.g. !@#$%)</span>
-                </li>
-              </ul>
-            </div>
-
-            <Form.Item
-              label="Confirm Password"
-              name="confirm"
-              dependencies={["password"]}
-              rules={[
-                { required: true, message: "Please confirm your password" },
-                ({ getFieldValue }) => ({
-                  validator(_, value) {
-                    if (!value || getFieldValue("password") === value) {
-                      return Promise.resolve();
-                    }
-                    return Promise.reject(new Error("Passwords do not match"));
-                  },
-                }),
-              ]}
-            >
-              <Input.Password
-                className="h-[3.12rem] w-[26rem] rounded-[12px]"
-                placeholder="Re-enter Password"
-              />
-            </Form.Item>
-            <div className="pt-[100px]">
-              <Form.Item>
-                <Button
-                  htmlType="submit"
-                  type="primary"
-                  className={`rounded-[16px] w-[26rem] h-[3.375rem] ${
-                    isValid
-                      ? "bg-[#36BC69] text-white"
-                      : "bg-[#B6B8B8] text-[#6B6E70]"
-                  }`}
-                  disabled={!isValid || loading}
-                  loading={loading}
-                >
-                  Sign-In
-                </Button>
-              </Form.Item>
-            </div>
-          </Form>
-        </div>
+    <div className="max-w-[30rem]">
+      <div className="w-[18.25rem]">
+        <h1 className="text-[24px] text-black font-bold mb-2">
+          Create a Password
+        </h1>
+        <p className="mb-1 text-[16px] text-[#808080]">
+          Set a strong password to protect your account and access your services
+          safely.
+        </p>
       </div>
+
+      <Form
+        form={form}
+        layout="vertical"
+        className="space-y-4 mt-[5rem]"
+        onValuesChange={() => {
+          const { password, confirm } = form.getFieldsValue();
+          setIsValid(
+            validatePassword(password) &&
+              password === confirm &&
+              confirm.length > 0
+          );
+        }}
+        onFinish={onFinish}
+      >
+        <Form.Item
+          label="Create Password"
+          name="password"
+          rules={[{ required: true, message: "Password is required" }]}
+        >
+          <Input.Password
+            className="h-[3.12rem] w-[26rem] rounded-[12px]"
+            placeholder="Enter Password"
+          />
+        </Form.Item>
+
+        <div className="text-[16px] text-[#999999] leading-6 ml-1">
+          <p>Password must include:</p>
+          <ul className="list-disc pl-4">
+            <li>At least 8 characters</li>
+            <li>One uppercase letter</li>
+            <li>
+              One special character{" "}
+              <span className="text-[#aaa]">(e.g. !@#$%)</span>
+            </li>
+          </ul>
+        </div>
+
+        <Form.Item
+          label="Confirm Password"
+          name="confirm"
+          dependencies={["password"]}
+          rules={[
+            { required: true, message: "Please confirm your password" },
+            ({ getFieldValue }) => ({
+              validator(_, value) {
+                if (!value || getFieldValue("password") === value) {
+                  return Promise.resolve();
+                }
+                return Promise.reject(new Error("Passwords do not match"));
+              },
+            }),
+          ]}
+        >
+          <Input.Password
+            className="h-[3.12rem] w-[26rem] rounded-[12px]"
+            placeholder="Re-enter Password"
+          />
+        </Form.Item>
+        <div className="pt-[100px]">
+          <Form.Item>
+            <Button
+              htmlType="submit"
+              type="primary"
+              className={`rounded-[16px] w-[26rem] h-[3.375rem] ${
+                isValid
+                  ? "bg-[#36BC69] text-white"
+                  : "bg-[#B6B8B8] text-[#6B6E70]"
+              }`}
+              disabled={!isValid || loading}
+              loading={loading}
+            >
+              Sign-In
+            </Button>
+          </Form.Item>
+        </div>
+      </Form>
     </div>
   );
 };

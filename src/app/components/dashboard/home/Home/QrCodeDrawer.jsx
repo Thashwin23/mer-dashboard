@@ -47,13 +47,15 @@ const QRPosterDrawer = ({ open, onClose, id }) => {
       bodyStyle={{ padding: 0 }}
       extra={
         <Button
-          style={{
-            backgroundColor: "#151515",
-            color: "#ffffff",
-            border: "none",
-          }}
+          // style={{
+          //   backgroundColor: "#151515",
+          //   color: "#ffffff",
+          //   border: "none",
+          // }}
+          type="primary"
           onClick={handleDownload}
           loading={loading}
+          className="font-medium"
           disabled={loading}
         >
           Download

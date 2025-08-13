@@ -62,10 +62,16 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="flex min-h-screen">
-      <div className="w-full bg-white hidden lg:block"></div>
+    <div className="grid grid-cols-12 min-h-screen">
+      <div className="col-span-4 bg-white hidden lg:block">
+        <img
+          src="/assests/login.png"
+          alt="Phone Frame"
+          className="h-[100vh]  object-fill  "
+        />
+      </div>
 
-      <div className="flex w-[40rem] items-start justify-start pl-[4.625rem] pt-[2.8rem] flex-shrink-0 bg-[#F9F9F9]">
+      <div className="flex col-span-8 items-center justify-center  bg-[#F9F9F9]">
         <div className="max-w-[30rem]">
           <div className="w-[18.25rem]">
             <h1 className="text-[24px] text-black font-bold mb-2">Log-in</h1>

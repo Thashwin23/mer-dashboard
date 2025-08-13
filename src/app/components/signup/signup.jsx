@@ -58,120 +58,114 @@ const SignUpPage = () => {
   };
 
   return (
-    <div className="flex min-h-screen">
-      <div className="w-full bg-white hidden lg:block"></div>
-
-      <div className="relative flex w-[40rem] items-start justify-start pl-[4.625rem] pt-[2.8rem] flex-shrink-0 bg-[#F9F9F9]">
-        <div className="max-w-[30rem]">
-          <div className="w-[18.25rem]">
-            <h1 className="text-[24px] text-black font-bold mb-2">
-              Let's Get You Started
-            </h1>
-            <p className="mb-1 text-[16px] text-[#808080]">
-              Enter your email or mobile number to begin setting up your account
-            </p>
-          </div>
-
-          <p className="pt-[22px] text-[16px] text-[#121613] font-medium">
-            Already have an account?{" "}
-            <Link href="/login" className="text-[#36BC69] hover:underline">
-              Go to Login
-            </Link>
-          </p>
-
-          <Form
-            layout="vertical"
-            form={form}
-            onFinish={onFinish}
-            className="space-y-4"
-            initialValues={{ phone: "", name: "" }}
-            onFieldsChange={handleFormChange}
-          >
-            <div className="w-[26rem] mt-[5.5rem]">
-              <Form.Item
-                className="text-[#121613] font-medium"
-                label="Phone Number"
-                name="phone"
-                rules={[
-                  { required: true, message: "Phone number is required" },
-                  {
-                    len: 10,
-                    message: "Phone number must be exactly 10 digits",
-                  },
-                ]}
-              >
-                <div className="flex w-[26rem] h-[3.12rem] rounded-[12px] border border-[#d9d9d9] overflow-hidden bg-white">
-                  {/* Country code dropdown */}
-                  <div className="relative w-[5.5rem] border-r border-[#d9d9d9] flex items-center justify-center bg-[#f5f5f5] text-[#121613] font-medium text-[16px]">
-                    <select
-                      value={countryCode}
-                      onChange={(e) => setCountryCode(e.target.value)}
-                      className="w-full h-full px-2 bg-transparent outline-none appearance-none cursor-pointer"
-                    >
-                      <option value="+1">+1</option>
-                      <option value="+91">+91</option>
-                    </select>
-                  </div>
-
-                  {/* Number input */}
-                  <input
-                    type="number"
-                    inputMode="numeric"
-                    maxLength={10}
-                    onChange={handlePhoneChange}
-                    placeholder="Enter Phone Number"
-                    className="flex-1 px-4 text-[16px] text-[#121613] placeholder-[#c2c2c2] outline-none border-none bg-white"
-                  />
-                </div>
-              </Form.Item>
-
-              <Form.Item
-                name="name"
-                label={
-                  <span className="font-medium text-[#121613]">
-                    Restaurant Name
-                  </span>
-                }
-                rules={[
-                  { required: true, message: "Restaurant name is required" },
-                  {
-                    pattern: /^[A-Za-z ]+$/,
-                    message: "Only letters and spaces are allowed",
-                  },
-                ]}
-              >
-                <Input
-                  ref={nameInputRef}
-                  placeholder="Enter Restaurant Name"
-                  onChange={(e) => {
-                    const cleaned = e.target.value.replace(/[^A-Za-z ]/g, "");
-                    form.setFieldsValue({ name: cleaned });
-                  }}
-                  className="font-medium text-[16px] border-color-[#e6e6e6] border-1 h-[3.2rem] rounded-xl placeholder-[#c2c2c2]"
-                />
-              </Form.Item>
-            </div>
-
-            <div className="pt-[14rem] absolute bottom-0">
-              <Form.Item>
-                <Button
-                  type="primary"
-                  htmlType="submit"
-                  loading={loading}
-                  disabled={!isEnabled}
-                  className={`rounded-[16px] w-[26rem] h-[3.375rem] ${
-                    isEnabled
-                      ? "bg-[#36BC69] text-white"
-                      : "bg-[#B6B8B8] text-[#656767]"
-                  }`}
-                >
-                  Proceed
-                </Button>
-              </Form.Item>
-            </div>
-          </Form>
-        </div>
+    <div className="max-w-[30rem]">
+      <div className="w-[18.25rem]">
+        <h1 className="text-[24px] text-black font-bold mb-2">
+          Let's Get You Started
+        </h1>
+        <p className="mb-1 text-[16px] text-[#808080]">
+          Enter your email or mobile number to begin setting up your account
+        </p>
       </div>
+
+      <p className="pt-[22px] text-[16px] text-[#121613] font-medium">
+        Already have an account?{" "}
+        <Link href="/login" className="text-[#36BC69] hover:underline">
+          Go to Login
+        </Link>
+      </p>
+
+      <Form
+        layout="vertical"
+        form={form}
+        onFinish={onFinish}
+        className="space-y-4"
+        initialValues={{ phone: "", name: "" }}
+        onFieldsChange={handleFormChange}
+      >
+        <div className="w-[26rem] mt-[5.5rem]">
+          <Form.Item
+            className="text-[#121613] font-medium"
+            label="Phone Number"
+            name="phone"
+            rules={[
+              { required: true, message: "Phone number is required" },
+              {
+                len: 10,
+                message: "Phone number must be exactly 10 digits",
+              },
+            ]}
+          >
+            <div className="flex w-[26rem] h-[3.12rem] rounded-[12px] border border-[#d9d9d9] overflow-hidden bg-white">
+              {/* Country code dropdown */}
+              <div className="relative w-[5.5rem] border-r border-[#d9d9d9] flex items-center justify-center bg-[#f5f5f5] text-[#121613] font-medium text-[16px]">
+                <select
+                  value={countryCode}
+                  onChange={(e) => setCountryCode(e.target.value)}
+                  className="w-full h-full px-2 bg-transparent outline-none appearance-none cursor-pointer"
+                >
+                  <option value="+1">+1</option>
+                  <option value="+91">+91</option>
+                </select>
+              </div>
+
+              {/* Number input */}
+              <input
+                type="number"
+                inputMode="numeric"
+                maxLength={10}
+                onChange={handlePhoneChange}
+                placeholder="Enter Phone Number"
+                className="flex-1 px-4 text-[16px] text-[#121613] placeholder-[#c2c2c2] outline-none border-none bg-white"
+              />
+            </div>
+          </Form.Item>
+
+          <Form.Item
+            name="name"
+            label={
+              <span className="font-medium text-[#121613]">
+                Restaurant Name
+              </span>
+            }
+            rules={[
+              { required: true, message: "Restaurant name is required" },
+              {
+                pattern: /^[A-Za-z ]+$/,
+                message: "Only letters and spaces are allowed",
+              },
+            ]}
+          >
+            <Input
+              ref={nameInputRef}
+              placeholder="Enter Restaurant Name"
+              onChange={(e) => {
+                const cleaned = e.target.value.replace(/[^A-Za-z ]/g, "");
+                form.setFieldsValue({ name: cleaned });
+              }}
+              className="font-medium text-[16px] border-color-[#e6e6e6] border-1 h-[3.2rem] rounded-xl placeholder-[#c2c2c2]"
+            />
+          </Form.Item>
+        </div>
+
+        <div className="pt-[14rem] absolute bottom-0">
+          <Form.Item>
+            <Button
+              type="primary"
+              htmlType="submit"
+              loading={loading}
+              disabled={!isEnabled}
+              className={`rounded-[16px] w-[26rem] h-[3.375rem] ${
+                isEnabled
+                  ? "bg-[#36BC69] text-white"
+                  : "bg-[#B6B8B8] text-[#656767]"
+              }`}
+            >
+              Proceed
+            </Button>
+          </Form.Item>
+        </div>
+      </Form>
     </div>
   );
 };
