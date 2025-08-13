@@ -59,7 +59,7 @@ export default function DashboardLayout() {
           <TableQRDrawer
             open={isDrawerOpen}
             onClose={() => setIsDrawerOpen(false)}
-            id="12345" // pass your real ID here
+            id={overviewData?.merchantDetails?.counterId} // pass your real ID here
           />
           <TransactionTablePanel data={overviewData} />
         </div>

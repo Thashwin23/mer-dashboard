@@ -6,7 +6,8 @@ import { Drawer, Button } from "antd";
 import { useCallback, useState } from "react";
 
 const TableQRDrawer = ({ open, onClose, id }) => {
-  const imageUrl = `${url}dashboard/qrPosterPdf/${id}`;
+  console.log(id, "idd");
+  const imageUrl = `${url}dashboard/qrMarketingPosterPdf/${id}`;
   const [loading, setLoading] = useState(false);
 
   const handleDownload = useCallback(async () => {
