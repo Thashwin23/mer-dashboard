@@ -1,31 +1,22 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import clientApi from "@/app/helpers/ClientApi";
+import { handleApiError } from "@/app/helpers/ErrorHandling";
 import {
   Button,
-  Typography,
-  Card,
-  Tooltip,
+  ConfigProvider,
+  Input,
   message,
   Popconfirm,
   QRCode,
-  Input,
-  ConfigProvider,
+  Typography,
 } from "antd";
-import {
-  Copy,
-  DiscountShape,
-  ProfileDelete,
-  TickCircle,
-} from "iconsax-reactjs";
-import clientApi from "@/app/helpers/ClientApi";
-import { handleApiError } from "@/app/helpers/ErrorHandling";
-import clearCachesByServerAction from "@/app/helpers/RefreshPage";
-import { User } from "iconsax-react";
+import { Copy, TickCircle } from "iconsax-reactjs";
+import { useEffect, useState } from "react";
 import Avatar from "./Avatar";
 
 const { Text } = Typography;
 
-const CustomerInteractionPanel = ({ data }) => {
+const CustomerInteractionPanel = ({ data, fetchOverviewData }) => {
   const [customer, setCustomer] = useState(null);
   const [step, setStep] = useState(0); // 0 = idle, 1 = accepted, 2 = proceeded
   const [amount, setAmount] = useState("");
@@ -38,7 +29,6 @@ const CustomerInteractionPanel = ({ data }) => {
   const [offerData, setOfferData] = useState([]);
   const [selectedOffer, setSelectedOffer] = useState(null);
   const [userHasSelected, setUserHasSelected] = useState(false);
-
 
   const fetchCustomer = async () => {
     setLoading(true);
@@ -147,7 +137,7 @@ const CustomerInteractionPanel = ({ data }) => {
       );
 
       resetPanel();
-      clearCachesByServerAction("/dashboard/offers");
+      fetchOverviewData();
     } catch (error) {
       console.log(error, "error");
       handleApiError(error);

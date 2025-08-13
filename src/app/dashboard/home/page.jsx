@@ -16,20 +16,20 @@ export default function DashboardLayout() {
   const [loading, setLoading] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
-  useEffect(() => {
-    const fetchOverviewData = async () => {
-      setLoading(true);
-      try {
-        const response = await clientApi.get("dashboard/merchantDetails");
-        setOverviewData(response.data);
-      } catch (error) {
-        console.error("Failed to fetch dashboard data:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
+  const fetchOverviewData = async (showLoader = false) => {
+    if (showLoader) setLoading(true);
+    try {
+      const response = await clientApi.get("dashboard/merchantDetails");
+      setOverviewData(response.data);
+    } catch (error) {
+      console.error("Failed to fetch dashboard data:", error);
+    } finally {
+      if (showLoader) setLoading(false);
+    }
+  };
 
-    fetchOverviewData();
+  useEffect(() => {
+    fetchOverviewData(true);
   }, []);
 
   if (loading) {
@@ -66,7 +66,10 @@ export default function DashboardLayout() {
 
         {/* Right Panel: Customer Interaction */}
         <div className="col-span-3 bg-white sticky top-32 h-[calc(100vh-8rem)] overflow-hidden">
-          <CustomerInteractionPanel data={overviewData?.merchantDetails} />
+          <CustomerInteractionPanel
+            data={overviewData?.merchantDetails}
+            fetchOverviewData={fetchOverviewData}
+          />
         </div>
       </div>
 

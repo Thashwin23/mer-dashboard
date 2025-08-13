@@ -16,46 +16,27 @@ const TourGuide = ({ data, count, merchantData }) => {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0);
-  
-
-  useEffect(() => {
-    console.log(data, "dsdsdsd")
-    if (data?.onboarding2Complete == false) {
-      setOpen(true);
-    }
-  }, [data]);
 
   // useEffect(() => {
-  //   if (count == 0) {
+  //   console.log(data, "dsdsdsd")
+  //   if (data?.onboarding2Complete == false) {
   //     setOpen(true);
   //   }
   // }, [data]);
 
-  // useEffect(() => {
-  //   const fetchData = async () => {
-  //     setLoading(true);
-  //     try {
-  //       const Response = await clientApi.get(`/`);
-  //       setgrowthPlanData(Response.data);
-  //     } catch (error) {
-  //       handleApiError(error);
-  //     } finally {
-  //       setLoading(false);
-  //     }
-  //   };
-
-  //   fetchData();
-  // }, []);
+  useEffect(() => {
+    if (count == 0) {
+      setOpen(true);
+    }
+  }, [data]);
 
   const handleNext = async () => {
-    console.log(step)
+    console.log(step);
     if (step == 0) {
       const response = await clientApi.post(`/dashboard/onboarding2`, {
-        status: true
+        status: true,
       });
-      message.success(
-        response?.data?.message || "Onboarding completed"
-      );
+      message.success(response?.data?.message || "Onboarding completed");
     }
     if (step === 2) {
       setOpen(false);
