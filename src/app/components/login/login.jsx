@@ -65,11 +65,18 @@ const LoginPage = () => {
   return (
     <div className="grid grid-cols-12 min-h-screen">
       <div className="col-span-5 bg-white hidden lg:block">
-        <img
-          src="/assests/login.png"
-          alt="Phone Frame"
-          className="h-[100vh]  object-fill w-full "
-        />
+        <motion.div
+          className="hidden lg:block lg:col-span-6 bg-white"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.3, duration: 0.8, ease: "easeOut" }}
+        >
+          <img
+            src="/assests/login.png"
+            alt="Phone Frame"
+            className="h-[100vh]  object-fill w-full "
+          />
+        </motion.div>
       </div>
 
       <div className="flex col-span-7 items-center justify-center  bg-[#F9F9F9]">
