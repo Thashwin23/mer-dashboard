@@ -32,9 +32,9 @@ const DemoBarChart = ({ data }) => {
           Insufficient data to display graph.
         </div>
       ) : (
-        <div className="w-full h-[300px] flex items-center justify-center bg-white rounded-lg border border-gray-200">
+        <div className="w-full h-full flex items-end justify-center bg-white rounded-lg  border-gray-200 ">
           <ResponsiveContainer width="100%">
-            <BarChart data={Data} margin={{ top: 20, right: 30, left: 0 }}>
+            <BarChart data={Data} margin={{ top: 50, right: 40, left: 0 }}>
               <defs>
                 <linearGradient id="greenGradient" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stopColor="#36BC69" />
@@ -72,9 +72,10 @@ const DemoBarChart = ({ data }) => {
               />
               <Bar
                 dataKey="value"
+                height={20}
                 fill="url(#greenGradient)"
                 activeBar={{ fill: "url(#greenGradient)" }}
-                barSize={24}
+                barSize={26}
                 radius={[6, 6, 0, 0]}
               />
             </BarChart>
