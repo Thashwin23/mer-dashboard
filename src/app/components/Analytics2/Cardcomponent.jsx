@@ -13,7 +13,7 @@ const KpiCards = ({ data }) => {
     valuePrefix = "",
     valueSuffix = "",
   }) => (
-    <div className="bg-[#ffffff] p-6 rounded-xl border  flex items-center space-x-4">
+    <div className="bg-[#ffffff] p-4 px-2 rounded-xl border flex items-center  gap-3">
       {/* Icon from public/assets/analytics/ */}
       <div className="w-12 h-12 flex-shrink-0">
         <img
@@ -24,19 +24,17 @@ const KpiCards = ({ data }) => {
       </div>
 
       {/* Text content */}
-      <div className="flex flex-col">
-        <Text type="secondary" className="text-sm">
-          {title}
-        </Text>
+      <div className="flex flex-col gap-1">
+        <div className="text-sm text-[#4A4A4A] font-normal">{title}</div>
         <p className="text-2xl font-bold text-gray-800">
           {valuePrefix}
           {value}
           {valueSuffix}
         </p>
         {description && (
-          <Text type="secondary" className="text-sm">
+          <div className="text-xs text-[#151515] font-medium">
             {description}
-          </Text>
+          </div>
         )}
       </div>
     </div>

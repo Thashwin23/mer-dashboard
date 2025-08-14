@@ -4,33 +4,41 @@ import { Column } from "@ant-design/charts";
 
 export default function BarChartComponent() {
   const data = [
-    { date: "2025-08-01", counts: 12 },
-    { date: "2025-08-02", counts: 20 },
-    { date: "2025-08-03", counts: 8 },
-    { date: "2025-08-04", counts: 15 },
-    { date: "2025-08-05", counts: 25 },
+    { date: "2025-08-01", customers: 12 },
+    { date: "2025-08-02", customers: 20 },
+    { date: "2025-08-03", customers: 8 },
+    { date: "2025-08-04", customers: 15 },
+    { date: "2025-08-05", customers: 25 },
   ];
 
   const config = {
     data,
     xField: "date",
-    yField: "counts",
+    yField: "customers",
     axis: {
       x: { labelFormatter: (i) => i.slice(0, 10), title: "Dates" },
       y: { tickCount: 15, title: "No of customers" },
     },
 
-    columnWidthRatio: 2,
+    columnWidthRatio: 1,
     color: "#36BC69",
+    width: 1000,
+    autoFit: true,
+    height: 330,
+
     style: {
-      maxWidth: 40, // fixed max width
+      radius: 10,
+      maxWidth: 40,
+      fill: "#36BC69",
     },
-    xAxis: {
-      title: { text: "Dates" },
-      label: { autoHide: true, autoRotate: false },
-    },
-    yAxis: {
-      title: { text: "Counts" },
+    tooltip: {
+      items: [
+        {
+          name: "No of Customers",
+          channel: "customers",
+          field: "customers",
+        },
+      ],
     },
   };
 
