@@ -9,15 +9,12 @@ const capitalizeFirstLetter = (str) =>
   str.charAt(0).toUpperCase() + str.slice(1);
 
 const getStatusStyle = (status) => {
-  switch (status?.toLowerCase()) {
-    case "sent":
-      return "bg-green-100 text-green-600";
-    case "failed":
-      return "bg-red-100 text-red-600";
-    case "scheduled":
-      return "bg-yellow-100 text-yellow-600";
-    default:
-      return "bg-gray-100 text-gray-600";
+  if (status == "published") {
+    return " bg-green-600";
+  } else if (status == "unpublished") {
+    return " bg-orange-500";
+  } else {
+    return "bg-red-500";
   }
 };
 
@@ -111,7 +108,7 @@ const NotificationTable = ({ notificationsData }) => {
       width: "15%",
       render: (_, record) => (
         <div
-          className={`w-[5.5rem] h-[1.4rem] text-[12px] font-semibold ${getStatusStyle(
+          className={`w-[6rem] p-3 h-[1.6rem] text-[12px] font-semibold ${getStatusStyle(
             record.status ?? ""
           )} rounded-[40px] flex justify-center items-center`}
         >

@@ -49,13 +49,16 @@ export default function DashboardLayout() {
       <div className="grid grid-cols-12 min-h-screen bg-[#F9F9F9] pl-[4rem] gap-2 relative">
         {/* Left Panel: Transaction Table */}
         <div className="col-span-9 max-w-full  pr-4 mt-3">
-          <PromoBanner
-            title="Grow Your In-Store Presence"
-            description="Use the table QR code to let customers browse your restaurant page and offers while they dine."
-            buttonText="View Table QR"
-            onButtonClick={() => setIsDrawerOpen(true)}
-            svgSrc="/assests/tableQrCode.svg"
-          />
+          {overviewData?.ongoingOffersCount > 0 && (
+            <PromoBanner
+              title="Grow Your In-Store Presence"
+              description="Use the table QR code to let customers browse your restaurant page and offers while they dine."
+              buttonText="View Table QR"
+              onButtonClick={() => setIsDrawerOpen(true)}
+              svgSrc="/assests/tableQrCode.svg"
+            />
+          )}
+
           <TableQRDrawer
             open={isDrawerOpen}
             onClose={() => setIsDrawerOpen(false)}
