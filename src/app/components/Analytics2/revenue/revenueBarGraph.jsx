@@ -22,13 +22,12 @@ export default function RevenueBarChartComponent() {
 
     columnWidthRatio: 1,
     color: "#36BC69",
-    width: 1000,
     autoFit: true,
-    height: 330,
+    height: 300,
 
     style: {
-      radius: 10,
-      maxWidth: 40,
+      radius: 20,
+      maxWidth: 30,
       fill: "#36BC69",
     },
     tooltip: {

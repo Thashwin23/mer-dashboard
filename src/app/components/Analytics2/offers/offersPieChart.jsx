@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { Column } from "@ant-design/charts";
+import { Pie } from "@ant-design/plots";
 
 export default function OfferPieChartComponent() {
   const dummyData = {
@@ -23,10 +23,6 @@ export default function OfferPieChartComponent() {
       },
     ],
   };
-  const totalValue = dummyData.offersUsage.reduce(
-    (sum, item) => sum + item.value,
-    0
-  );
 
   const config = {
     data: dummyData.offersUsage,
@@ -35,25 +31,48 @@ export default function OfferPieChartComponent() {
     radius: 1,
     innerRadius: 0.6,
     legend: {
-      position: "bottom",
+      color: {
+        title: false,
+        position: "bottom",
+        rowPadding: 3,
+      },
     },
-    color: ["#B8C4D6", "#4CAF50", "#FFC107", "#F44336"],
-    label: {
-      type: "inner",
-      content: "",
+
+    labels: [
+      {
+        text: (d) => (d.value > 0 ? d.value : ""), // Adapted to 'value' field
+        style: {
+          fontSize: 12,
+          fontWeight: "bold",
+        },
+      },
+    ],
+    tooltip: {
+      title: (d) => `${d.status}`,
+      items: [],
+    },
+    scale: {
+      // New scale configuration for explicit color mapping
+      color: {
+        relations: [
+          ["No offer", "#A5B3B2"],
+          ["Claimed", "#36BC69"],
+          ["Pending", "#FACC15"],
+          ["Cancelled", "#FF3C3C"],
+        ],
+      },
     },
     statistic: {
       title: false,
       content: {
-        content: `Total: ${totalValue}`,
         style: {
           fontSize: 18,
           fontWeight: 500,
         },
       },
     },
-    height: 220,
-    padding: [20, 0, 20, 0],
+    height: 280,
+    width: 320,
   };
 
   return <Pie {...config} />;
