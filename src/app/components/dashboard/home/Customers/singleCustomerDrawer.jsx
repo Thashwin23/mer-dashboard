@@ -40,9 +40,8 @@ const CustomerDrawer = ({ visible, onClose, userId }) => {
     },
     {
       title: "Member Since",
-      value: customerData?.memberSince
-        ? moment(customerData?.memberSince).format("MMM DD, YYYY")
-        : "N/A",
+      value: customerData?.memberSince,
+
       icon: <ShoppingBag size="28" color="#151515" />,
     },
     {
