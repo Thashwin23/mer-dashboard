@@ -68,7 +68,7 @@ export default function Offerspage() {
       {" "}
       {/* Removed h-screen and overflow-hidden */}
       {/* Left Panel */}
-      <div className="col-span-3 bg-gray-50  flex flex-col gap-4 pr-3">
+      <div className="col-span-4 bg-gray-50  flex flex-col gap-4 pr-3">
         <div className="bg-[#ffffff] p-4 px-2 rounded-xl border flex items-center  gap-3">
           {/* Icon from public/assets/analytics/ */}
           <div className="w-12 h-12 flex-shrink-0">
@@ -104,7 +104,7 @@ export default function Offerspage() {
         </div>
       </div>
       {/* Right Panel */}
-      <div className="col-span-9 bg-[#F9FAFB] pl-3">
+      <div className="col-span-8 bg-[#F9FAFB] pl-3">
         <div className="text-black font-medium text-lg self-start pb-3">
           Offer Performance ROI
         </div>
