@@ -3,44 +3,35 @@ import { Card, Tag, Typography } from "antd";
 
 const { Title, Text } = Typography;
 
-const OfferCard = ({ title, roi, conversionRate, cost, revenue }) => (
+const OfferCard = ({ offerCode, ROI, timesUsed, totalSales, totalDiscount }) => (
   <Card
-    className="border border-gray-200 rounded-xl bg-white w-[352px]"
+    className="border border-gray-200 rounded-xl bg-white w-full"
     bodyStyle={{ padding: "12px" }}
   >
-    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center">
-      <Title
-        level={5}
-        className="mb-4 sm:mb-0 text-gray-800 font-semibold uppercase"
-      >
-        {title}
-      </Title>
+    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4">
+      <div className="text-lg font-semibold text-gray-800 uppercase mb-2 sm:mb-0">
+        {offerCode}
+      </div>
       <Tag
         color="purple"
         className="text-sm font-semibold rounded-full px-3 py-1"
       >
-        {`${roi}% ROI`}
+        {`ROI: ${(ROI).toFixed(0)}%`} {/* ROI value should already include '%' */}
       </Tag>
     </div>
 
-    <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4 text-gray-600">
+    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-gray-600">
       <div className="flex flex-col">
-        <Text className="text-xs">Conversion Rate</Text>
-        <Text className="font-semibold text-base text-gray-800">
-          {conversionRate}
-        </Text>
+        <div className="text-xs">Usage Rate</div>
+        <div className="font-semibold text-base text-gray-800">{timesUsed}</div>
       </div>
       <div className="flex flex-col">
-        <Text className="text-xs">Cost</Text>
-        <Text className="font-semibold text-base text-gray-800">
-          ${cost.toLocaleString()}
-        </Text>
+        <div className="text-xs">Cost</div> 
+        <div className="font-semibold text-base text-gray-800">${totalDiscount}</div>
       </div>
       <div className="flex flex-col">
-        <Text className="text-xs">Revenue</Text>
-        <Text className="font-semibold text-base text-gray-800">
-          ${revenue.toLocaleString()}
-        </Text>
+        <div className="text-xs">Revenue</div>
+        <div className="font-semibold text-base text-gray-800">${totalSales}</div>
       </div>
     </div>
   </Card>

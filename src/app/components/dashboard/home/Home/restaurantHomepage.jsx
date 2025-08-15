@@ -6,7 +6,7 @@ import ChangeIndicator from "@/app/helpers/ChangeIndicators";
 import dayjs from "dayjs";
 import OngoingOffers from "./ongoingOffers";
 import { useRouter } from "next/navigation";
-import { ArrowRight } from "iconsax-react";
+import { ArrowRight, ArrowRight2, Chart2 } from "iconsax-react";
 
 const { Title, Text } = Typography;
 
@@ -32,15 +32,33 @@ const TransactionTablePanel = ({ data }) => {
     { title: "Offer applied", dataIndex: "offerApplied" },
   ];
 
-  const handleRoute = () => {
+  const handleRouteToOffers = () => {
     router.push("/dashboard/offers");
+  };
+  const handleRouteToAnalytics = () => {
+    router.push("/dashboard/analytics");
   };
 
   return (
     <div className="space-y-4 mt-[2rem] pb-[5rem]">
-      <p level={4} className="font-bold text-[#2c2c2c] text-[18px]">
-        Restaurant Summary
-      </p>
+      <div className="flex items-center justify-between ">
+        <p level={4} className="font-bold text-[#2c2c2c] text-[18px]">
+          Restaurant Summary
+        </p>
+        <div
+          onClick={handleRouteToAnalytics}
+          className="flex items-center justify-center cursor-pointer hover:bg-[#ededed] rounded-lg"
+        >
+          <Button
+            type="text"
+            iconPosition="end"
+            className="text-[#2c2c2c] flex items-center justify-center font-semibold text-sm"
+          >
+            This Month
+          </Button>{" "}
+          <Chart2 variant="Linear" size={30} color="#5a5a5a" />
+        </div>
+      </div>
 
       <div className="flex gap-[2rem] h-[6.25rem] mt-[1rem]">
         <div className="flex flex-col items-start p-3 px-[1rem] justify-start bg-[#2c2c2c] w-[20rem] rounded-[1rem] shadow-sm">
@@ -131,10 +149,20 @@ const TransactionTablePanel = ({ data }) => {
       </div>
       {data?.ongoingOffers?.length > 0 && (
         <div className="flex justify-between ">
-          <OngoingOffers data={data?.ongoingOffers} viewAllComp={  <Button type="text" iconPosition="end" className="text-[#2c2c2c] flex items-center justify-center" icon={<ArrowRight />} onClick={handleRoute}>
-              View offers
-            </Button>} />
-         
+          <OngoingOffers
+            data={data?.ongoingOffers}
+            viewAllComp={
+              <Button
+                type="text"
+                iconPosition="end"
+                className="text-[#2c2c2c] flex items-center justify-center font-semibold text-sm"
+                icon={<ArrowRight2 size={16} />}
+                onClick={handleRouteToOffers}
+              >
+                View All
+              </Button>
+            }
+          />
         </div>
       )}
 

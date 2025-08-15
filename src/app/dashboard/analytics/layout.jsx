@@ -1,5 +1,9 @@
 function Layout({ children }) {
-  return <section>{children}</section>;
+  return (
+    <section>
+      <div className="bg-[#f9f9f9]">{children}</div>
+    </section>
+  );
 }
 
 export default Layout;

@@ -7,10 +7,11 @@ import { handleApiError } from "@/app/helpers/ErrorHandling";
 import clientApi from "@/app/helpers/ClientApi";
 
 const CounterStatusCard = ({ data }) => {
-  const [isActive, setIsActive] = useState(data?.isActive ?? true);
+  const [isActive, setIsActive] = useState(data?.counterActive ?? true);
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
 
+  console.log(data, "asasas")
   const toggleCounter = async () => {
     try {
       setLoading(true);
@@ -18,6 +19,7 @@ const CounterStatusCard = ({ data }) => {
         id: data?.counterId,
       });
       setIsActive((prev) => !prev);
+     window.location.reload();
       message.success(res?.data?.message);
     } catch (err) {
       handleApiError(err);

@@ -61,16 +61,14 @@ function LayoutContent() {
       {offerData?.totalOffers >= MAX_LIMIT && (
         <div className="w-[90%] flex items-center justify-between mx-auto bg-[#228347] text-white h-14 mt-4 p-4 py-8 rounded-lg">
           <p className="font-semibold text-base">
-            You’ve reached the limit for creating new offers.
-            Connect with us to explore options.
+            You’ve reached the limit for creating new offers. Connect with us to
+            explore options.
           </p>
-          <a href="mailto:sales@vitepe.com?subject=Request%20to%20Increase%20Offer%20Limit&body=Hi%20Vitepe%20Team%2C%0A%0AI%20have%20reached%20the%20current%20offer%20limit%20on%20my%20account%20and%20would%20like%20to%20increase%20it.%0A"><button
 
-            className="px-4 py-2 bg-white text-black text-sm font-medium rounded-lg shadow hover:bg-gray-100"
-          >
+          {/* <button className="px-4 py-2 bg-white text-black text-sm font-medium rounded-lg shadow hover:bg-gray-100">
             Contact Sales
-          </button>
-          </a>
+          </button> */}
+
           {/* <ConfigProvider
             theme={{
               token: {

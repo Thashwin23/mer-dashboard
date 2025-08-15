@@ -1,5 +1,6 @@
 import { DM_Sans } from "next/font/google";
 import "../app/globals.css";
+import Script from 'next/script'
 import { ConfigProvider } from "antd";
 import GeneralContextProvider from "./context/GeneralContextProvider";
 
@@ -29,6 +30,10 @@ export default function RootLayout({ children }) {
         >
           <GeneralContextProvider>{children}</GeneralContextProvider>
         </ConfigProvider>
+        <Script 
+          src="//code.tidio.co/9tyiy5nrq7aodvrxu0skuefukoizhoxe.js" 
+          strategy="afterInteractive" 
+        />
       </body>
     </html>
   );
