@@ -63,6 +63,7 @@ export default function Customerpage() {
   ];
 
   return (
+
     loading ?
       <div className="h-[90vh] bg-[#f9f9f9] flex items-center justify-center w-full">
         <Spin />
@@ -104,6 +105,7 @@ export default function Customerpage() {
               </div>))}
 
           </div>
+
         </div>
       </div>
       )

@@ -2,6 +2,7 @@
 import React from "react";
 import { Column } from "@ant-design/charts";
 
+
 export default function BarChartComponent({data}) {
   // const data = [
   //   { date: "2025-08-01", customers: 25 },
@@ -36,6 +37,7 @@ export default function BarChartComponent({data}) {
   //   { date: "2025-08-29", customers: 15 },
   // ];
 
+
   const config = {
     data,
     xField: "date",
@@ -44,6 +46,7 @@ export default function BarChartComponent({data}) {
       x: { labelFormatter: (i) => i.slice(0, 10), title: "Dates" },
       y: { tickCount: 15, title: "No of customers" },
     },
+
 
     columnWidthRatio: 1,
     color: "#36BC69",
@@ -54,6 +57,11 @@ export default function BarChartComponent({data}) {
       radius: 20,
       maxWidth: 20,
       fill: "#36BC69",
+
+    xAxis: {
+      title: { text: "Dates" },
+      label: { autoHide: true, autoRotate: false },
+
     },
     tooltip: {
       items: [
