@@ -43,7 +43,7 @@ export default function DashboardLayout() {
   return (
     <div className="bg-white">
       {/* Header */}
-      <CounterStatusCard data={overviewData?.merchantDetails} />
+      <CounterStatusCard  data={overviewData?.merchantDetails} />
 
       {/* Grid layout for main content */}
       <div className="grid grid-cols-12 min-h-screen bg-[#F9F9F9] pl-[4rem] gap-2 relative">

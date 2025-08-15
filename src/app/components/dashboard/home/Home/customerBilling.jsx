@@ -4,6 +4,7 @@ import { handleApiError } from "@/app/helpers/ErrorHandling";
 import {
   Button,
   ConfigProvider,
+  Empty,
   Input,
   message,
   Popconfirm,
@@ -177,8 +178,9 @@ const CustomerInteractionPanel = ({ data, fetchOverviewData }) => {
 
   return (
     <>
-      {!customer && (
-        <div className="w-full flex flex-col gap-4 items-center justify-center h-full overflow-y-auto">
+      {!customer && ( 
+        <div className="w-full flex flex-col gap-4 items-center justify-center h-full overflow-y-auto"> 
+        {data?.counterActive? <>
           <QRCode
             type="svg"
             value={`https://www.vitepe.com/?counterId=${data?.counterSlug}`}
@@ -197,6 +199,10 @@ const CustomerInteractionPanel = ({ data, fetchOverviewData }) => {
           <div className="text-center flex text-gray-500">
             Awaiting customer scan...
           </div>
+          </>
+          :
+          <Empty description="Counter is inactive"  />
+        }
         </div>
       )}
 

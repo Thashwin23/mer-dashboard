@@ -1,70 +1,49 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import OfferCard from "./offerCard";
 import KpiCards from "../Cardcomponent";
 import OfferPieChartComponent from "./offersPieChart";
+import { Spin } from "antd";
+import clientApi from "@/app/helpers/ClientApi";
+import { handleApiError } from "@/app/helpers/ErrorHandling";
 
 export default function Offerspage() {
-  const performanceData = [
-    {
-      id: 1,
-      title: "OFFER30",
-      roi: 175,
-      conversionRate: "70.8%",
-      cost: 850,
-      revenue: 2340,
-    },
-    {
-      id: 2,
-      title: "LUNCH20",
-      roi: 200,
-      conversionRate: "60.0%",
-      cost: 600,
-      revenue: 1800,
-    },
-    {
-      id: 3,
-      title: "BRUNCH50",
-      roi: 144,
-      conversionRate: "37.5%",
-      cost: 400,
-      revenue: 975,
-    },
-    {
-      id: 4,
-      title: "DINNER15",
-      roi: 162,
-      conversionRate: "55.2%",
-      cost: 720,
-      revenue: 1880,
-    },
-    {
-      id: 5,
-      title: "HAPPYHOUR",
-      roi: 215,
-      conversionRate: "80.1%",
-      cost: 550,
-      revenue: 1732,
-    },
-    {
-      id: 6,
-      title: "2FOR1",
-      roi: 190,
-      conversionRate: "65.7%",
-      cost: 900,
-      revenue: 2610,
-    },
-  ];
+
+
+    const [data, setData] = useState([])
+    const [loading, setLoading] = useState(true)
+  
+    useEffect(() => {
+      getData();
+    }, []);
+  
+    const getData = async () => {
+      try {
+        const response = await clientApi.get(`/analyticsv2/offers`);
+        setData(response?.data);
+        console.log("v2 data", response?.data)
+        setLoading(false);
+      } catch (error) {
+        console.log(error, "error");
+        handleApiError(error);
+      } finally {
+        setLoading(false);
+      }
+    };
+  
 
   const kpiData = {
     title: "Total Offers",
-    value: "23",
+    value: data?.offersLen || 0,
     iconPath: "/assests/analytics/dollar.svg",
-    description: "3 expiring soon",
+    description: data?.expiredOffersCount+" expired offers",
     valuePrefix: "",
   };
 
   return (
-    <div className="grid grid-cols-12 gap-4 bg-[#F9F9F9] w-full h-screen">
+    loading?      <div className="h-[90vh] bg-[#f9f9f9] flex items-center justify-center w-full">
+            <Spin />
+          </div>:
+    <div className="grid grid-cols-12 gap-4 bg-[#F9F9F9] w-full min-h-[90vh] h-full">
       {" "}
       {/* Removed h-screen and overflow-hidden */}
       {/* Left Panel */}
@@ -100,7 +79,7 @@ export default function Offerspage() {
           <div className="text-black font-medium text-lg self-start p-3">
             Offer usage
           </div>
-          <OfferPieChartComponent />
+          <OfferPieChartComponent data={data?.offersUsage} />
         </div>
       </div>
       {/* Right Panel */}
@@ -109,8 +88,8 @@ export default function Offerspage() {
           Offer Performance ROI
         </div>
         <div className="grid grid-cols-2 gap-4">
-          {performanceData.map((item) => (
-            <OfferCard key={item.id} {...item} />
+          {data?.offers.map((item) => (
+            <OfferCard key={item.offerCode} {...item} />
           ))}
         </div>
       </div>
