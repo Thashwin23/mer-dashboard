@@ -7,12 +7,12 @@ export default function SignupLayout({ children }) {
       {/* Left Column - Common Image */}
       <div className="hidden lg:block col-span-5 bg-white">
         <motion.div
-          className="hidden lg:block lg:col-span-6 bg-white"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.3, duration: 0.8, ease: "easeOut" }}
+          className="hidden overflow-hidden lg:block lg:col-span-6 bg-white"
         >
-          <img
+          <motion.img
+            initial={{ scale: 1.1, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: .6, delay: .2 }}
             src="/assests/signup.png"
             alt="Signup Frame"
             className="h-[100vh] object-fill w-full"

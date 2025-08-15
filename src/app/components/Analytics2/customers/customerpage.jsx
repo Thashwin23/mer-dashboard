@@ -5,13 +5,13 @@ import BarChartComponent from "./BarChart";
 
 export default function Customerpage() {
   const kpiData = [
-    {
-      title: "Total Customers",
-      value: "10,298",
-      iconPath: "/assests/analytics/usergreen.svg",
-      description: "Estimated +8.2% from last month",
-      valuePrefix: "",
-    },
+    // {
+    //   title: "Total Customers",
+    //   value: "10,298",
+    //   iconPath: "/assests/analytics/usergreen.svg",
+    //   description: "Estimated +8.2% from last month",
+    //   valuePrefix: "",
+    // },
     {
       title: "Churn Rate",
       value: "3.6",
@@ -45,11 +45,13 @@ export default function Customerpage() {
   return (
     <div className="bg-[#f9f9f9] min-h-screen w-full">
       <KpiCards data={kpiData} />
-      <div className="bg-white h-96 mb-4 rounded-lg  mt-6">
-        <div className="font-medium text-black p-2 ">
-          Monthly customer activity
+      <div className="bg-white mb-4 rounded-lg  mt-6">
+        <div className="font-medium text-black p-8 ">
+          <div className="text-gray-600 text-sm">Total Customers this month</div>
+          <div className="text-gray-800 text-2xl font-bold">35%</div>
+          <div className="text-gray-700 text-sm">+23 from last month</div>
+          <BarChartComponent />
         </div>
-        <BarChartComponent />
       </div>
     </div>
   );

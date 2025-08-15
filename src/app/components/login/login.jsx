@@ -64,8 +64,11 @@ const LoginPage = () => {
 
   return (
     <div className="grid grid-cols-12 min-h-screen">
-      <div className="col-span-5 bg-white hidden lg:block">
-        <img
+      <div className="col-span-5 bg-white overflow-hidden hidden lg:block">
+        <motion.img
+          initial={{ scale: 1.1, opacity:0 }}
+          animate={{ scale: 1 , opacity:1}}
+          transition={{ duration: .6, delay: .2 }}
           src="/assests/login.png"
           alt="Phone Frame"
           className="h-[100vh]  object-fill w-full "
@@ -151,11 +154,10 @@ const LoginPage = () => {
                 <Button
                   type="primary"
                   htmlType="submit"
-                  className={`rounded-[16px] w-[26rem] h-[3.375rem] ${
-                    isFormValid
+                  className={`rounded-[16px] w-[26rem] h-[3.375rem] ${isFormValid
                       ? "bg-[#36BC69] text-white"
                       : "bg-[#B6B8B8] text-[#656767]"
-                  }`}
+                    }`}
                   disabled={!isFormValid || loading}
                   loading={loading}
                 >
