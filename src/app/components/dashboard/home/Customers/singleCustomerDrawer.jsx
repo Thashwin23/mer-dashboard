@@ -33,8 +33,8 @@ const CustomerDrawer = ({ visible, onClose, userId }) => {
   const summary = [
     {
       title: "Last Visit",
-      value: customerData?.lastTransaction?.date
-        ? moment(customerData.lastTransaction.date).fromNow()
+      value: customerData?.firstTransaction?.date
+        ? moment(customerData.firstTransaction.date).fromNow()
         : "N/A",
       icon: <Clock size="28" color="#151515" />,
     },
@@ -129,7 +129,7 @@ const CustomerDrawer = ({ visible, onClose, userId }) => {
       ) : customerData ? (
         <div className="w-full">
           <div className="flex items-center gap-4 mb-6">
-            <Avatar size={64} src="https://via.placeholder.com/64" />
+            <Avatar size={64} src={customerData?.userPfp ?? "https://avatar.iran.liara.run/public/44"} />
             <div>
               <div className="text-xl font-semibold flex items-center gap-2">
                 {customerData.name || "N/A"}

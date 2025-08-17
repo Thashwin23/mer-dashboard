@@ -96,14 +96,14 @@ const CustomerTable = ({ data, count }) => {
       title: "Total Amount",
       dataIndex: "totalDiscount",
       key: "totalDiscount",
-      render: (text) => `$${text}`,
+      render: (text) => `$${text.toFixed(2)}`,
     },
     {
       title: "Total Discount",
       dataIndex: "totalDiscount",
       key: "totalDiscount",
       render: (_, record) => (
-        <span>${record.totalOrderAmount - record.totalDiscount}</span>
+        <span>${(record.totalOrderAmount - record.totalDiscount).toFixed(2)}</span>
       ),
     },
 

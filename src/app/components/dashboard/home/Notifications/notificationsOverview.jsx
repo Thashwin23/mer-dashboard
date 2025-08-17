@@ -32,7 +32,7 @@ const NotificationOverview = ({ data }) => {
     },
     {
       title: "Published Percentage",
-      value: data?.publishedPerc ?? 0,
+      value: data?.publishedPerc ? (data?.publishedPerc).toFixed(2) : 0,
       bgColor: "#2C2C2C",
       valueColor: "text-[#36BC69]",
       showPercent: true, // will add "%" automatically

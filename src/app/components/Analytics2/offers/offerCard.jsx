@@ -23,15 +23,15 @@ const OfferCard = ({ offerCode, ROI, timesUsed, totalSales, totalDiscount }) => 
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-gray-600">
       <div className="flex flex-col">
         <div className="text-xs">Usage Rate</div>
-        <div className="font-semibold text-base text-gray-800">{timesUsed}</div>
+        <div className="font-semibold text-base text-gray-800">{timesUsed.toFixed(0)}</div>
       </div>
       <div className="flex flex-col">
         <div className="text-xs">Cost</div> 
-        <div className="font-semibold text-base text-gray-800">${totalDiscount}</div>
+        <div className="font-semibold text-base text-gray-800">${totalDiscount.toFixed(2)}</div>
       </div>
       <div className="flex flex-col">
         <div className="text-xs">Revenue</div>
-        <div className="font-semibold text-base text-gray-800">${totalSales}</div>
+        <div className="font-semibold text-base text-gray-800">${totalSales.toFixed(2)}</div>
       </div>
     </div>
   </Card>
