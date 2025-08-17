@@ -49,7 +49,7 @@ const OfferInsights = ({ data }) => {
             <span className="text-lg font-semibold text-gray-700">
               {metric.label === "Total Claims"
                 ? metric.value
-                : `$${metric.value}`}
+                : `$${(metric.value).toFixed(2)}`}
             </span>
           </div>
         ))}
