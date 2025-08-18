@@ -103,7 +103,9 @@ const CustomerTable = ({ data, count }) => {
       dataIndex: "totalDiscount",
       key: "totalDiscount",
       render: (_, record) => (
-        <span>${(record.totalOrderAmount - record.totalDiscount).toFixed(2)}</span>
+        <span>
+          ${(record.totalOrderAmount - record.totalDiscount).toFixed(2)}
+        </span>
       ),
     },
 
@@ -154,7 +156,7 @@ const CustomerTable = ({ data, count }) => {
           className="!py-3 !h-[2rem] "
           type="primary"
           onClick={() => openSendMessageDrawer()}
-          disabled={selectedUserIds.length === 0 || length >= count}
+          disabled={selectedUserIds.length === 0 || data?.length >= count}
         >
           <Send2 variant="linear" size={20} /> Send Message
         </Button>
@@ -185,5 +187,3 @@ const CustomerTable = ({ data, count }) => {
 };
 
 export default CustomerTable;
-
-SendMessageDrawer;

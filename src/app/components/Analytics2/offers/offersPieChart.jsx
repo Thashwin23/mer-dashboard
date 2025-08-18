@@ -3,27 +3,6 @@ import React from "react";
 import { Pie } from "@ant-design/plots";
 
 export default function OfferPieChartComponent({ data }) {
-  const dummyData = {
-    offersUsage: [
-      {
-        status: "No offer",
-        value: 150,
-      },
-      {
-        status: "Claimed",
-        value: 350,
-      },
-      {
-        status: "Pending",
-        value: 100,
-      },
-      {
-        status: "Cancelled",
-        value: 50,
-      },
-    ],
-  };
-
   const config = {
     data: data,
     angleField: "value",
@@ -71,7 +50,7 @@ export default function OfferPieChartComponent({ data }) {
         },
       },
     },
-    height: 280,
+    height: 250,
     width: 320,
   };
 
