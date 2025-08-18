@@ -44,7 +44,7 @@ export default function CreateOfferDrawer({ fetchOfferData, open, onClose }) {
     firstTimeCustomerOnly: false,
     isActive: false,
     usageRestrictionsEnabled: true, // controls isActive
-    timesPerUser: "",
+    timesPerUser: 1,
     timesRedeemable: 6,
     terms: "",
   });
@@ -98,7 +98,6 @@ export default function CreateOfferDrawer({ fetchOfferData, open, onClose }) {
       fetchOfferData();
       onClose(); // close drawer/modal after success
     } catch (error) {
-      console.log(error, "error");
       handleApiError(error);
     } finally {
       setLoading(false);

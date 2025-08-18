@@ -82,7 +82,6 @@ const CustomerInteractionPanel = ({ data, fetchOverviewData }) => {
 
       setStep(2);
     } catch (error) {
-      console.log(error, "error");
       handleApiError(error);
     } finally {
       setLoading(false);
@@ -140,7 +139,6 @@ const CustomerInteractionPanel = ({ data, fetchOverviewData }) => {
       resetPanel();
       fetchOverviewData();
     } catch (error) {
-      console.log(error, "error");
       handleApiError(error);
     }
   };

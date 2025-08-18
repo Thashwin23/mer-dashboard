@@ -3,6 +3,7 @@ import PromoBanner from "@/app/components/Banner/Banner";
 import NotificationTable from "@/app/components/dashboard/home/Notifications/notificationTable";
 import NotificationOverview from "@/app/components/dashboard/home/Notifications/notificationsOverview";
 import clientApi from "@/app/helpers/ClientApi";
+import { handleApiError } from "@/app/helpers/ErrorHandling";
 import { Spin } from "antd";
 import { useEffect, useState } from "react";
 
@@ -20,7 +21,7 @@ export default function CustomersLayout() {
         const response = await clientApi.get("/notifications/all");
         setNotificationsData(response.data);
       } catch (error) {
-        console.error("Failed to fetch customer data:", error);
+        handleApiError(error);
       } finally {
         setLoading(false);
       }
@@ -28,7 +29,6 @@ export default function CustomersLayout() {
 
     fetchNotificationsData();
   }, []);
-  console.log(notificationsData, "loading");
 
   if (loading) {
     return (

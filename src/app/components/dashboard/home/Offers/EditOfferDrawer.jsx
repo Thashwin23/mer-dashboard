@@ -43,7 +43,7 @@ export default function EditOfferDrawer({
       const offerData = res.data;
       setFormData(offerData);
     } catch (err) {
-      console.error("Failed to load offer", err);
+      handleApiError(err);
     } finally {
       setLoading(false);
     }
@@ -68,7 +68,6 @@ export default function EditOfferDrawer({
       onClose();
       setFormData({});
     } catch (error) {
-      console.log(error, "error");
       handleApiError(error);
     } finally {
       setLoading(false);
@@ -84,7 +83,7 @@ export default function EditOfferDrawer({
       onClose();
       setFormData({});
     } catch (err) {
-      console.error(err);
+      handleApiError(err);
     } finally {
       setDelLoading(false);
     }
@@ -98,7 +97,7 @@ export default function EditOfferDrawer({
       onClose();
       fetchOfferData();
     } catch (err) {
-      console.error(err);
+      handleApiError(err);
     } finally {
       setEditLoading(false);
     }

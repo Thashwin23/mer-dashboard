@@ -57,7 +57,6 @@ export default function OnboardingPage() {
         router.push("/dashboard/home");
       }
     } catch (error) {
-      console.log(error, "rreeee");
       handleApiError(error);
     } finally {
       setLoading(false);

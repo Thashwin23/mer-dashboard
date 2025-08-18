@@ -2,7 +2,7 @@
 import React from "react";
 import { Column } from "@ant-design/charts";
 
-export default function RevenueBarChartComponent({data}) {
+export default function RevenueBarChartComponent({ data }) {
   // const data = [
   //   { date: "2025-08-01", revenue: 12 },
   //   { date: "2025-08-02", revenue: 20 },

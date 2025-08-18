@@ -28,7 +28,6 @@ const CustomerDrawer = ({ visible, onClose, userId }) => {
   };
 
   const orders = customerData?.orders || [];
-  console.log(customerData, "customerData");
 
   const summary = [
     {
@@ -129,7 +128,13 @@ const CustomerDrawer = ({ visible, onClose, userId }) => {
       ) : customerData ? (
         <div className="w-full">
           <div className="flex items-center gap-4 mb-6">
-            <Avatar size={64} src={customerData?.userPfp ?? "https://avatar.iran.liara.run/public/44"} />
+            <Avatar
+              size={64}
+              src={
+                customerData?.userPfp ??
+                "https://avatar.iran.liara.run/public/44"
+              }
+            />
             <div>
               <div className="text-xl font-semibold flex items-center gap-2">
                 {customerData.name || "N/A"}

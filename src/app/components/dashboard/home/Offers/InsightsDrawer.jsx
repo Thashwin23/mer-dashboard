@@ -29,7 +29,7 @@ const OfferAnalyticsModal = ({ visible, onClose, offerId, fetchOfferData }) => {
       const offerData = res.data;
       setFormData(offerData);
     } catch (err) {
-      console.error("Failed to load offer", err);
+      handleApiError(err);
     } finally {
       setLoading(false);
     }
@@ -44,7 +44,7 @@ const OfferAnalyticsModal = ({ visible, onClose, offerId, fetchOfferData }) => {
       setFormData({});
       fetchOfferData();
     } catch (err) {
-      console.error(err);
+      handleApiError(err);
     } finally {
       setDelLoading(false);
     }
@@ -58,7 +58,7 @@ const OfferAnalyticsModal = ({ visible, onClose, offerId, fetchOfferData }) => {
       onClose();
       fetchOfferData();
     } catch (err) {
-      console.error(err);
+      handleApiError(err);
     } finally {
       setEditLoading(false);
     }

@@ -1,9 +1,10 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import CustomerTable from "@/app/components/dashboard/home/Customers/customerTable";
 import CustomerHeader from "@/app/components/dashboard/home/Customers/header";
 import clientApi from "@/app/helpers/ClientApi";
-import CustomerTable from "@/app/components/dashboard/home/Customers/customerTable";
-import { Button, Card, ConfigProvider, Spin } from "antd";
+import { handleApiError } from "@/app/helpers/ErrorHandling";
+import { Spin } from "antd";
+import { useEffect, useState } from "react";
 
 export const dynamic = "force-dynamic";
 
@@ -19,7 +20,7 @@ export default function CustomersLayout() {
         const response = await clientApi.get("/dashboard/customers");
         setCustomerData(response.data);
       } catch (error) {
-        console.error("Failed to fetch customer data:", error);
+        handleApiError(error);
       } finally {
         setLoading(false);
       }
@@ -46,6 +47,17 @@ export default function CustomersLayout() {
             Notifications are limited on your current plan. Upgrade to our
             growth plan to create more.
           </p>
+          <button
+            className="px-4 py-2 bg-white text-black text-sm font-medium rounded-lg shadow hover:bg-gray-100"
+            onClick={() =>
+              window.open(
+                "https://mail.google.com/mail/?view=cm&fs=1&to=sales@vitepe.com",
+                "_blank"
+              )
+            }
+          >
+            Contact Sales
+          </button>
 
           {/* <ConfigProvider
             theme={{

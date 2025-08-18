@@ -34,7 +34,7 @@ const OffersHeader = ({ data, open, setOpen, count, fetchOfferData }) => {
       {/* Left Section: Title & Location */}
       <div>
         <h3 className="text-[16px] font-semibold text-black mb-0">
-          {data?.totalOffers}
+          {data?.ongoingOffers}
         </h3>
         <p className="text-sm text-gray-500 mt-[-2px]">Ongoing Offers</p>
       </div>

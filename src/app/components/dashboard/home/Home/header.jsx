@@ -11,7 +11,6 @@ const CounterStatusCard = ({ data }) => {
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
 
-  console.log(data, "asasas")
   const toggleCounter = async () => {
     try {
       setLoading(true);

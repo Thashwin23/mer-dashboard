@@ -5,6 +5,7 @@ import ReviewsCard from "@/app/components/dashboard/home/reviews/ReviewCards";
 import clientApi from "@/app/helpers/ClientApi";
 import { Spin } from "antd";
 import { useEffect, useState } from "react";
+import { handleApiError } from "@/app/helpers/ErrorHandling";
 
 export const dynamic = "force-dynamic";
 
@@ -20,7 +21,7 @@ export default function CustomersLayout() {
         const response = await clientApi.get("/ratings/all");
         setReviewsData(response.data);
       } catch (error) {
-        console.error("Failed to fetch customer data:", error);
+        handleApiError(error);
       } finally {
         setLoading(false);
       }
@@ -28,7 +29,6 @@ export default function CustomersLayout() {
 
     fetchReviewsData();
   }, []);
-  console.log(reviewsData, "reviewsData");
 
   if (loading) {
     return (
@@ -40,7 +40,7 @@ export default function CustomersLayout() {
 
   return (
     <div className="bg-[#f9f9f9] w-full min-h-[91.5vh] flex flex-col justify-start items-center p-4">
-      {reviewsData?.length > 0 ? (
+      {reviewsData?.ratings?.length > 0 ? (
         <div>
           <ReviewsCard data={reviewsData} />
           <ReviewsTable data={reviewsData?.ratings} />

@@ -31,7 +31,6 @@ const TourGuide = ({ data, count, merchantData }) => {
   }, [data]);
 
   const handleNext = async () => {
-    console.log(step);
     if (step == 0) {
       const response = await clientApi.post(`/dashboard/onboarding2`, {
         status: true,

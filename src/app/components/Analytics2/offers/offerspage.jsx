@@ -1,48 +1,43 @@
-import React, { useEffect, useState } from "react";
-import OfferCard from "./offerCard";
-import KpiCards from "../Cardcomponent";
-import OfferPieChartComponent from "./offersPieChart";
-import { Spin } from "antd";
 import clientApi from "@/app/helpers/ClientApi";
 import { handleApiError } from "@/app/helpers/ErrorHandling";
+import { Spin } from "antd";
+import { useEffect, useState } from "react";
+import OfferCard from "./offerCard";
+import OfferPieChartComponent from "./offersPieChart";
 
 export default function Offerspage() {
+  const [data, setData] = useState([]);
+  const [loading, setLoading] = useState(true);
 
+  useEffect(() => {
+    getData();
+  }, []);
 
-    const [data, setData] = useState([])
-    const [loading, setLoading] = useState(true)
-  
-    useEffect(() => {
-      getData();
-    }, []);
-  
-    const getData = async () => {
-      try {
-        const response = await clientApi.get(`/analyticsv2/offers`);
-        setData(response?.data);
-        console.log("v2 data", response?.data)
-        setLoading(false);
-      } catch (error) {
-        console.log(error, "error");
-        handleApiError(error);
-      } finally {
-        setLoading(false);
-      }
-    };
-  
+  const getData = async () => {
+    try {
+      const response = await clientApi.get(`/analyticsv2/offers`);
+      setData(response?.data);
+      setLoading(false);
+    } catch (error) {
+      handleApiError(error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const kpiData = {
     title: "Total Offers",
     value: data?.offersLen || 0,
     iconPath: "/assests/analytics/dollar.svg",
-    description: data?.expiredOffersCount+" expired offers",
+    description: data?.expiredOffersCount + " expired offers",
     valuePrefix: "",
   };
 
-  return (
-    loading?      <div className="h-[90vh] bg-[#f9f9f9] flex items-center justify-center w-full">
-            <Spin />
-          </div>:
+  return loading ? (
+    <div className="h-[90vh] bg-[#f9f9f9] flex items-center justify-center w-full">
+      <Spin />
+    </div>
+  ) : (
     <div className="grid grid-cols-12 gap-4 bg-[#F9F9F9] w-full min-h-[90vh] h-full">
       {" "}
       {/* Removed h-screen and overflow-hidden */}
@@ -88,7 +83,7 @@ export default function Offerspage() {
           Offer Performance ROI
         </div>
         <div className="grid grid-cols-2 gap-4">
-          {data?.offers.map((item) => (
+          {data?.offers?.map((item) => (
             <OfferCard key={item.offerCode} {...item} />
           ))}
         </div>

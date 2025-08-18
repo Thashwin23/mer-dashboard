@@ -2,7 +2,7 @@
 import React from "react";
 import { Pie } from "@ant-design/plots";
 
-export default function OfferPieChartComponent({data}) {
+export default function OfferPieChartComponent({ data }) {
   const dummyData = {
     offersUsage: [
       {
@@ -25,7 +25,7 @@ export default function OfferPieChartComponent({data}) {
   };
 
   const config = {
-    data: data, 
+    data: data,
     angleField: "value",
     colorField: "status",
     radius: 1,
