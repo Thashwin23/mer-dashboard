@@ -65,9 +65,17 @@ function LayoutContent() {
             explore options.
           </p>
 
-          {/* <button className="px-4 py-2 bg-white text-black text-sm font-medium rounded-lg shadow hover:bg-gray-100">
+          <button
+            className="px-4 py-2 bg-white text-black text-sm font-medium rounded-lg shadow hover:bg-gray-100"
+            onClick={() =>
+              window.open(
+                "https://mail.google.com/mail/?view=cm&fs=1&to=sales@vitepe.com",
+                "_blank"
+              )
+            }
+          >
             Contact Sales
-          </button> */}
+          </button>
 
           {/* <ConfigProvider
             theme={{

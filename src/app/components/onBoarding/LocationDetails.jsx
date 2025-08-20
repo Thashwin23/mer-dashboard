@@ -2,6 +2,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Form, Input, Select } from "antd";
 import mbxGeocoding from "@mapbox/mapbox-sdk/services/geocoding";
+import { handleApiError } from "@/app/helpers/ErrorHandling";
 
 const MAPBOX_TOKEN =
   "pk.eyJ1IjoiYW1ydXRociIsImEiOiJja241aWc4cWwwNGhlMnZzNmg1MnVjZXc5In0.IPxiyz2hzZXY5RZIWc40nA";
@@ -69,7 +70,7 @@ const LocationDetails = ({ onBoardingData, setOnboardingData, cityData }) => {
             }));
           }
         } catch (err) {
-          console.error("Failed to fetch city location:", err);
+          handleApiError(err);
         }
       }
 
@@ -124,7 +125,7 @@ const LocationDetails = ({ onBoardingData, setOnboardingData, cityData }) => {
         city: prev.city,
       }));
     } catch (error) {
-      console.error(error);
+      handleApiError(error);
     }
   };
 
@@ -149,7 +150,7 @@ const LocationDetails = ({ onBoardingData, setOnboardingData, cityData }) => {
       }
       updateLocation(lat, lng);
     } catch (error) {
-      console.error(error);
+      handleApiError(error);
     }
   };
 
@@ -196,7 +197,7 @@ const LocationDetails = ({ onBoardingData, setOnboardingData, cityData }) => {
                 }));
               }
             } catch (err) {
-              console.error(err);
+              handleApiError(err);
             }
           }}
           className="!font-medium !text-[#858585] !text-[16px] h-[3.2rem] rounded-xl"

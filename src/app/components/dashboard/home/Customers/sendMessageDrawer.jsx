@@ -46,7 +46,6 @@ const SendMessageDrawer = ({ visible, onClose, recipients }) => {
           (typeof formData.imageFile === "string" ? formData.imageFile : null),
         recipients,
       };
-      console.log(payload);
       await clientApi.post("/notifications/add", payload);
       message.success("Request to publish has been forwarded to the admin");
       onClose();

@@ -17,7 +17,7 @@
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: var(--font-family) !important;
+  font-family: var(--font-dm-sans) !important;
 }
 
 @layer utilities {

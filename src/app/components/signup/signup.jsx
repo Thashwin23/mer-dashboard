@@ -17,7 +17,6 @@ const SignUpPage = () => {
   const [isEnabled, setIsEnabled] = useState(false);
   const [countryCode, setCountryCode] = useState("+1");
   const [isChecked, setIsChecked] = useState(false);
-  console.log(isChecked, "vvv");
 
   const nameInputRef = useRef(null);
 
@@ -37,7 +36,6 @@ const SignUpPage = () => {
     const hasErrors = form.getFieldsError().some(({ errors }) => errors.length);
     const isValid =
       phone?.length === 10 && name?.trim().length > 0 && !hasErrors;
-    console.log(isValid, "isvalid");
     setIsEnabled(isValid);
   };
 
@@ -55,7 +53,6 @@ const SignUpPage = () => {
       setSessionId(response.data.sessionID);
       router.push("/signup/verify");
     } catch (error) {
-      console.log(error, "error");
       handleApiError(error);
     } finally {
       setLoading(false);

@@ -36,6 +36,7 @@ const ReviewsTable = ({ data }) => {
             onClick={() => openViewUserDrawer(record.userId)}
             variant="Linear"
             size={18}
+            className="cursor-pointer"
             color="green"
           />
         </div>

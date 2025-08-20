@@ -24,7 +24,7 @@ export default function RootLayout({ children }) {
           theme={{
             token: {
               colorPrimary: "#36BC69", // your green,
-               fontFamily: 'var(--font-family)' // Uses the CSS variable from Google Fonts
+               fontFamily: 'var(--font-dm-sans)' // Uses the CSS variable from Google Fonts
             },
           }}
         >

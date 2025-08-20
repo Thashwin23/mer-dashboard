@@ -110,7 +110,7 @@ const NotificationTable = ({ notificationsData }) => {
         <div
           className={`w-[6rem] p-3 h-[1.6rem] text-[12px] font-semibold ${getStatusStyle(
             record.status ?? ""
-          )} rounded-[40px] flex justify-center items-center`}
+          )} rounded-[40px] flex justify-center items-center text-white`}
         >
           {capitalizeFirstLetter(record?.status ?? "")}
         </div>

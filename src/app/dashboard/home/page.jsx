@@ -8,6 +8,7 @@ import clientApi from "@/app/helpers/ClientApi";
 import { Spin } from "antd";
 import PromoBanner from "@/app/components/Banner/Banner";
 import TableQRDrawer from "@/app/components/dashboard/home/Home/TableQrDrawer";
+import { handleApiError } from "@/app/helpers/ErrorHandling";
 
 export const dynamic = "force-dynamic";
 
@@ -22,7 +23,7 @@ export default function DashboardLayout() {
       const response = await clientApi.get("dashboard/merchantDetails");
       setOverviewData(response.data);
     } catch (error) {
-      console.error("Failed to fetch dashboard data:", error);
+      handleApiError(error);
     } finally {
       if (showLoader) setLoading(false);
     }
@@ -43,7 +44,7 @@ export default function DashboardLayout() {
   return (
     <div className="bg-white">
       {/* Header */}
-      <CounterStatusCard  data={overviewData?.merchantDetails} />
+      <CounterStatusCard data={overviewData?.merchantDetails} />
 
       {/* Grid layout for main content */}
       <div className="grid grid-cols-12 min-h-screen bg-[#F9F9F9] pl-[4rem] gap-2 relative">
