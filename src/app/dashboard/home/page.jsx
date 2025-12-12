@@ -49,8 +49,8 @@ export default function DashboardLayout() {
       {/* Grid layout for main content */}
       <div className="grid grid-cols-12 min-h-screen bg-[#F9F9F9] pl-[4rem] gap-2 relative">
         {/* Left Panel: Transaction Table */}
-        <div className="col-span-9 max-w-full  pr-4 mt-3">
-          {overviewData?.ongoingOffersCount > 0 && (
+        <div className="col-span-12 max-w-[90%] mt-3">
+          {/* {overviewData?.ongoingOffersCount > 0 && (
             <PromoBanner
               title="Grow Your In-Store Presence"
               description="Use the table QR code to let customers browse your restaurant page and offers while they dine."
@@ -58,7 +58,7 @@ export default function DashboardLayout() {
               onButtonClick={() => setIsDrawerOpen(true)}
               svgSrc="/assests/tableQrCode.svg"
             />
-          )}
+          )} */}
 
           <TableQRDrawer
             open={isDrawerOpen}
@@ -69,12 +69,12 @@ export default function DashboardLayout() {
         </div>
 
         {/* Right Panel: Customer Interaction */}
-        <div className="col-span-3 bg-white sticky top-32 h-[calc(100vh-8rem)] overflow-hidden">
+        {/* <div className="col-span-3 bg-white sticky top-32 h-[calc(100vh-8rem)] overflow-hidden">
           <CustomerInteractionPanel
             data={overviewData?.merchantDetails}
             fetchOverviewData={fetchOverviewData}
           />
-        </div>
+        </div> */}
       </div>
 
       <TourGuide

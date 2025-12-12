@@ -140,7 +140,7 @@ const OfferAnalyticsModal = ({ visible, onClose, offerId, fetchOfferData }) => {
               Delete offer
             </Button>
           </div>
-          <div className="grid grid-cols-12 gap-4 p-2 ">
+          <div className="grid grid-cols-12 gap-4 p-2 overflow-x-auto ">
             <div className="h-full col-span-6 border rounded-lg shadow-sm">
               <OfferInsights data={offerInsightsData} />
             </div>
@@ -152,6 +152,7 @@ const OfferAnalyticsModal = ({ visible, onClose, offerId, fetchOfferData }) => {
               />
             </div>
           </div>
+          <div className="bg-black w-[98%] h-10 mx-2 rounded-lg mt-4 "></div>
         </div>
       )}
     </Modal>

@@ -5,11 +5,13 @@ import SliderWithValueBox from "@/app/ui/Slider";
 import { CloseOutlined } from "@ant-design/icons";
 import {
   Button,
+  Checkbox,
   DatePicker,
   Drawer,
   Form,
   Input,
   message,
+  Radio,
   Select,
   Switch,
   TimePicker,
@@ -44,7 +46,7 @@ export default function CreateOfferDrawer({ fetchOfferData, open, onClose }) {
     firstTimeCustomerOnly: false,
     isActive: false,
     usageRestrictionsEnabled: true, // controls isActive
-    timesPerUser: 1,
+    timesPerUser: "yes",
     timesRedeemable: 6,
     terms: "",
   });
@@ -181,7 +183,7 @@ export default function CreateOfferDrawer({ fetchOfferData, open, onClose }) {
           <Form layout="vertical" className="flex flex-col gap-[1.5rem]">
             {/* Budget */}
             <div>
-              <Form.Item label={<span className={labelStyle}>Budget</span>}>
+              {/* <Form.Item label={<span className={labelStyle}>Budget</span>}>
                 <Input
                   prefix="$"
                   placeholder="Enter your budget"
@@ -189,10 +191,10 @@ export default function CreateOfferDrawer({ fetchOfferData, open, onClose }) {
                   value={formData.budget}
                   onChange={(e) => handleChange("budget", e.target.value)}
                 />
-              </Form.Item>
+              </Form.Item> */}
 
               {/* Offer Code */}
-              <Form.Item label={<span className={labelStyle}>Offer Code</span>}>
+              {/* <Form.Item label={<span className={labelStyle}>Offer Code</span>}>
                 <Input
                   value={formData.offerCode?.toUpperCase() || ""}
                   placeholder="Offer code"
@@ -201,7 +203,7 @@ export default function CreateOfferDrawer({ fetchOfferData, open, onClose }) {
                     handleChange("offerCode", e.target.value.toUpperCase())
                   }
                 />
-              </Form.Item>
+              </Form.Item> */}
             </div>
 
             {/* Offer Type */}
@@ -294,7 +296,7 @@ export default function CreateOfferDrawer({ fetchOfferData, open, onClose }) {
                 )}
 
                 {/* Minimum Amount */}
-                <Form.Item
+                {/* <Form.Item
                   label={
                     <span className={labelStyle}>Minimum purchase Amount</span>
                   }
@@ -306,7 +308,7 @@ export default function CreateOfferDrawer({ fetchOfferData, open, onClose }) {
                     value={formData.minAmount}
                     onChange={(e) => handleChange("minAmount", e.target.value)}
                   />
-                </Form.Item>
+                </Form.Item> */}
               </div>
             </div>
             <div>
@@ -389,8 +391,8 @@ export default function CreateOfferDrawer({ fetchOfferData, open, onClose }) {
               <p className="font-bold text-[#969D99] text-[20px] mb-2 ">
                 Offer Validity
               </p>
-              <div className="border p-4 rounded-lg font-medium shadow-sm ">
-                <div className="flex gap-2 flex-wrap mb-4">
+              <div className="border p-4 px-0  pl-3 rounded-lg font-medium shadow-sm ">
+                <div className="flex gap-2 flex-wrap ">
                   {days.map((day) => (
                     <Button
                       key={day}
@@ -407,7 +409,7 @@ export default function CreateOfferDrawer({ fetchOfferData, open, onClose }) {
                 </div>
 
                 {/* Active Hours */}
-                <Form.Item>
+                {/* <Form.Item>
                   <div className="flex items-center gap-2 mb-2">
                     <Switch
                       checked={formData?.activeHours?.enabled}
@@ -429,7 +431,7 @@ export default function CreateOfferDrawer({ fetchOfferData, open, onClose }) {
 
                   <div className="flex items-center gap-2">
                     {/* From */}
-                    <div className="flex items-center border rounded-xl px-3 !h-[40px] w-full">
+                {/* <div className="flex items-center border rounded-xl px-3 !h-[40px] w-full">
                       <span className="text-sm text-[#999] mr-2">From</span>
                       <TimePicker
                         bordered={false}
@@ -452,10 +454,10 @@ export default function CreateOfferDrawer({ fetchOfferData, open, onClose }) {
                           }))
                         }
                       />
-                    </div>
+                    </div> */}
 
-                    {/* To */}
-                    <div className="flex items-center border rounded-xl px-3 !h-[40px] w-full">
+                {/* To */}
+                {/* <div className="flex items-center border rounded-xl px-3 !h-[40px] w-full">
                       <span className="text-sm text-[#999] mr-2">To</span>
                       <TimePicker
                         bordered={false}
@@ -478,34 +480,33 @@ export default function CreateOfferDrawer({ fetchOfferData, open, onClose }) {
                           }))
                         }
                       />
-                    </div>
-                  </div>
-                </Form.Item>
+                    </div> */}
+                {/* </div> */}
+                {/* </Form.Item>  */}
               </div>
             </div>
 
             {/* user segment */}
-            <div>
-              <span className="font-bold text-[#969D99] text-[19px] mb-2  ">
+            <div className="flex flex-col gap-2">
+              <span className="text-sm font-medium text-[#666]">
                 User Segment
               </span>
-              <div className="border px-3 pt-2 rounded-xl pb-4 mt-2  ">
-                <div className={labelStyle}>Choose user segment</div>
-                <Select
-                  onChange={(value) => handleChange("code", value)}
-                  options={[
-                    { value: "all", label: "All" },
-                    { value: "ARC", label: "Active repeat customers" },
-                    { value: "1TC", label: "One time customers" },
-                    { value: "HSU", label: "High spend users" },
-                    { value: "LEU", label: "Low engagement users" },
-                  ]}
-                  placeholder="Choose user segment"
-                  className="!w-full placeholder:!text-[#535353] !h-[2.5rem] !rounded-2xl mt-2"
-                  suffixIcon={<ArrowCircleDown></ArrowCircleDown>}
-                  classNames={{ popup: " !rounded-2xl" }}
-                />
-              </div>
+
+              <Radio.Group
+                onChange={(e) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    userSegment: e.target.value,
+                  }))
+                }
+                value={formData?.userSegment}
+              >
+                <div className="flex gap-6 items-center">
+                  <Radio value="everyone">Everyone</Radio>
+                  <Radio value="vips">VIPs</Radio>
+                  <Radio value="winback">Win-Back</Radio>
+                </div>
+              </Radio.Group>
             </div>
 
             {/* Usage Restrictions */}
@@ -530,6 +531,26 @@ export default function CreateOfferDrawer({ fetchOfferData, open, onClose }) {
                 <Form.Item
                   label={
                     <span className="font-medium text-black text-[13px]">
+                      One-time use only?
+                    </span>
+                  }
+                >
+                  <Checkbox
+                    checked={formData?.timesPerUser}
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        timesPerUser: e.target.checked, // true = yes, false = no
+                      }))
+                    }
+                  >
+                    Yes
+                  </Checkbox>
+                </Form.Item>
+
+                {/* <Form.Item
+                  label={
+                    <span className="font-medium text-black text-[13px]">
                       Times per Customer
                     </span>
                   }
@@ -541,9 +562,9 @@ export default function CreateOfferDrawer({ fetchOfferData, open, onClose }) {
                     max={10}
                     disabled={formData?.firstTimeCustomerOnly}
                   />
-                </Form.Item>
+                </Form.Item> */}
 
-                <Form.Item
+                {/* <Form.Item
                   label={
                     <span className="font-medium text-black text-[13px]">
                       Total allowed redemptions
@@ -556,7 +577,7 @@ export default function CreateOfferDrawer({ fetchOfferData, open, onClose }) {
                     value={formData?.timesRedeemable}
                     onChange={(val) => handleChange("timesRedeemable", val)}
                   />
-                </Form.Item>
+                </Form.Item> */}
               </div>
             </div>
 

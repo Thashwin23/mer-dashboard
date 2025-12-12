@@ -8,9 +8,11 @@ const OfferInsights = ({ data }) => {
       (data?.repeatVsFirstTime?.repeat || 0) || 1;
 
   const metrics = [
-    { label: "Avg Order Value", value: data?.avgOrderValue || 0 },
-    { label: "Total Revenue", value: data?.totalRevenue || 0 },
-    { label: "Total Discounts", value: data?.totalDiscount || 0 },
+    // { label: "Avg Order Value", value: data?.avgOrderValue || 0 },
+    { label: "Revenue Influenced", value: data?.totalRevenue || 0 },
+    { label: "ROI", value: 0 },
+
+    // { label: "Total Discounts", value: data?.totalDiscount || 0 },
     { label: "Total Claims", value: data?.totalClaims || 0 },
   ];
 
@@ -49,7 +51,7 @@ const OfferInsights = ({ data }) => {
             <span className="text-lg font-semibold text-gray-700">
               {metric.label === "Total Claims"
                 ? metric.value
-                : `$${(metric.value).toFixed(2)}`}
+                : `$${metric.value.toFixed(2)}`}
             </span>
           </div>
         ))}
@@ -59,7 +61,7 @@ const OfferInsights = ({ data }) => {
       <div className="grid grid-cols-1 mt-4">
         <div className="flex flex-col w-full border-gray-300 border rounded-lg p-3">
           <span className="text-sm font-medium pb-4">
-            Repeat vs First Time Users
+            Existing VIPs vs New Signups
           </span>
 
           {/* Progress Bar (Reversed) */}
@@ -102,10 +104,12 @@ const OfferInsights = ({ data }) => {
           {/* Labels (Reversed) */}
           <div className="flex gap-2 w-full justify-center items-center ">
             <div className="h-2 text-xs font-medium text-black text-right">
-              Repeat
+              Existing VIPs
             </div>
             <div className="h-4 w-1 bg-gray-200 mt-1" />
-            <div className="h-2 text-xs font-medium text-black">First Time</div>
+            <div className="h-2 text-xs font-medium text-black">
+              New Signups
+            </div>
           </div>
         </div>
       </div>

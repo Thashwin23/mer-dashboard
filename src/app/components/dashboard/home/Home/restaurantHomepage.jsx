@@ -43,7 +43,7 @@ const TransactionTablePanel = ({ data }) => {
     <div className="space-y-4 mt-[2rem] pb-[5rem]">
       <div className="flex items-center justify-between ">
         <p level={4} className="font-bold text-[#2c2c2c] text-[18px]">
-          Restaurant Summary
+          Live Performance
         </p>
         <div
           onClick={handleRouteToAnalytics}
@@ -64,7 +64,7 @@ const TransactionTablePanel = ({ data }) => {
         <div className="flex flex-col items-start p-3 px-[1rem] justify-start bg-[#2c2c2c] w-[20rem] rounded-[1rem] shadow-sm">
           <div className="w-full flex items-start justify-between ">
             <Text className="text-gray-200 font-medium text-[1rem]">
-              Total Sales
+              Revenue Tracked
             </Text>
             <ChangeIndicator change={data?.summaryChanges?.totalOrderValue} />
           </div>
@@ -89,7 +89,7 @@ const TransactionTablePanel = ({ data }) => {
         <div className="flex flex-col items-start p-3 px-[1rem] bg-[#2c2c2c] w-[20rem] rounded-[1rem] shadow-sm">
           <div className="w-full flex justify-between items-start">
             <Text className="text-gray-200 font-medium text-[1rem]">
-              Avg Order Value
+              Active VIPs
             </Text>
             <ChangeIndicator change={data?.summaryChanges?.avgOrderValue} />
           </div>
@@ -114,7 +114,7 @@ const TransactionTablePanel = ({ data }) => {
         <div className="flex flex-col items-start p-3 px-[1rem] bg-[#2c2c2c] w-[20rem] rounded-[1rem] shadow-sm">
           <div className="w-full flex justify-between items-start">
             <Text className="text-gray-200 font-medium text-[1rem]">
-              Offers Redeemed
+              Today's Visits
             </Text>
             <ChangeIndicator change={data?.summaryChanges?.offersRedeemed} />
           </div>
