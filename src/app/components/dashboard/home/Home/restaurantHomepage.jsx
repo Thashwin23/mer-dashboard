@@ -7,6 +7,7 @@ import dayjs from "dayjs";
 import OngoingOffers from "./ongoingOffers";
 import { useRouter } from "next/navigation";
 import { ArrowRight, ArrowRight2, Chart2 } from "iconsax-react";
+import CustomersLayout from "./CustomerList";
 
 const { Title, Text } = Typography;
 
@@ -182,7 +183,7 @@ const TransactionTablePanel = ({ data }) => {
           </a>
         </Dropdown> */}
       </div>
-      <Table
+      {/* <Table
         columns={columns}
         dataSource={data?.recentTransactions}
         bordered={false}
@@ -196,7 +197,8 @@ const TransactionTablePanel = ({ data }) => {
         pagination={10}
         rowKey="name"
         className="bg-white"
-      />
+      /> */}
+      <CustomersLayout/>
     </div>
   );
 };

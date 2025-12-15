@@ -149,7 +149,7 @@ const CustomerTable = ({ data, count }) => {
   ];
 
   return (
-    <div className="ml-32 rounded-lg shadow w-[78rem] p-4 mt-6 bg-white">
+    <div className=" rounded-lg shadow w-[82rem] p-4 mt-6 bg-white">
       <div className="mb-4 flex justify-between items-center">
         <div className="text-lg font-bold text-[#636363]">Customers</div>
         <Button
