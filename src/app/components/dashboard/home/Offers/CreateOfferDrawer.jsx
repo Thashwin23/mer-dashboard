@@ -179,7 +179,7 @@ export default function CreateOfferDrawer({ fetchOfferData, open, onClose }) {
             </span>
           </div>
         </div> */}
-        <div className=" w-[27rem] justify-center flex flex-col items-center  mx-4 ">
+        <div className=" w-[28rem] justify-center flex flex-col items-center  mx-3 ">
           <Form layout="vertical" className="flex flex-col gap-[1.5rem]">
             {/* Budget */}
             <div>
@@ -213,7 +213,21 @@ export default function CreateOfferDrawer({ fetchOfferData, open, onClose }) {
               </p>
 
               <div className="border rounded-lg px-4 py-2 mt-3">
-                <Form.Item
+                 <Form.Item
+    label={<span className={labelStyle}>Offer Headline</span>}
+  >
+    <Input
+      placeholder='e.g., "Free Dessert"'
+      className={inputStyle}
+      value={formData.offerHeadline}
+      onChange={(e) =>
+        handleChange("offerHeadline", e.target.value)
+      }
+      // maxLength={50}
+      // showCount
+    />
+  </Form.Item>
+                {/* <Form.Item
                   label={<span className={labelStyle}>Offer Type</span>}
                 >
                   <div className="flex gap-2 px-2 ">
@@ -246,10 +260,10 @@ export default function CreateOfferDrawer({ fetchOfferData, open, onClose }) {
                       );
                     })}
                   </div>
-                </Form.Item>
+                </Form.Item> */}
 
                 {/* Discount Input */}
-                {formData.offerType === "percentage" ? (
+                {/* {formData.offerType === "percentage" ? (
                   <div className="grid grid-cols-2 gap-2">
                     <Form.Item
                       label={<span className={labelStyle}>Percentage</span>}
@@ -265,7 +279,7 @@ export default function CreateOfferDrawer({ fetchOfferData, open, onClose }) {
                       />
                     </Form.Item>
                     {/* Max discount */}
-                    <Form.Item
+                    {/* <Form.Item
                       label={<span className={labelStyle}>Max discount</span>}
                     >
                       <Input
@@ -293,7 +307,7 @@ export default function CreateOfferDrawer({ fetchOfferData, open, onClose }) {
                       }
                     />
                   </Form.Item>
-                )}
+                )}  */}
 
                 {/* Minimum Amount */}
                 {/* <Form.Item
@@ -391,7 +405,7 @@ export default function CreateOfferDrawer({ fetchOfferData, open, onClose }) {
               <p className="font-bold text-[#969D99] text-[20px] mb-2 ">
                 Offer Validity
               </p>
-              <div className="border p-4 px-0  pl-3 rounded-lg font-medium shadow-sm ">
+              <div className="border p-3  rounded-lg font-medium  ">
                 <div className="flex gap-2 flex-wrap ">
                   {days.map((day) => (
                     <Button
@@ -488,11 +502,10 @@ export default function CreateOfferDrawer({ fetchOfferData, open, onClose }) {
 
             {/* user segment */}
             <div className="flex flex-col gap-2">
-              <span className="text-sm font-medium text-[#666]">
+            <p className="font-bold text-[#969D99] text-[20px] mb-2 ">
                 User Segment
-              </span>
-
-              <Radio.Group
+              </p>
+                <div className="border p-3  rounded-lg font-medium  "> <Radio.Group
                 onChange={(e) =>
                   setFormData((prev) => ({
                     ...prev,
@@ -507,7 +520,8 @@ export default function CreateOfferDrawer({ fetchOfferData, open, onClose }) {
                   <Radio value="winback">Win-Back</Radio>
                 </div>
               </Radio.Group>
-            </div>
+              </div>
+              </div>
 
             {/* Usage Restrictions */}
             <div>

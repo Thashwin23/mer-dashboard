@@ -1,22 +1,21 @@
 "use client";
 import clientApi from "@/app/helpers/ClientApi";
 import { handleApiError } from "@/app/helpers/ErrorHandling";
-import SliderWithValueBox from "@/app/ui/Slider";
 import { CloseOutlined } from "@ant-design/icons";
 import {
   Button,
+  Checkbox,
   DatePicker,
   Drawer,
   Form,
   Input,
   message,
-  Select,
-  Switch,
-  TimePicker,
+  Radio,
+  Switch
 } from "antd";
 import dayjs from "dayjs";
 import { ArrowRight2, Calendar } from "iconsax-react";
-import { ArrowCircleDown, Pause, Trash } from "iconsax-reactjs";
+import { Pause, Trash } from "iconsax-reactjs";
 import { useEffect, useState } from "react";
 
 export default function EditOfferDrawer({
@@ -231,7 +230,7 @@ export default function EditOfferDrawer({
         <Form layout="vertical" className="flex flex-col gap-[1.5rem]">
           {/* Budget */}
           <div>
-            <Form.Item label={<span className={labelStyle}>Budget</span>}>
+            {/* <Form.Item label={<span className={labelStyle}>Budget</span>}>
               <Input
                 prefix="$"
                 placeholder="Enter your budget"
@@ -239,10 +238,10 @@ export default function EditOfferDrawer({
                 value={formData.budget}
                 onChange={(e) => handleChange("budget", e.target.value)}
               />
-            </Form.Item>
+            </Form.Item> */}
 
             {/* Offer Code */}
-            <Form.Item label={<span className={labelStyle}>Offer Code</span>}>
+            {/* <Form.Item label={<span className={labelStyle}>Offer Code</span>}>
               <Input
                 value={formData.offerCode?.toUpperCase() || ""}
                 placeholder="Offer code"
@@ -251,7 +250,7 @@ export default function EditOfferDrawer({
                   handleChange("offerCode", e.target.value.toUpperCase())
                 }
               />
-            </Form.Item>
+            </Form.Item> */}
           </div>
 
           {/* Offer Type */}
@@ -260,7 +259,21 @@ export default function EditOfferDrawer({
               Offer & Eligibility
             </p>
             <div className="border rounded-lg px-4 py-2 mt-3">
-              <Form.Item label={<span className={labelStyle}>Offer Type</span>}>
+                               <Form.Item
+                  label={<span className={labelStyle}>Offer Headline</span>}
+                >
+                  <Input
+                    placeholder='e.g., "Free Dessert"'
+                    className={inputStyle}
+                    value={formData.offerHeadline}
+                    onChange={(e) =>
+                      handleChange("offerHeadline", e.target.value)
+                    }
+                    // maxLength={50}
+                    // showCount
+                  />
+                </Form.Item>
+              {/* <Form.Item label={<span className={labelStyle}>Offer Type</span>}>
                 <div className="flex gap-2 px-2 ">
                   {[
                     { label: "Percentage Discount", value: "percentage" },
@@ -291,10 +304,10 @@ export default function EditOfferDrawer({
                     );
                   })}
                 </div>
-              </Form.Item>
+              </Form.Item> */}
 
               {/* Discount Input */}
-              {formData.offerType === "percentage" ? (
+              {/* {formData.offerType === "percentage" ? (
                 <Form.Item
                   label={<span className={labelStyle}>Percentage</span>}
                 >
@@ -318,10 +331,10 @@ export default function EditOfferDrawer({
                     onChange={(e) => handleChange("discAmount", e.target.value)}
                   />
                 </Form.Item>
-              )}
+              )} */}
 
               {/* Minimum Amount */}
-              <Form.Item
+              {/* <Form.Item
                 label={
                   <span className={labelStyle}>Minimum purchase Amount</span>
                 }
@@ -333,10 +346,10 @@ export default function EditOfferDrawer({
                   value={formData.minAmount}
                   onChange={(e) => handleChange("minAmount", e.target.value)}
                 />
-              </Form.Item>
+              </Form.Item> */}
 
               {/* Max discount */}
-              <Form.Item
+              {/* <Form.Item
                 label={<span className={labelStyle}>Max discount</span>}
               >
                 <Input
@@ -346,7 +359,7 @@ export default function EditOfferDrawer({
                   value={formData.maxOffer}
                   onChange={(e) => handleChange("maxOffer", e.target.value)}
                 />
-              </Form.Item>
+              </Form.Item> */}
             </div>
           </div>
           <div>
@@ -442,7 +455,7 @@ export default function EditOfferDrawer({
               </div>
 
               {/* Active Hours */}
-              <Form.Item>
+              {/* <Form.Item>
                 <div className="flex items-center gap-2 mb-2">
                   <Switch
                     checked={formData?.activeHours?.enabled}
@@ -462,9 +475,9 @@ export default function EditOfferDrawer({
                   </span>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2"> */}
                   {/* From */}
-                  <div className="flex items-center border rounded-xl px-3 !h-[40px] w-full">
+                  {/* <div className="flex items-center border rounded-xl px-3 !h-[40px] w-full">
                     <span className="text-sm text-[#999] mr-2">From</span>
                     <TimePicker
                       bordered={false}
@@ -487,10 +500,10 @@ export default function EditOfferDrawer({
                         }))
                       }
                     />
-                  </div>
+                  </div> */}
 
                   {/* To */}
-                  <div className="flex items-center border rounded-xl px-3 !h-[40px] w-full">
+                  {/* <div className="flex items-center border rounded-xl px-3 !h-[40px] w-full">
                     <span className="text-sm text-[#999] mr-2">To</span>
                     <TimePicker
                       bordered={false}
@@ -513,9 +526,9 @@ export default function EditOfferDrawer({
                         }))
                       }
                     />
-                  </div>
-                </div>
-              </Form.Item>
+                  </div> */}
+                {/* </div>
+              </Form.Item> */}
             </div>
           </div>
 
@@ -524,7 +537,23 @@ export default function EditOfferDrawer({
             <span className="font-bold text-[#969D99] text-[19px] mb-2  ">
               User Segment
             </span>
-            <div className="border px-3 pt-2 rounded-xl pb-4 mt-2">
+            <div className="border p-3  rounded-lg font-medium  "> <Radio.Group
+                            onChange={(e) =>
+                              setFormData((prev) => ({
+                                ...prev,
+                                userSegment: e.target.value,
+                              }))
+                            }
+                            value={formData?.userSegment}
+                          >
+                            <div className="flex gap-6 items-center">
+                              <Radio value="everyone">Everyone</Radio>
+                              <Radio value="vips">VIPs</Radio>
+                              <Radio value="winback">Win-Back</Radio>
+                            </div>
+                          </Radio.Group>
+                          </div>
+            {/* <div className="border px-3 pt-2 rounded-xl pb-4 mt-2">
               <div className={labelStyle}>Choose user segment</div>
               <Select
                 value={formData.code} // ✅ direct usage
@@ -541,7 +570,7 @@ export default function EditOfferDrawer({
                 suffixIcon={<ArrowCircleDown />}
                 classNames={{ popup: " !rounded-2xl" }}
               />
-            </div>
+            </div> */}
           </div>
           {/* Usage Restrictions */}
 
@@ -550,7 +579,26 @@ export default function EditOfferDrawer({
               Usage Restrictions
             </span>
             <div className="border px-3 pt-5 rounded-xl mt-2 ">
-              <div className="flex items-center gap-2 mb-3">
+              <Form.Item
+                                label={
+                                  <span className="font-medium text-black text-[13px]">
+                                    One-time use only?
+                                  </span>
+                                }
+                              >
+                                <Checkbox
+                                  checked={formData?.timesPerUser}
+                                  onChange={(e) =>
+                                    setFormData((prev) => ({
+                                      ...prev,
+                                      timesPerUser: e.target.checked, // true = yes, false = no
+                                    }))
+                                  }
+                                >
+                                  Yes
+                                </Checkbox>
+                              </Form.Item>
+              {/* <div className="flex items-center gap-2 mb-3">
                 <Switch
                   size="medium"
                   checked={formData.firstTimeCustomerOnly}
@@ -559,9 +607,9 @@ export default function EditOfferDrawer({
                 <span className="text-[#000]  font-medium">
                   First time Customers only
                 </span>
-              </div>
+              </div> */}
 
-              <Form.Item
+              {/* <Form.Item
                 label={
                   <span className="font-medium text-black text-[13px]">
                     Times per Customer
@@ -575,9 +623,9 @@ export default function EditOfferDrawer({
                   max={10}
                   disabled={formData.firstTimeCustomerOnly}
                 />
-              </Form.Item>
+              </Form.Item> */}
 
-              <Form.Item
+              {/* <Form.Item
                 label={
                   <span className="font-medium text-black text-[13px]">
                     Total allowed redemptions
@@ -590,7 +638,7 @@ export default function EditOfferDrawer({
                   value={formData.timesRedeemable}
                   onChange={(val) => handleChange("timesRedeemable", val)}
                 />
-              </Form.Item>
+              </Form.Item> */}
             </div>
           </div>
 
